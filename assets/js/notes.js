@@ -1,6 +1,34 @@
 /* noteの記事一覧（tools/make_notes.py で自動作成。手で直さない） */
 window.UBAKU_NOTES = [
   {
+    "title": "「おかのはた」を始めた理由｜美瑛の畑で捨てられていく野菜の話を聞いた",
+    "url": "https://note.com/loftershushi/n/nfa07fcf09616",
+    "date": "2026.11.28",
+    "source": "mashu",
+    "image": "https://assets.st-note.com/production/uploads/images/341860138/rectangle_large_type_2_9527f4f87638e3f3b4dd2477c30af6c7.jpeg?width=600"
+  },
+  {
+    "title": "美瑛の一棟貸しに10人で泊まる前に｜グループのお客様からよく届く相談と答え、UBAKU Villa 宇莫別荘",
+    "url": "https://note.com/ubakuvilla/n/n3890fcc6fd9b",
+    "date": "2026.11.28",
+    "source": "UBAKU Villa 宇莫別荘",
+    "image": "https://assets.st-note.com/production/uploads/images/341550905/rectangle_large_type_2_8f82d2af2304d732ad7ef280b26df59f.jpeg?width=600"
+  },
+  {
+    "title": "宇莫別（うばくべつ）は、美瑛のどんな場所？｜一棟貸しの宿 UBAKU Villa 宇莫別荘の名前になった地名と、宿のまわりの景色",
+    "url": "https://note.com/ubakuvilla/n/naf836a9c7ea3",
+    "date": "2026.11.25",
+    "source": "UBAKU Villa 宇莫別荘",
+    "image": "https://assets.st-note.com/production/uploads/images/340704238/rectangle_large_type_2_c393500794a968e1ca792351008d9376.jpeg?width=600"
+  },
+  {
+    "title": "UBAKU の新しい事業「おかのはた」を始めました｜北海道美瑛のはみだし野菜を、畑から送料込みで",
+    "url": "https://note.com/ubaku_jp/n/n0ef37994bbfc",
+    "date": "2026.11.25",
+    "source": "UBAKU",
+    "image": "https://assets.st-note.com/production/uploads/images/340662742/rectangle_large_type_2_4ffa8c6f5f7a2ab37de19d3a7c81af4d.jpeg?width=600"
+  },
+  {
     "title": "北海道住宅産業新聞（1面）と北海道建設新聞に、宿が載った｜プレスリリースを出してまもなく、記者さんから連絡が来た",
     "url": "https://note.com/loftershushi/n/nf471459881a7",
     "date": "2026.11.22",
@@ -15,7 +43,7 @@ window.UBAKU_NOTES = [
     "image": "https://assets.st-note.com/production/uploads/images/339172346/rectangle_large_type_2_e35de326e0267151e6da34632276884b.jpeg?width=600"
   },
   {
-    "title": "北海道・美瑛の星の見える宿｜宇莫別川の音と天の川、一棟貸しの宿 UBAKU Villa 宇莫別荘の夜",
+    "title": "北海道で天の川が見える時期は？美瑛の星の見える宿｜宇莫別川の音と天の川、UBAKU Villa 宇莫別荘の夜",
     "url": "https://note.com/ubakuvilla/n/n0a7ddcf231ed",
     "date": "2026.11.21",
     "source": "UBAKU Villa 宇莫別荘",
