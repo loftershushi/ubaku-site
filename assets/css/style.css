@@ -585,8 +585,27 @@ html{overflow-x:clip}   /* ヒーロー写真を左右にはみ出させても�
 .sns-icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .sns-icon svg .dot,.sns-icon svg .fill{fill:currentColor;stroke:none}
 
-footer{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;border-top:1px solid var(--rule-long-on-green);padding-top:18px;font-size:12px;letter-spacing:.12em;line-height:1.9;color:var(--on-green-sub)}
-footer .footer-logo{width:200px;margin-bottom:16px;--logo-color:var(--on-green)}
+footer{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;border-top:1px solid var(--rule-long-on-green);padding-top:32px;font-size:12px;letter-spacing:.12em;line-height:1.9;color:var(--on-green-sub)}
+footer .footer-logo{width:130px;margin-bottom:16px;--logo-color:var(--on-green)}
+/* 2026-12-03 フッターの調整（mashuさん）
+   ・ロゴを 200→130px（65%）に
+   ・空白の行をなくす：名乗りのすぐ下に住所、UBAKU のサイトの行のすぐ下にプライバシーポリシー（フッターが1行分低くなる）
+   ・左右は2段でそろえる：上＝ロゴとアイコン（文字の真ん中の高さをそろえる）、下＝名乗り＋住所と サイトの行＋© */
+footer > div:first-child br{display:none}   /* 名乗りと住所の間の空白の行をなくす（名乗り・住所はそれぞれ1行のかたまり） */
+footer .footer-right{gap:0}   /* タブレット・スマホの gap:16px にも勝つよう footer を付ける */
+footer .footer-right .links-row{margin-bottom:14px}   /* 間隔はアイコンの下だけに */
+footer .footer-family{margin-bottom:0}   /* 後ろの .footer-family の margin 10px に勝つよう footer を付ける */
+/* 「まちを想い…」の最初のかぎかっこは字の右半分にしか形がないので、左に半字ぶらさげて、ロゴの U・住所の〒と左の端をそろえる（日本語ページだけ） */
+html:not([lang="en"]) footer > div:first-child > span:first-of-type{text-indent:-.5em}
+html:not([lang="en"]) footer > div:first-child > span:first-of-type .phrase{text-indent:0}   /* 中のかたまりにも字下げが引き継がれて二重にずれるのを止める */
+@media (min-width: 1001px){
+  footer{align-items:stretch}
+  footer > div:first-child{display:flex;flex-direction:column;align-items:flex-start}
+  footer > div:first-child .footer-logo{margin:-3px 0 auto}   /* ロゴの文字の真ん中をアイコンの真ん中にそろえる（ロゴは上に Ū の横線がある分、文字が下に寄っているので3px上げる）。下は余りの空き */
+  footer .footer-right .links-row{margin-bottom:auto}
+  footer .footer-right .footer-family{margin-top:14px}
+}   /* 改行は使わず、ロゴ・名乗り・住所の3段を等しい間隔に（右の3段と高さをそろえる） */
+}
 footer .footer-logo::before,footer .footer-logo::after{-webkit-mask-position:left center;mask-position:left center}
 
 /* =========================================================

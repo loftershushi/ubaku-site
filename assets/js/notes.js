@@ -1,6 +1,27 @@
 /* noteの記事一覧（tools/make_notes.py で自動作成。手で直さない） */
 window.UBAKU_NOTES = [
   {
+    "title": "東川町クリスマスマーケット2026｜12月5日（土）・6日（日）せんとぴゅあで。木の家具と道産ワイン、手しごとの贈りものに出会う2日間",
+    "url": "https://note.com/ubaku_jp/n/nf9eb6984b271",
+    "date": "2026.12.01",
+    "source": "UBAKU",
+    "image": "https://assets.st-note.com/production/uploads/images/343434203/rectangle_large_type_2_bec29e5ff45fac28302be35211fc823d.jpeg?width=600"
+  },
+  {
+    "title": "旭山動物園の旅はどこに泊まる？｜美瑛の一棟貸しを拠点に、家族やグループで過ごす冬",
+    "url": "https://note.com/ubakuvilla/n/n7e07264f4465",
+    "date": "2026.12.01",
+    "source": "UBAKU Villa 宇莫別荘",
+    "image": "https://assets.st-note.com/production/uploads/images/343087998/rectangle_large_type_2_91129c13b2e3981b45f86be7afe94a37.jpeg?width=600"
+  },
+  {
+    "title": "雪の朝に、今日のスキー場を決める｜美瑛の一棟貸しを拠点に、富良野・旭川・東川のスキー場をめぐる冬",
+    "url": "https://note.com/ubakuvilla/n/nb159d9a4ccb8",
+    "date": "2026.12.01",
+    "source": "UBAKU Villa 宇莫別荘",
+    "image": "https://assets.st-note.com/production/uploads/images/342943407/rectangle_large_type_2_dd6dd1b44a9a482f990a4fd893d3a35b.jpeg?width=600"
+  },
+  {
     "title": "「おかのはた」を始めた理由｜美瑛の畑で捨てられていく野菜の話を聞いた",
     "url": "https://note.com/loftershushi/n/nfa07fcf09616",
     "date": "2026.11.28",
