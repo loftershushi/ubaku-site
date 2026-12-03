@@ -1,6 +1,27 @@
 /* noteの記事一覧（tools/make_notes.py で自動作成。手で直さない） */
 window.UBAKU_NOTES = [
   {
+    "title": "大学で叶わなかった建築を日本で働きながら｜二級建築士に合格した",
+    "url": "https://note.com/loftershushi/n/nad40ec8e9262",
+    "date": "2026.12.03",
+    "source": "mashu",
+    "image": "https://assets.st-note.com/production/uploads/images/344324488/rectangle_large_type_2_1d7d2e18bcb56e20525a7fae19ee6633.jpeg?width=600"
+  },
+  {
+    "title": "美瑛・東川町の冬とスキー｜町のスキー場と地元の冬の楽しみ方（2026-27シーズン）",
+    "url": "https://note.com/ubaku_jp/n/n8b4cc3f1bb15",
+    "date": "2026.12.03",
+    "source": "UBAKU",
+    "image": "https://assets.st-note.com/production/uploads/images/343940649/rectangle_large_type_2_92c35079ce186f7ce4cb91291b67b0e7.jpeg?width=600"
+  },
+  {
+    "title": "冬の青い池は夕方から見に行く｜美瑛の一棟貸しを拠点に、白金のライトアップと雪の夜",
+    "url": "https://note.com/ubakuvilla/n/nac6129f2d723",
+    "date": "2026.12.03",
+    "source": "UBAKU Villa 宇莫別荘",
+    "image": "https://assets.st-note.com/production/uploads/images/343928382/rectangle_large_type_2_6213d6b35c55bca28f47ed4ae1a37141.jpeg?width=600"
+  },
+  {
     "title": "東川町クリスマスマーケット2026｜12月5日（土）・6日（日）せんとぴゅあで。木の家具と道産ワイン、手しごとの贈りものに出会う2日間",
     "url": "https://note.com/ubaku_jp/n/nf9eb6984b271",
     "date": "2026.12.01",

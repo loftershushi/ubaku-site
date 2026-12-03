@@ -11,7 +11,7 @@
   // ?me=1 で自分の端末を除く・言語の切り替えで移ったときは元の参照元を渡す（2026-11-15）
   (function(){var p={};try{var q=location.search;if(/[?&]me=1(&|$)/.test(q))localStorage.setItem('ubaku-me','1');if(/[?&]me=0(&|$)/.test(q))localStorage.removeItem('ubaku-me');if(localStorage.getItem('ubaku-me'))p.traffic_type='internal';var r=sessionStorage.getItem('ubaku-ref');if(r){sessionStorage.removeItem('ubaku-ref');p.page_referrer=r;}}catch(e){}gtag('config','G-SPJCZM68CH',p);})();
 </script>
-<script src="../assets/js/lang.js?v=202612030118"></script>
+<script src="../assets/js/lang.js?v=202612040001"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UBAKU Consulting｜不動産開発・新規事業・宿の開業支援（北海道美瑛・東川町）</title>
 <meta name="description" content="宿と不動産の実務から、事業をかたちに。東京の大手不動産会社での実務と、北海道美瑛町で一棟貸しの宿「UBAKU Villa 宇莫別荘」を立ち上げた経験から、不動産開発会社・建設会社の事業企画や新規事業、宿泊施設の開業・運営を支援します。">
@@ -41,9 +41,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@400&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Jost:wght@200;300;400&family=EB+Garamond:wght@500&family=Murecho:wght@400&display=swap">
 
 <!-- デザイン：トップページと共通の style.css ＋ 下層ページ用の sub.css ＋ UBAKU Letter の札 -->
-<link rel="stylesheet" href="../assets/css/style.css?v=202612030118">
-<link rel="stylesheet" href="../assets/css/sub.css?v=202612030118">
-<link rel="stylesheet" href="../assets/css/letter.css?v=202612030118">
+<link rel="stylesheet" href="../assets/css/style.css?v=202612040001">
+<link rel="stylesheet" href="../assets/css/sub.css?v=202612040001">
+<link rel="stylesheet" href="../assets/css/letter.css?v=202612040001">
 
 <!-- Googleにページの内容を伝えるデータ（このページで受けている仕事） -->
 <script type="application/ld+json">
@@ -74,10 +74,10 @@
       <ul id="topbar-list">
         <li><a href="#approach">Concept</a></li>
         <li><a href="#services">Services</a></li>
-        <li><a href="#menu">Menu</a></li>
         <li><a href="#case">Case</a></li>
+        <li><a href="#free">Free</a></li>
+        <li><a href="#fee">Price</a></li>
         <li><a href="#faq">FAQ</a></li>
-        <li><a href="../design/">Design</a></li>
         <li><a href="#contact">Contact</a></li>
         <li class="lang-switch"><span aria-current="true">JA</span><span aria-hidden="true"> / </span><a href="../en/consulting/" lang="en" hreflang="en">EN</a></li>
       </ul>
@@ -93,10 +93,10 @@
     <ul>
       <li><a href="#approach">Concept</a></li>
       <li><a href="#services">Services</a></li>
-      <li><a href="#menu">Menu</a></li>
       <li><a href="#case">Case</a></li>
+      <li><a href="#free">Free</a></li>
+      <li><a href="#fee">Price</a></li>
       <li><a href="#faq">FAQ</a></li>
-      <li><a href="../design/">Design</a></li>
       <li><a href="#contact">Contact</a></li>
       <li class="lang-switch"><span aria-current="true">JA</span><span aria-hidden="true"> / </span><a href="../en/consulting/" lang="en" hreflang="en">EN</a></li>
     </ul>
@@ -156,152 +156,123 @@
       <h2 class="display">Services</h2>
       <span class="aside">3つの支援</span>
     </div>
+    <!-- 2026-12-03 見本：3枚とも「こんなとき → すること → できあがるもの」の同じ形 -->
     <div class="work-grid work-grid--3">
       <div class="work-item">
-        <span class="en kind">Real Estate</span>
+        <span class="en kind">01 Real Estate</span>
         <h3>不動産開発・事業企画</h3>
-        <p>賃貸マンション・オフィスビル・ホテル開発の事業立案、収支検証、商品企画、コンセプトづくりまで伴走し、グロス割や賃料の決め方、付加価値のつけ方、立地と需要を読み、選ばれる商品を、地域の事業者の方と一緒に組み立てます。</p>
+        <dl class="svc-steps">
+          <div><dt>こんなとき</dt><dd>賃貸マンション・オフィス・ホテルの企画と収支を、別の目線でも見てみたい。</dd></div>
+          <div><dt>すること</dt><dd>立地と需要の読み方、賃料の決め方、商品の企画、コンセプトづくり。</dd></div>
+          <div><dt>できあがるもの</dt><dd>事業の企画書と収支計画</dd></div>
+        </dl>
       </div>
       <div class="work-item">
-        <span class="en kind">New Business</span>
+        <span class="en kind">02 New Business</span>
         <h3>不動産の新規事業</h3>
-        <p>これまでと違う事業の立ち上げを支援します。たとえば、アパート経営の会社がサウナを、マンション開発の会社がオフィスやホテルをはじめるとき。市場の見方、事業として成り立つかの検討、小さく試して確かめる進め方まで。</p>
+        <dl class="svc-steps">
+          <div><dt>こんなとき</dt><dd>今までと違う事業をはじめたい。持っている土地や建物を生かしたい。道外の会社が、美瑛・東川で事業をはじめたい。</dd></div>
+          <div><dt>すること</dt><dd>市場の見方、事業として成り立つかの検討、小さく試して確かめる進め方。</dd></div>
+          <div><dt>できあがるもの</dt><dd>事業計画と、最初の一歩の進め方</dd></div>
+        </dl>
       </div>
       <div class="work-item">
-        <span class="en kind">Stay</span>
-        <h3>宿泊施設の開業・運営</h3>
-        <p>物件選びと収支の見通しから、予約サイトへの登録、撮影、清掃やゲスト対応の仕組みまで。オーナーが少ない手間で宿を回せる仕組みづくりを支援します。住宅宿泊管理業者として、運営のご相談にも応じます。</p>
-        <a class="en lines" href="#menu">メニューを見る →</a>
+        <span class="en kind">03 Stay</span>
+        <h3>宿の開業と運営</h3>
+        <dl class="svc-steps">
+          <div><dt>こんなとき</dt><dd>宿をはじめたい（会社の新規事業でも、個人でも）。今の宿の売上を上げたい。</dd></div>
+          <div><dt>すること</dt><dd>物件選びと収支、予約サイトの登録、撮影、清掃やゲスト対応の仕組み、料金の見直し。</dd></div>
+          <div><dt>できあがるもの</dt><dd>少ない手間で回る、宿の仕組み</dd></div>
+        </dl>
+        <p class="work-note">住宅宿泊管理業者として、運営の受託にも応じます。<br>国土交通大臣（01）第F06458号</p>
+      </div>
+    </div>
+    <!-- 3枚に共通の「頼み方」と「進め方」は1回だけ -->
+    <div class="svc-common">
+      <div>
+        <p class="svc-common-title">頼み方</p>
+        <ul class="brand-made"><li>スポットのご相談</li><li>プロジェクトごと</li><li>決まった期間の伴走</li></ul>
+      </div>
+      <div>
+        <p class="svc-common-title">進め方</p>
+        <ol class="svc-flow"><li>ご相談</li><li>現地・資料の確認</li><li>ご提案とお見積り</li><li>企画・実行</li><li>振り返り</li></ol>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ======================= ④ For｜こんな方へ ======================= -->
-<section id="for" class="sub-sec wrap">
+<!-- ======================= ④ ご相談の例（2026-12-03 見本：名前・場所はぼかす） ======================= -->
+<section id="examples" class="sub-sec wrap">
   <div class="sec-head">
-    <h2 class="display">For</h2>
-    <span class="aside">こんな方へ</span>
+    <h2 class="display">Examples</h2>
+    <span class="aside">ご相談の例</span>
   </div>
+  <p class="sec-lead">これまでにいただいたご相談の一部です。お客様のお名前や場所は伏せています。</p>
   <div class="cards cards--2">
-    <article class="card js-reveal">
-      <span class="label">Developer</span>
-      <h3>不動産開発会社・デベロッパーの方</h3>
-      <p class="body">収益不動産の企画や事業収支を、東京の目線でも見てみたい。宿泊や新しい用途の開発に挑戦したい。</p>
-    </article>
-    <article class="card js-reveal">
-      <span class="label">Construction</span>
-      <h3>建設会社・工務店の方</h3>
-      <p class="body">建てるだけでなく、自社で不動産事業をはじめたい。保有する土地や建物を、事業として<span class="nw">活かしたい。</span></p>
-    </article>
-    <article class="card js-reveal">
-      <span class="label">Owner</span>
-      <h3>宿をはじめたいオーナーの方</h3>
-      <p class="body">空き家や使っていない建物で、宿を開きたい。開業したものの、運営の手間や集客に悩んでいる。</p>
-    </article>
-    <article class="card js-reveal">
-      <span class="label">Company</span>
-      <h3><span class="phrase">地域で</span><span class="phrase">新しい事業を</span><span class="phrase">考える方</span></h3>
-      <p class="body">遊休不動産の活用や、地域に人を呼ぶ新しい事業を、企画の段階から一緒に考えたい。</p>
-    </article>
+    <article class="card js-reveal"><span class="label">事業企画</span><h3><span class="phrase">建て替えか、改修か。</span><span class="phrase">観光施設の</span><span class="phrase">事業収支を比べたい。</span></h3></article>
+    <article class="card js-reveal"><span class="label">宿の運営</span><h3><span class="phrase">開業して1年。</span><span class="phrase">料金の決め方を見直して、</span><span class="phrase">2件目も考えたい。</span></h3></article>
+    <article class="card js-reveal"><span class="label">宿の開業</span><h3><span class="phrase">海外に住みながら、</span><span class="phrase">北海道で宿をはじめたい。</span></h3></article>
+    <article class="card js-reveal"><span class="label">新規事業</span><h3><span class="phrase">道外の会社として、</span><span class="phrase">美瑛・東川で</span><span class="phrase">滞在の拠点をつくりたい。</span></h3></article>
   </div>
-</section>
-
-<!-- ======================= ⑤ Menu｜宿の開業・運営支援のメニュー（2026-10-25 mashuさん：金額は載せず「お気軽にご相談・お見積り」に） =======================
-     金額は 2026-10-12 mashuさん案。原稿・料金の元は 50_Services（Design・Consulting）\01_サービス・料金
-     ※ 法務系（旅館業法・用途地域・建築や消防の確認）は、見直しで決まったら「開業前」に足す -->
-<section id="menu" class="sub-sec wrap">
-  <div class="sec-head">
-    <h2 class="display">Menu</h2>
-    <span class="aside">宿の開業・運営支援のメニュー</span>
-  </div>
-  <p class="sec-lead">宿をはじめる前から、開業後まで。3つの段階に分けて、いまのあなたに必要なところだけをお手伝いします。</p>
-  <div class="cards cards--3">
-    <article class="card js-reveal">
-      <span class="label">01｜開業前</span>
-      <h3>夢を、かたちにする。</h3>
-      <dl class="price-list">
-        <div><dt>物件選定サポート</dt></div>
-        <div><dt>収支シミュレーション</dt></div>
-        <div><dt>競合調査</dt></div>
-        <div><dt>コンセプト提案</dt></div>
-        <!-- デザインの仕事は Design のページへ案内する -->
-        <div><dt>ビジュアルデザイン</dt><dd class="to-design"><a href="../design/#fee">UBAKU Design →</a></dd></div>
-        <div><dt>デザイン監修</dt><dd class="to-design"><a href="../design/#fee">UBAKU Design →</a></dd></div>
-        <div><dt>家具選定サポート</dt><dd class="to-design"><a href="../design/#fee">UBAKU Design →</a></dd></div>
-      </dl>
-    </article>
-    <article class="card js-reveal">
-      <span class="label">02｜立ち上げ</span>
-      <h3>宿を、世界に届ける。</h3>
-      <dl class="price-list">
-        <div><dt>説明文章作成</dt></div>
-        <div><dt>自動返信設定</dt></div>
-        <div><dt>予約サイト（OTA）登録・初期設定</dt></div>
-        <div><dt>ハウスルール作成</dt></div>
-        <div><dt>写真撮影</dt></div>
-        <div><dt>HP作成</dt><dd class="to-design"><a href="../design/#fee">UBAKU Design →</a></dd></div>
-      </dl>
-    </article>
-    <article class="card js-reveal">
-      <span class="label">03｜運営サポート</span>
-      <h3>宿を、育て続ける。</h3>
-      <dl class="price-list">
-        <div><dt>月次レポート</dt></div>
-        <div><dt>運営改善コンサル</dt></div>
-        <div><dt>レビュー改善提案</dt></div>
-        <div><dt>運営の受託（住宅宿泊管理業）</dt></div>
-      </dl>
-      <p class="support-note">基本は、オーナーご自身が少ない手間で回せる仕組みづくりと、改善の相談で支えます。住宅宿泊事業の宿の運営を任せたい方は、地域や条件に合わせてご相談に応じます。<span class="reg-no">住宅宿泊管理業者　国土交通大臣（01）第F06458号</span></p>
-    </article>
-  </div>
-  <p class="menu-cta">費用は、ご相談の内容や建物の規模に合わせてお見積りします。まずはお気軽に<span class="nw">ご相談ください。</span></p>
 </section>
 
 <!-- ======================= ⑥ Case｜事例（トップの Villa と同じ形） ======================= -->
 <section id="case" class="business wrap">
   <div class="sec-head">
     <h2 class="display">Case</h2>
-    <span class="aside">まず、自分たちの宿で試した。</span>
+    <span class="aside">自分たちで、事業を回している。</span>
   </div>
   <article class="villa">
-    <div class="photo zoom"><img src="../assets/img/consulting/ubaku-villa.webp" alt="雪景色の中の UBAKU Villa 宇莫別荘" width="1535" height="1025" loading="lazy"></div>
+    <div class="photo zoom"><img src="../assets/img/consulting/ubaku-villa-dusk.webp" alt="夕暮れの雪原に灯りがともる UBAKU Villa 宇莫別荘" width="1536" height="1024" loading="lazy"></div>
     <div class="villa-text">
       <span class="label">Case 01｜北海道美瑛町</span>
       <h3 class="biz-name">UBAKU Villa <span class="biz-name-jp">宇莫別荘</span></h3>
       <p class="catch">1日1組限定の、一棟貸しの宿。</p>
       <p class="body">美瑛の集落・中宇莫別に建つ1968年築、半世紀を超えて受け継がれてきた元農家住宅を、物件探しから自分たちで手がけ、2026年1月に開業しました。宿の開業・運営の支援は、すべてこの宿で一度試したことがもとになっています。</p>
-      <ol class="timeline">
-        <li><span>Step 1</span><span>物件の取得・建物の調査</span></li>
-        <li><span>Step 2</span><span>事業計画・収支計画、融資の申し込み</span></li>
-        <li><span>Step 3</span><span>フルリノベーション</span></li>
-        <li><span>Step 4</span><span>旅館業の許可、予約サイトの準備など</span></li>
-        <li><span>Step 5</span><span>開業。少ない人数で回せる運営へ</span></li>
-      </ol>
+      <ul class="case-nums">
+        <li><b>2026.1</b>開業</li>
+        <li><b>80%+</b>海外からのゲスト</li>
+        <li><b>9.7<small>/10</small></b>Booking.com のクチコミ</li>
+        <li><b>3期連続</b>Airbnb スーパーホスト</li>
+      </ul>
+      <p class="case-note">数字は2026年10月時点</p>
       <a class="more" href="../works/ubaku-villa/#space">改修のビフォー・アフターを見る（UBAKU Design）</a>
     </div>
   </article>
 </section>
 
-<!-- ======================= ⑦ Numbers（丘の帯） ======================= -->
-<section class="numbers">
+<!-- ======================= ⑦ 無料で使えるもの（2026-12-03 見本。公開されたものから順に足す） ======================= -->
+<section id="free" class="numbers">
   <svg class="hill" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><path class="hill-fill" d="M0 0 L0 88 C 280 88, 460 10, 760 14 S 1200 92, 1440 52 L1440 0 Z"/></svg>
   <div class="wrap">
     <div class="sec-head">
-      <h2 class="display">Numbers</h2>
-      <span class="aside">数字で見る宇莫別荘</span>
+      <h2 class="display">Free</h2>
+      <span class="aside">無料で使えるもの</span>
     </div>
-    <ul class="numbers-grid">
-      <li><span class="num">2026.1</span><p>UBAKU Villa 宇莫別荘、開業</p></li>
-      <li><span class="num">1日1組</span><p>一棟まるごと、最大10名まで</p></li>
-      <li><span class="num">80%+</span><p>海外から訪れるゲストの割合（2026年10月時点）</p></li>
-      <li><span class="num">9.7<small>/10</small></span><p>Booking.com のクチコミスコア（2026年10月時点）</p></li>
-      <li><span class="num">3期連続</span><p>Airbnb のスーパーホストに認定（2026年10月時点）</p></li>
-    </ul>
+    <div class="cards cards--2">   <!-- 2026-12-03 査定と収支の道具は載せない（mashuさん） -->
+      <article class="card js-reveal">
+        <span class="label">2027年1月から・毎月</span>
+        <h3>美瑛・東川町の宿泊動向レポート</h3>
+        <p class="body">一棟貸しの宿の料金と予約の入り方を、毎月まとめてお届けします。</p>
+      </article>
+    </div>
   </div>
 </section>
 
-<!-- ======================= ⑧ FAQ｜よくあるご質問 ======================= -->
+<!-- ======================= ⑧ Price｜料金と頼み方（金額は出さない） ======================= -->
+<section id="fee" class="sub-sec wrap">
+  <div class="sec-head">
+    <h2 class="display">Price</h2>
+    <span class="aside">料金と頼み方</span>
+  </div>
+  <div class="cards cards--3">
+    <article class="card js-reveal"><span class="label">01</span><h3>初回のご相談は無料</h3><p class="body">いまの状況と、考えていることをうかがいます。オンラインでも、美瑛・東川町で直接でも。</p></article>
+    <article class="card js-reveal"><span class="label">02</span><h3>費用はお見積りで</h3><p class="body">ご相談の内容と期間に合わせてお見積りします。</p></article>
+    <article class="card js-reveal"><span class="label">03</span><h3>一部だけでも</h3><p class="body">収支の確認だけ、予約サイトの登録だけなど、必要なところだけのご依頼も歓迎です。</p></article>
+  </div>
+</section>
+
+<!-- ======================= ⑨ FAQ｜よくあるご質問 ======================= -->
 <section id="faq" class="sub-sec wrap">
   <div class="sec-head">
     <h2 class="display">FAQ</h2>
@@ -313,16 +284,12 @@
       <p>はい。不動産開発会社・デベロッパー・建設会社の方からの、事業企画や新規事業のご相談をお受けしています。スポットのご相談から、一定の期間の伴走まで、内容に合わせてご提案します。</p>
     </details>
     <details>
-      <summary>旭川や道内の会社でも、東京の知見は役に立ちますか？</summary>
-      <p>東京の事例をそのまま持ち込むのではなく、地域の需要や事業規模に合わせて組み立て直します。北海道で自分たちの宿を立ち上げた経験があるからこそ、地方の実情に合うかたちを一緒に探せます。</p>
+      <summary>道外の会社でも相談できますか？</summary>
+      <p>はい。美瑛・東川町で事業をはじめたい道外の会社からのご相談もお受けしています。土地の事情や季節ごとの需要など、地元で宿を営んでいるからこそわかることをお伝えします。</p>
     </details>
     <details>
       <summary>宿の運営をまるごとお願いできますか？</summary>
       <p>UBAKU は住宅宿泊管理業者として登録しています（国土交通大臣（01）第F06458号）。住宅宿泊事業の届出をした宿の運営の受託も、地域や条件に合わせてご相談に応じます。オーナーご自身が少ない手間で宿を回せる仕組みづくりの支援も、あわせて行っています。</p>
-    </details>
-    <details>
-      <summary>一部だけお願いすることはできますか？</summary>
-      <p>はい。予約サイトの登録だけ、撮影だけ、といったご相談も歓迎です。必要なものを、必要なだけお手伝いします。</p>
     </details>
     <details>
       <summary>物件の売買や仲介もお願いできますか？</summary>
@@ -337,9 +304,9 @@
     <div>
       <span class="label">Design｜考える</span>
       <p class="biz-name">UBAKU Design</p>
-      <p class="body">建物の改修は、UBAKU Design がデザイン監修とプロデュースで伴走します。宇莫別荘の改修のビフォー・アフターも、こちらでご覧いただけます。</p>
+      <p class="body">空間デザイン（建物改修のデザイン監修）とビジュアルデザイン（ブランディング・Webサイト制作）は、UBAKU Design がお手伝いします。</p>
     </div>
-    <a class="more" href="../design/">改修の実績を見る →</a>
+    <a class="more" href="../design/">UBAKU Design を見る →</a>
   </div>
 </section>
 
@@ -376,13 +343,13 @@
           <option value="">選択してください</option>
           <option>不動産・事業企画</option>
           <option>宿の開業・運営</option>
-          <option>デザイン監修・改修プロデュース</option>
-          <option>ブランディング（ビジュアル・Webデザイン）</option>
+          <option>空間デザイン（建物改修のデザイン監修）</option>
+          <option>ビジュアルデザイン（ブランディング）</option>
+          <option>Webサイト制作</option>
           <option>宿泊について</option>
           <option>移住・二拠点</option>
           <option>野菜・食</option>
           <option>取材・メディア・協業</option>
-          <option>資料請求（開業支援・運営受託・ブランド）</option>
           <option>その他</option>
         </select>
       </div>
@@ -421,9 +388,9 @@
 </section>
 
 <script src="https://web3forms.com/client/script.js" async defer></script>
-<script src="../assets/js/main.js?v=202612030118"></script>
+<script src="../assets/js/main.js?v=202612040001"></script>
 <!-- UBAKU Letter：右下の札だけ（data-band="off" でページの中の購読欄は入れない） -->
-<script src="../assets/js/letter.js?v=202612030118" data-privacy="../privacy/" data-band="off"></script>
+<script src="../assets/js/letter.js?v=202612040001" data-privacy="../privacy/" data-band="off"></script>
 
 <!-- ページの一番上へ戻るボタン（矢印だけ。スクロールすると右下の UBAKU Letter の札の上に出る。2026-10-25） -->
 <a class="to-top" href="#" aria-label="ページの一番上へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a>

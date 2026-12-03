@@ -688,3 +688,31 @@
   .hero .nav .nav-menu{flex:none;margin-left:12px}
 }
 html[lang="en"] .nav-tagline{text-wrap:balance}   /* 最後の行に Hokkaido だけ残らないように */
+
+
+/* ===== 2026-12-03 Design・Consulting の作り直し（mashuさん承認） =====
+   Design：2つのデザイン（空間デザイン・ビジュアルデザイン）のカード
+   Consulting：3つの支援を「こんなとき → すること → できあがるもの」の同じ形に・頼み方と進め方・ご相談の例・事例の数字 */
+.page-design .work-grid--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:767px){.page-design .work-grid--2{grid-template-columns:minmax(0,1fr)}}
+.page-design .work-item .work-sub{font-size:14px;color:var(--accent-hl);margin:-4px 0 12px;letter-spacing:.04em}
+.page-design .work-item .brand-made{margin:16px 0 0}
+.page-design .work-item .work-note{font-size:13px;line-height:1.9;opacity:.8;margin-top:14px}
+.page-consulting .svc-steps{margin:8px 0 0}
+.page-consulting .svc-steps div{padding:12px 0;border-top:1px solid rgba(0,0,0,.08)}
+.page-consulting .svc-steps dt{font-size:12px;letter-spacing:.08em;color:var(--accent-hl);margin-bottom:4px}
+.page-consulting .svc-steps dd{margin:0;font-size:14px;line-height:1.9;text-align:justify}
+.page-consulting .work-item .work-note{font-size:12px;line-height:1.8;opacity:.75;margin-top:10px}
+.page-consulting .svc-common{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;margin-top:64px;padding-top:32px;border-top:1px solid rgba(0,0,0,.12)}
+.page-consulting .svc-common-title{font-size:15px;margin-bottom:14px}
+.page-consulting .svc-flow{list-style:none;display:flex;flex-wrap:wrap;gap:8px 0;padding:0;margin:0;counter-reset:f}
+.page-consulting .svc-flow li{counter-increment:f;font-size:14px;white-space:nowrap}
+.page-consulting .svc-flow li::before{content:counter(f,decimal-leading-zero) " ";color:var(--accent-hl);font-family:Jost,sans-serif;margin-right:4px}
+.page-consulting .svc-flow li:not(:last-child)::after{content:"→";margin:0 12px;opacity:.4}
+.page-consulting .case-nums{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;padding:0;margin:24px 0 6px}
+.page-consulting .case-nums li{font-size:13px;line-height:1.6}
+.page-consulting .case-nums b{display:block;font-family:Jost,sans-serif;font-weight:300;font-size:30px;color:var(--accent-hl);line-height:1.2}
+.page-consulting .case-nums small{font-size:14px}
+.page-consulting .case-note{font-size:11px;opacity:.6;margin-bottom:20px}
+.page-consulting #examples .card h3{font-size:18px;line-height:1.7}
+@media (max-width:767px){.page-consulting .svc-common{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:40px}}

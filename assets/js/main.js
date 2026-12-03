@@ -588,6 +588,13 @@ document.querySelectorAll('.js-mail').forEach(function (a) {
   a.addEventListener('click', function () { sendGA('email_click', { place: 'link' }); });   // メールアドレスを押した
 });
 
+// 「Contact」「お問い合わせ」へのリンクが押されたら、どのページのどこから押されたかを記録する（2026-12-03）
+document.querySelectorAll('a[href$="#contact"]:not(.js-mail-btn)').forEach(function (a) {
+  a.addEventListener('click', function () {
+    sendGA('contact_click', { page: location.pathname, link_text: (a.textContent || '').trim().slice(0, 40) });
+  });
+});
+
 (function () {
   var form = document.getElementById('contact-form');
   var status = document.getElementById('form-status');
@@ -603,6 +610,7 @@ document.querySelectorAll('.js-mail').forEach(function (a) {
     // 件名に種別を入れる（メールソフトで振り分けやすくするため）
     var data = new FormData(form);
     data.set('subject', '【ubaku.jp】お問い合わせ' + (EN ? '・英語版' : '') + '（' + (data.get('type') || 'その他') + '）');
+    var sentType = data.get('type') || 'その他';   // 記録用に、送る前の種別を覚えておく（送信後にフォームを空にするため）
 
     // Web3Formsに送る（JSONで結果を受け取る）
     fetch(form.action, {
@@ -614,7 +622,8 @@ document.querySelectorAll('.js-mail').forEach(function (a) {
         if (!res.ok || !json.success) throw new Error(json.message || 'send failed');
       });
     }).then(function () {
-      sendGA('generate_lead', { form: 'contact', lang: EN ? 'en' : 'ja' });   // 問い合わせの送信に成功した
+      // 問い合わせの送信に成功した。どのページから・どの種別かも一緒に送る（2026-12-03。Design・Consulting の直しの効き目を毎週の振り返りで見るため）
+      sendGA('generate_lead', { form: 'contact', lang: EN ? 'en' : 'ja', page: location.pathname, inquiry_type: sentType });
       form.reset();
       if (window.hcaptcha) { try { window.hcaptcha.reset(); } catch (err) {} }
       status.textContent = EN ? 'Thank you. Your message has been sent. We will reply to your email address within 5 business days.' : '送信しました。お問い合わせありがとうございます。内容を確認のうえ、5営業日以内にご入力のメールアドレスへご連絡します。';   // 自動返信はないので、いつ返事が来るかをここで伝える（2026-10-26）
