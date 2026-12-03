@@ -11,7 +11,7 @@
   // ?me=1 で自分の端末を除く・言語の切り替えで移ったときは元の参照元を渡す（2026-11-15）
   (function(){var p={};try{var q=location.search;if(/[?&]me=1(&|$)/.test(q))localStorage.setItem('ubaku-me','1');if(/[?&]me=0(&|$)/.test(q))localStorage.removeItem('ubaku-me');if(localStorage.getItem('ubaku-me'))p.traffic_type='internal';var r=sessionStorage.getItem('ubaku-ref');if(r){sessionStorage.removeItem('ubaku-ref');p.page_referrer=r;}}catch(e){}gtag('config','G-SPJCZM68CH',p);})();
 </script>
-<script src="../../assets/js/lang.js?v=202612040001"></script>
+<script src="../../assets/js/lang.js?v=202612040016"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UBAKU Consulting | Real Estate, New Business, and Lodging Support</title>
 <meta name="description" content="Real estate planning, new businesses, and lodging support for developers and builders in Hokkaido, by the team behind UBAKU Villa 宇莫別荘.">
@@ -41,8 +41,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@400&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Jost:wght@200;300;400&family=EB+Garamond:wght@500&family=Murecho:wght@400&display=swap">
 
 <!-- デザイン：トップページと共通の style.css ＋ 下層ページ用の sub.css ＋ UBAKU Letter の札 -->
-<link rel="stylesheet" href="../../assets/css/style.css?v=202612040001">
-<link rel="stylesheet" href="../../assets/css/sub.css?v=202612040001">
+<link rel="stylesheet" href="../../assets/css/style.css?v=202612040016">
+<link rel="stylesheet" href="../../assets/css/sub.css?v=202612040016">
 
 <!-- Googleにページの内容を伝えるデータ（このページで受けている仕事） -->
 <script type="application/ld+json">
@@ -73,10 +73,10 @@
       <ul id="topbar-list">
         <li><a href="#approach">Concept</a></li>
         <li><a href="#services">Services</a></li>
-        <li><a href="#menu">Menu</a></li>
         <li><a href="#case">Case</a></li>
+        <li><a href="#free">Free</a></li>
+        <li><a href="#fee">Price</a></li>
         <li><a href="#faq">FAQ</a></li>
-        <li><a href="../design/">Design</a></li>
         <li><a href="#contact">Contact</a></li><li class="lang-switch"><a href="../../consulting/" lang="ja" hreflang="ja">JA</a><span aria-hidden="true"> / </span><span aria-current="true">EN</span></li>
       </ul>
     </nav>
@@ -91,10 +91,10 @@
     <ul>
       <li><a href="#approach">Concept</a></li>
       <li><a href="#services">Services</a></li>
-      <li><a href="#menu">Menu</a></li>
       <li><a href="#case">Case</a></li>
+      <li><a href="#free">Free</a></li>
+      <li><a href="#fee">Price</a></li>
       <li><a href="#faq">FAQ</a></li>
-      <li><a href="../design/">Design</a></li>
       <li><a href="#contact">Contact</a></li><li class="lang-switch"><a href="../../consulting/" lang="ja" hreflang="ja">JA</a><span aria-hidden="true"> / </span><span aria-current="true">EN</span></li>
     </ul>
   </nav>
@@ -153,113 +153,73 @@
       <h2 class="display">Services</h2>
       <span class="aside">Three kinds of support</span>
     </div>
+    <!-- 2026-12-04 見本：日本語版と同じく「こんなとき → すること → できあがるもの」 -->
     <div class="work-grid work-grid--3">
       <div class="work-item">
-        <span class="en kind">Real Estate</span>
+        <span class="en kind">01 Real Estate</span>
         <h3>Real Estate Development and Planning</h3>
-        <p>From business planning for rental apartments, office buildings, and hotels to financial review, product planning, and concept development. We look at pricing, rents, added value, location, and demand, and build products people choose, together with local companies.</p>
+        <dl class="svc-steps">
+          <div><dt>When</dt><dd>You want a second view on planning and financials for rental apartments, offices, or hotels.</dd></div>
+          <div><dt>What we do</dt><dd>Reading location and demand, setting rents, product planning, and concept development.</dd></div>
+          <div><dt>What you get</dt><dd>A business plan and financial projections</dd></div>
+        </dl>
       </div>
       <div class="work-item">
-        <span class="en kind">New Business</span>
+        <span class="en kind">02 New Business</span>
         <h3>New Real Estate Businesses</h3>
-        <p>We support launching something different from what you do today. For example, an apartment company starting a sauna, or a condominium developer entering offices or hotels. From reading the market and testing viability to trying it small and confirming it works.</p>
+        <dl class="svc-steps">
+          <div><dt>When</dt><dd>You want to start something new, or put your land and buildings to work. Or your company is outside Hokkaido and wants to start a business in Biei or Higashikawa.</dd></div>
+          <div><dt>What we do</dt><dd>Reading the market, testing whether the business works, and planning small trials to confirm it.</dd></div>
+          <div><dt>What you get</dt><dd>A business plan and a clear first step</dd></div>
+        </dl>
       </div>
       <div class="work-item">
-        <span class="en kind">Stay</span>
+        <span class="en kind">03 Stay</span>
         <h3>Opening and Running Lodgings</h3>
-        <p>From choosing a property and forecasting the numbers to booking site registration, photography, and systems for cleaning and guest care. We help owners run a lodging with little effort. As a registered Residential Lodging Management Operator, we also take inquiries about operations.</p>
-        <a class="en lines" href="#menu">See the menu →</a>
+        <dl class="svc-steps">
+          <div><dt>When</dt><dd>You want to open a lodging, as a company or as an individual. Or you want your lodging to earn more.</dd></div>
+          <div><dt>What we do</dt><dd>Property selection and financials, booking site registration, photography, systems for cleaning and guest care, and pricing reviews.</dd></div>
+          <div><dt>What you get</dt><dd>A lodging that runs with little effort</dd></div>
+        </dl>
+        <p class="work-note">As a registered Residential Lodging Management Operator, we also take on contract operations.<br>Minister of Land, Infrastructure, Transport and Tourism (01) No. F06458</p>
+      </div>
+    </div>
+    <!-- 3枚に共通の「頼み方」と「進め方」は1回だけ -->
+    <div class="svc-common">
+      <div>
+        <p class="svc-common-title">How to work with us</p>
+        <ul class="brand-made"><li>One-off advice</li><li>By project</li><li>Support over a set period</li></ul>
+      </div>
+      <div>
+        <p class="svc-common-title">How we work</p>
+        <ol class="svc-flow"><li>Consultation</li><li>Site and document review</li><li>Proposal and quote</li><li>Planning and execution</li><li>Review</li></ol>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ======================= ④ For｜こんな方へ ======================= -->
-<section id="for" class="sub-sec wrap">
+<section id="examples" class="sub-sec wrap">
   <div class="sec-head">
-    <h2 class="display">For</h2>
-    <span class="aside">Who we work with</span>
+    <h2 class="display">Examples</h2>
+    <span class="aside">What people ask us</span>
   </div>
+  <p class="sec-lead">A few of the consultations we have received. Names and places are kept private.</p>
   <div class="cards cards--2">
-    <article class="card js-reveal">
-      <span class="label">Developer</span>
-      <h3>Real estate developers</h3>
-      <p class="body">You want a Tokyo view on income property planning and financials. You want to try lodging or other new uses.</p>
-    </article>
-    <article class="card js-reveal">
-      <span class="label">Construction</span>
-      <h3>Builders and contractors</h3>
-      <p class="body">You want to go beyond building and start your own real estate business. You want to put your land and buildings to work.</p>
-    </article>
-    <article class="card js-reveal">
-      <span class="label">Owner</span>
-      <h3>Owners opening a lodging</h3>
-      <p class="body">You want to open a lodging in an empty or unused building. Or you have opened, and running it or attracting guests is a struggle.</p>
-    </article>
-    <article class="card js-reveal">
-      <span class="label">Company</span>
-      <h3>Planners of new local businesses</h3>
-      <p class="body">You want to plan, from the very start, how to use idle property or a new business that brings people to the region.</p>
-    </article>
+    <article class="card js-reveal"><span class="label">Business planning</span><h3>Rebuild or renovate? We want to compare the finances of a tourist facility.</h3></article>
+    <article class="card js-reveal"><span class="label">Running a lodging</span><h3>One year since opening. We want to rethink our pricing and plan a second property.</h3></article>
+    <article class="card js-reveal"><span class="label">Opening a lodging</span><h3>I live overseas and want to open a lodging in Hokkaido.</h3></article>
+    <article class="card js-reveal"><span class="label">New business</span><h3>As a company from outside Hokkaido, we want to build a base for stays in Biei and Higashikawa.</h3></article>
   </div>
 </section>
 
-<!-- ======================= ⑤ Menu｜宿の開業・運営支援のメニュー（2026-10-25 mashuさん：金額は載せず「お気軽にご相談・お見積り」に） =======================
-     金額は 2026-10-12 mashuさん案。原稿・料金の元は 50_Services（Design・Consulting）\01_サービス・料金
-     ※ 法務系（旅館業法・用途地域・建築や消防の確認）は、見直しで決まったら「開業前」に足す -->
-<section id="menu" class="sub-sec wrap">
-  <div class="sec-head">
-    <h2 class="display">Menu</h2>
-    <span class="aside">Support for opening and running a lodging</span>
-  </div>
-  <p class="sec-lead">From before you open to long after. Three stages, and we help only where you need it now.</p>
-  <div class="cards cards--3">
-    <article class="card js-reveal">
-      <span class="label">01 | Before opening</span>
-      <h3>Giving the dream a shape.</h3>
-      <dl class="price-list">
-        <div><dt>Property selection support</dt></div>
-        <div><dt>Financial simulation</dt></div>
-        <div><dt>Competitor research</dt></div>
-        <div><dt>Concept proposal</dt></div>
-        <!-- デザインの仕事は Design のページへ案内する -->
-        <div><dt>Visual design</dt><dd class="to-design"><a href="../design/#fee">UBAKU Design →</a></dd></div>
-        <div><dt>Design supervision</dt><dd class="to-design"><a href="../design/#fee">UBAKU Design →</a></dd></div>
-        <div><dt>Furniture selection support</dt><dd class="to-design"><a href="../design/#fee">UBAKU Design →</a></dd></div>
-      </dl>
-    </article>
-    <article class="card js-reveal">
-      <span class="label">02 | Launch</span>
-      <h3>Taking your lodging to the world.</h3>
-      <dl class="price-list">
-        <div><dt>Listing copy</dt></div>
-        <div><dt>Auto-reply setup</dt></div>
-        <div><dt>Booking site (OTA) registration and setup</dt></div>
-        <div><dt>House rules</dt></div>
-        <div><dt>Photography</dt></div>
-        <div><dt>Website creation</dt><dd class="to-design"><a href="../design/#fee">UBAKU Design →</a></dd></div>
-      </dl>
-    </article>
-    <article class="card js-reveal">
-      <span class="label">03 | Operations support</span>
-      <h3>Keeping your lodging growing.</h3>
-      <dl class="price-list">
-        <div><dt>Monthly reports</dt></div>
-        <div><dt>Operations consulting</dt></div>
-        <div><dt>Review improvement advice</dt></div>
-        <div><dt>Contract operations (residential lodging management)</dt></div>
-      </dl>
-      <p class="support-note">Our core support is building systems owners can run with little effort, and advising on improvements. If you want to entrust the operation of a residential lodging business, we can discuss it based on area and conditions. <span class="reg-no">Residential Lodging Management Operator: Minister of Land, Infrastructure, Transport and Tourism (01) No. F06458</span></p>
-    </article>
-  </div>
-  <p class="menu-cta">Fees are quoted based on what you need and the size of the building. Please feel free to ask.</p>
-</section>
+
 
 <!-- ======================= ⑥ Case｜事例（トップの Villa と同じ形） ======================= -->
 <section id="case" class="business wrap">
   <div class="sec-head">
     <h2 class="display">Case</h2>
-    <span class="aside">We tried it at our own villa first.</span>
+    <span class="aside">We run a business ourselves.</span>
   </div>
   <article class="villa">
     <div class="photo zoom"><img src="../../assets/img/consulting/ubaku-villa-dusk.webp" alt="UBAKU Villa 宇莫別荘 with its lights on, in the snow at dusk" width="1536" height="1024" loading="lazy"></div>
@@ -268,33 +228,46 @@
       <h3 class="biz-name">UBAKU Villa <span class="biz-name-jp">宇莫別荘</span></h3>
       <p class="catch">A private villa for one group a day.</p>
       <p class="body">A former farmhouse built in 1968 and passed down for over half a century, in Naka-Ubakubetsu, Biei. We took it on ourselves, from finding the property, and opened in January 2026. All of our lodging support comes from what we first tried here.</p>
-      <ol class="timeline">
-        <li><span>Step 1</span><span>Acquiring the property and surveying the building</span></li>
-        <li><span>Step 2</span><span>Business and financial plans, and a loan application</span></li>
-        <li><span>Step 3</span><span>Full renovation</span></li>
-        <li><span>Step 4</span><span>Lodging business license, booking site preparation, and more</span></li>
-        <li><span>Step 5</span><span>Opening, with operations run by a small team</span></li>
-      </ol>
+      <ul class="case-nums">
+        <li><b>2026.1</b>Opened</li>
+        <li><b>80%+</b>Guests from overseas</li>
+        <li><b>9.7<small>/10</small></b>Booking.com reviews</li>
+        <li><b>3 in a row</b>Airbnb Superhost</li>
+      </ul>
+      <p class="case-note">Figures as of October 2026</p>
       <a class="more" href="../works/ubaku-villa/#space">See the renovation before and after (UBAKU Design)</a>
     </div>
   </article>
 </section>
 
-<!-- ======================= ⑦ Numbers（丘の帯） ======================= -->
-<section class="numbers">
+<!-- ======================= ⑦ 無料で使えるもの（公開されたものから順に足す） ======================= -->
+<section id="free" class="numbers">
   <svg class="hill" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><path class="hill-fill" d="M0 0 L0 88 C 280 88, 460 10, 760 14 S 1200 92, 1440 52 L1440 0 Z"/></svg>
   <div class="wrap">
     <div class="sec-head">
-      <h2 class="display">Numbers</h2>
-      <span class="aside">UBAKU Villa 宇莫別荘 by the numbers</span>
+      <h2 class="display">Free</h2>
+      <span class="aside">Free to use</span>
     </div>
-    <ul class="numbers-grid">
-      <li><span class="num">2026.1</span><p>UBAKU Villa 宇莫別荘 opens</p></li>
-      <li><span class="num">1<small> group a day</small></span><p>The whole house, for up to 10 guests</p></li>
-      <li><span class="num">80%+</span><p>Share of guests from overseas (as of October 2026)</p></li>
-      <li><span class="num">9.7<small>/10</small></span><p>Booking.com review score (as of October 2026)</p></li>
-      <li><span class="num">3<small> in a row</small></span><p>Consecutive Airbnb Superhost periods (as of October 2026)</p></li>
-    </ul>
+    <div class="cards cards--2">
+      <article class="card js-reveal">
+        <span class="label">Monthly, from January 2027</span>
+        <h3>Lodging Trend Report for Biei and Higashikawa</h3>
+        <p class="body">A monthly summary of prices and booking patterns for private rental lodgings.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= ⑧ Price｜料金と頼み方（金額は出さない） ======================= -->
+<section id="fee" class="sub-sec wrap">
+  <div class="sec-head">
+    <h2 class="display">Price</h2>
+    <span class="aside">Fees and how to start</span>
+  </div>
+  <div class="cards cards--3">
+    <article class="card js-reveal"><span class="label">01</span><h3>Your first consultation is free</h3><p class="body">Tell us where you are now and what you have in mind. Online, or in person in Biei or Higashikawa.</p></article>
+    <article class="card js-reveal"><span class="label">02</span><h3>Fees are quoted for each project</h3><p class="body">We quote based on what you need and how long the support lasts.</p></article>
+    <article class="card js-reveal"><span class="label">03</span><h3>Just one part is fine</h3><p class="body">Only a financial check, or only booking site registration. Requests for just what you need are welcome.</p></article>
   </div>
 </section>
 
@@ -310,16 +283,12 @@
       <p>Yes. We take on business planning and new business projects from real estate developers and builders. We propose what fits, from one-off advice to support over a set period.</p>
     </details>
     <details>
-      <summary>Is Tokyo know-how useful for companies in Asahikawa or elsewhere in Hokkaido?</summary>
-      <p>We do not simply bring in Tokyo cases. We rebuild them to fit local demand and business scale. Having opened our own villa in Hokkaido, we can look with you for a form that suits regional reality.</p>
+      <summary>Can a company from outside Hokkaido ask?</summary>
+      <p>Yes. We also work with companies from outside Hokkaido that want to start a business in Biei or Higashikawa. Because we run a lodging here, we can share what only locals know, such as local conditions and seasonal demand.</p>
     </details>
     <details>
       <summary>Can you run my whole lodging for me?</summary>
-      <p>UBAKU is registered as a Residential Lodging Management Operator (Minister of Land, Infrastructure, Transport and Tourism (01) No. F06458). We can discuss contract operations for notified residential lodging businesses, depending on area and conditions. We also help owners build systems to run a lodging with little effort.</p>
-    </details>
-    <details>
-      <summary>Can I ask for just one part?</summary>
-      <p>Yes. Booking site registration only, or photography only, is welcome. We help with what you need, as much as you need.</p>
+      <p>UBAKU is registered as a Residential Lodging Management Operator (Minister of Land, Infrastructure, Transport and Tourism (01) No. F06458). We can discuss contract operations for notified residential lodging businesses, depending on area and conditions. We also help owners build systems to run their lodging with little effort.</p>
     </details>
     <details>
       <summary>Do you buy, sell, or broker property?</summary>
@@ -334,9 +303,9 @@
     <div>
       <span class="label">Design</span>
       <p class="biz-name">UBAKU Design</p>
-      <p class="body">For building renovations, UBAKU Design works beside you through design supervision and producing. You can also see the before and after of UBAKU Villa 宇莫別荘 there.</p>
+      <p class="body">For space design (renovation design supervision) and visual design (branding and website creation), UBAKU Design is here to help.</p>
     </div>
-    <a class="more" href="../design/">See our renovation work →</a>
+    <a class="more" href="../design/">See UBAKU Design →</a>
   </div>
 </section>
 
@@ -373,13 +342,13 @@
           <option value="">Please select</option>
           <option>Real estate / business planning</option>
           <option>Opening or running a lodging business</option>
-          <option>Renovation design</option>
-          <option>Branding (visual and web design)</option>
+          <option>Space design (renovation design supervision)</option>
+          <option>Visual design (branding)</option>
+          <option>Website creation</option>
           <option>Staying at UBAKU Villa 宇莫別荘</option>
           <option>Moving here / living between two places</option>
           <option>Vegetables / food</option>
           <option>Press / media / collaboration</option>
-          <option>Request materials</option>
           <option>Other</option>
         </select>
       </div>
@@ -418,7 +387,7 @@
 </section>
 
 <script src="https://web3forms.com/client/script.js" async defer></script>
-<script src="../../assets/js/main.js?v=202612040001"></script>
+<script src="../../assets/js/main.js?v=202612040016"></script>
 <!-- UBAKU Letter：右下の札だけ（data-band="off" でページの中の購読欄は入れない） -->
 
 <!-- ページの一番上へ戻るボタン（矢印だけ。スクロールすると右下の UBAKU Letter の札の上に出る。2026-10-25） -->

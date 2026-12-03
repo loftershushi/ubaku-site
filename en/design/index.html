@@ -11,10 +11,10 @@
   // ?me=1 で自分の端末を除く・言語の切り替えで移ったときは元の参照元を渡す（2026-11-15）
   (function(){var p={};try{var q=location.search;if(/[?&]me=1(&|$)/.test(q))localStorage.setItem('ubaku-me','1');if(/[?&]me=0(&|$)/.test(q))localStorage.removeItem('ubaku-me');if(localStorage.getItem('ubaku-me'))p.traffic_type='internal';var r=sessionStorage.getItem('ubaku-ref');if(r){sessionStorage.removeItem('ubaku-ref');p.page_referrer=r;}}catch(e){}gtag('config','G-SPJCZM68CH',p);})();
 </script>
-<script src="../../assets/js/lang.js?v=202612040001"></script>
+<script src="../../assets/js/lang.js?v=202612040016"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UBAKU Design | Renovation Design and Branding in Hokkaido</title>
-<meta name="description" content="Buildings and brands, true to their place. Renovation design and branding in Hokkaido, with cases from UBAKU Villa 宇莫別荘 to Okanohata.">
+<title>UBAKU Design | Space Design and Visual Design in Hokkaido</title>
+<meta name="description" content="Space design (renovation design supervision) and visual design (branding and website creation) in Biei and Higashikawa, Hokkaido.">
 <link rel="canonical" href="https://ubaku.jp/en/design/">
 <link rel="alternate" hreflang="ja" href="https://ubaku.jp/design/">
 <link rel="alternate" hreflang="en" href="https://ubaku.jp/en/design/">
@@ -23,8 +23,8 @@
 <!-- SNSでシェアされたときの表示 -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="UBAKU">
-<meta property="og:title" content="UBAKU Design | Renovation Design and Branding in Hokkaido">
-<meta property="og:description" content="Buildings and brands, true to their place. Renovation design and branding in Hokkaido, with cases from UBAKU Villa 宇莫別荘 to Okanohata.">
+<meta property="og:title" content="UBAKU Design | Space Design and Visual Design in Hokkaido">
+<meta property="og:description" content="Space design (renovation design supervision) and visual design (branding and website creation) in Biei and Higashikawa, Hokkaido.">
 <meta property="og:url" content="https://ubaku.jp/en/design/">
 <meta property="og:image" content="https://ubaku.jp/ogp.jpg">
 <meta property="og:locale" content="en_US">
@@ -41,9 +41,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@400&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Jost:wght@200;300;400&family=EB+Garamond:wght@500&family=Murecho:wght@400&display=swap">
 
 <!-- デザイン：トップページと共通の style.css ＋ 下層ページ用の sub.css ＋ UBAKU Letter の札 -->
-<link rel="stylesheet" href="../../assets/css/style.css?v=202612040001">
-<link rel="stylesheet" href="../../assets/css/sub.css?v=202612040001">
-<link rel="stylesheet" href="../../assets/css/works.css?v=202612040001">   <!-- Works の事例カード（2026-10-31） -->
+<link rel="stylesheet" href="../../assets/css/style.css?v=202612040016">
+<link rel="stylesheet" href="../../assets/css/sub.css?v=202612040016">
+<link rel="stylesheet" href="../../assets/css/works.css?v=202612040016">   <!-- Works の事例カード（2026-10-31） -->
 
 <!-- Googleにページの内容を伝えるデータ（このページで受けている仕事） -->
 <script type="application/ld+json">
@@ -75,8 +75,8 @@
         <li><a href="#services">Services</a></li>
         <li><a href="../works/">Works</a></li>
         <li><a href="#flow">Flow</a></li>
-        <li><a href="#fee">Menu</a></li>
-        <li><a href="../consulting/">Consulting</a></li>
+        <li><a href="#fee">Price</a></li>
+        <li><a href="#faq">FAQ</a></li>
         <li><a href="#contact">Contact</a></li><li class="lang-switch"><a href="../../design/" lang="ja" hreflang="ja">JA</a><span aria-hidden="true"> / </span><span aria-current="true">EN</span></li>
       </ul>
     </nav>
@@ -93,8 +93,8 @@
       <li><a href="#services">Services</a></li>
       <li><a href="../works/">Works</a></li>
       <li><a href="#flow">Flow</a></li>
-      <li><a href="#fee">Menu</a></li>
-      <li><a href="../consulting/">Consulting</a></li>
+      <li><a href="#fee">Price</a></li>
+      <li><a href="#faq">FAQ</a></li>
       <li><a href="#contact">Contact</a></li><li class="lang-switch"><a href="../../design/" lang="ja" hreflang="ja">JA</a><span aria-hidden="true"> / </span><span aria-current="true">EN</span></li>
     </ul>
   </nav>
@@ -105,7 +105,7 @@
       <p class="hero-name"><span>UBAKU</span>Design</p>
       <!-- h1 はこの1つだけ -->
       <h1>Buildings and brands, <br class="sp-br"><em class="hl">true to their place.</em></h1>
-      <p class="hero-lead">From renovation design supervision to branding for lodgings and shops.</p>
+      <p class="hero-lead">From renovation design supervision to branding and website creation.</p>
     </div>
   </div>
 
@@ -169,25 +169,27 @@
   <div class="work wrap">
     <div class="sec-head">
       <h2 class="display">Services</h2>
-      <span class="aside">Two kinds of work</span>
+      <span class="aside">Two kinds of design</span>
     </div>
-    <div class="work-grid work-grid--3">
+    <!-- 2026-12-04 見本：日本語版と同じく「01 Space Design」「02 Visual Design」の2枚 -->
+    <div class="work-grid work-grid--2">
       <div class="work-item">
-        <span class="en kind">Space</span>
-        <h3>Renovation Design Supervision</h3>
-        <p>We support renovations that leave the structure, such as columns and beams, as it is: updating interiors and equipment, or rethinking layouts. We work through design supervision and producing. Lodgings, homes, shops, offices: any type of building is welcome.</p>
-        <a class="en lines" href="../works/ubaku-villa/#space">See our renovation work →</a>
+        <span class="en kind">01 Space Design</span>
+        <h3>Space Design</h3>
+        <p class="work-sub">Renovation design supervision</p>
+        <p>Turning old buildings into lodgings, shops, homes, and offices. From the concept to layout, color, materials, and furniture, we supervise the finish.</p>
+        <ul class="brand-made" aria-label="What we help with"><li>Concept</li><li>Layout, color, and materials</li><li>Furniture and lighting</li><li>Contractor introduction</li></ul>
+        <p class="work-note">You sign the construction contract directly with the contractor we introduce. Larger renovations that need a building permit are carried out with a partner architect.</p>
+        <a class="en lines" href="../works/ubaku-villa/#space">See our space design work →</a>
       </div>
       <div class="work-item">
-        <span class="en kind">Brand</span>
-        <h3>Branding</h3>
-        <p>From visual design that sets the rules for symbols, color, and type, to print, signage, in-house guides, and web design. We shape the character of your lodging, shop, or company into a visual identity.</p>
-        <a class="en lines" href="../works/ubaku/#brand">See our brand work →</a>
-      </div>
-      <div class="work-item">
-        <span class="en kind">Partner</span>
-        <h3>With contractors and architects</h3>
-        <p>You contract directly with a construction company we introduce. UBAKU does not take on construction, and focuses on supervision and producing. For large renovations that need a building permit, we work with partner architects.</p>
+        <span class="en kind">02 Visual Design</span>
+        <h3>Visual Design</h3>
+        <p class="work-sub">Branding and website creation</p>
+        <p>From names, logos, and color rules to cards, in-house guides, and websites. Not only lodgings: shops, clinics, offices, and any other business are welcome.</p>
+        <ul class="brand-made" aria-label="What we help with"><li>Naming and logo</li><li>Color and type rules</li><li>Print and signage</li><li>Website creation</li></ul>
+        <p class="work-note">For websites, we show you an image of the site while we talk, and deliver the first draft within five business days.</p>
+        <a class="en lines" href="../works/ubaku/#brand">See our visual design work →</a>
       </div>
     </div>
   </div>
@@ -211,7 +213,7 @@
       <span class="label">Works 01 | Space, Brand, Web | 2026</span>
       <h3 class="wk-name">UBAKU Villa <span>宇莫別荘</span></h3>
       <p class="wk-catch">From an empty farmhouse to a private villa for one group a day.</p>
-      <p class="body">A former farmhouse built in 1968 and passed down for over half a century, renovated. From space design supervision to branding (visual design and web design), everything was brought together in one consistent world.</p>
+      <p class="body">A former farmhouse built in 1968 and passed down for over half a century, renovated. From space design to visual design (branding and website creation), everything was brought together in one consistent world.</p>
       <ul class="brand-made" aria-label="What we made"><li>Renovation design supervision</li><li>Furniture and lighting selection</li><li>Logo</li><li>Color</li><li>Message card</li><li>Guest guide</li><li>Website</li></ul>
       <a class="more" href="../works/ubaku-villa/">See the case →</a>
     </div>
@@ -254,9 +256,9 @@
   <div class="wrap">
     <div class="sec-head">
       <h2 class="display">Flow</h2>
-      <span class="aside">How we work (renovation and brand)</span>
+      <span class="aside">How we work</span>
     </div>
-    <p class="flow-label"><span>Space</span>Renovation design supervision</p>
+    <p class="flow-label"><span>Space</span>Space Design</p>
     <ol class="numbers-grid numbers-grid--steps">
       <li><span class="num">01</span><strong>Listening</strong><p>We learn about the condition of the building and how you want to use it.</p></li>
       <li><span class="num">02</span><strong>Concept</strong><p>We set a direction that draws on the building and its land.</p></li>
@@ -264,52 +266,41 @@
       <li><span class="num">04</span><strong>Plan and materials</strong><p>We supervise the finish, from layout to color, materials, and furniture.</p></li>
       <li><span class="num">05</span><strong>Contractor introduction</strong><p>We introduce a contractor and stay with you until completion.</p></li>
     </ol>
-    <p class="flow-label"><span>Brand</span>Branding</p>
+    <p class="flow-label"><span>Visual</span>Visual Design</p>
     <ol class="numbers-grid numbers-grid--steps">
       <li><span class="num">01</span><strong>Listening</strong><p>We learn where you are, who you serve, and what you want to deliver.</p></li>
       <li><span class="num">02</span><strong>Concept</strong><p>We set the core of the brand from the origin of the name and the story of the land.</p></li>
       <li><span class="num">03</span><strong>Visual design</strong><p>You choose the symbol and the rules for color and type from several options.</p></li>
       <li><span class="num">04</span><strong>Print and signage</strong><p>We extend it to things people touch, such as cards and in-house guides.</p></li>
-      <li><span class="num">05</span><strong>Web design and social media</strong><p>We carry the same world through to your website and social media.</p></li>
+      <li><span class="num">05</span><strong>Website and social media</strong><p>We carry the same world through to your website and social media.</p></li>
     </ol>
   </div>
 </section>
 
 <!-- ======================= ⑥ Menu｜メニュー（id は fee のまま。2026-10-25 mashuさん：金額は載せず「お気軽にご相談・お見積り」に） ======================= -->
 <section id="fee" class="sub-sec wrap">
+  <!-- 2026-12-04 見本：日本語版と同じ「料金と頼み方」。金額は出さない -->
   <div class="sec-head">
-    <h2 class="display">Menu</h2>
-    <span class="aside">Our services</span>
+    <h2 class="display">Price</h2>
+    <span class="aside">Fees and how to start</span>
   </div>
-  <p class="sec-lead">From renovation design supervision to branding and websites. We help only where you need it. For preparing to open a lodging (property selection, finances, booking sites, photography, and more), <a class="more cross-inline" href="../consulting/#menu">UBAKU Consulting</a> can help.</p>
   <div class="cards cards--3">
     <article class="card js-reveal">
-      <span class="label">Space</span>
-      <h3>Renovation Design Supervision</h3>
-      <dl class="price-list">
-        <div><dt>Design supervision<small>Concept, plan, and material supervision, and contractor introductions</small></dt></div>
-        <div><dt>Furniture selection support</dt></div>
-      </dl>
+      <span class="label">01</span>
+      <h3>Your first consultation is free</h3>
+      <p class="body">Tell us about your building and what you want to create. Online, or in person in Biei or Higashikawa.</p>
     </article>
     <article class="card js-reveal">
-      <span class="label">Brand</span>
-      <h3>Branding</h3>
-      <dl class="price-list">
-        <div><dt>Visual design</dt></div>
-        <div><dt>Print and signage</dt></div>
-        <div><dt>Full visual identity<small>From symbol, color, and type to print and guides</small></dt></div>
-      </dl>
+      <span class="label">02</span>
+      <h3>Fees are quoted for each project</h3>
+      <p class="body">We quote based on the size of the building and the scope of our work. Construction is contracted directly with the contractor.</p>
     </article>
     <article class="card js-reveal">
-      <span class="label">Web</span>
-      <h3>Website</h3>
-      <dl class="price-list">
-        <div><dt>Website creation</dt></div>
-      </dl>
-      <p class="body">Booking site registration, lodging descriptions, and photography are handled by UBAKU Consulting.</p>
+      <span class="label">03</span>
+      <h3>Just one part is fine</h3>
+      <p class="body">Only a logo, only a website, or only furniture selection. Requests for just what you need are welcome.</p>
     </article>
   </div>
-  <p class="menu-cta">Fees are quoted based on what you need and the size of the building. Please feel free to ask.</p>
 </section>
 
 <!-- ======================= ⑦ FAQ｜よくあるご質問 ======================= -->
@@ -321,31 +312,19 @@
   <div class="faq js-reveal">
     <details>
       <summary>Can you handle the construction too?</summary>
-      <p>You contract directly with a construction company we introduce. As supervisor and producer, UBAKU stays with you through communication with the contractor and checks on the finish.</p>
+      <p>You sign the construction contract directly with the contractor we introduce. UBAKU works as supervisor and producer, staying with you through communication with the contractor and checking the finish. Larger renovations that need a building permit are carried out with a partner architect.</p>
     </details>
     <details>
-      <summary>Do you work on buildings other than lodgings?</summary>
-      <p>Yes. Homes, shops, offices: any type of building is welcome. If the renovation leaves the structure as it is, please feel free to ask.</p>
+      <summary>Can I ask even if it is not a lodging?</summary>
+      <p>Yes. Space design covers homes, shops, offices, and any other type of building. Visual design is open to any business, including shops, clinics, offices, and local projects.</p>
     </details>
     <details>
-      <summary>What about large renovations, close to a rebuild?</summary>
-      <p>Large renovations that need a building permit are carried out with partner architects. Please start by telling us about the condition of the building.</p>
+      <summary>Can I ask for just a website?</summary>
+      <p>Yes. We show you an image of the site while we talk, deliver the first draft within five business days of your request, and refine it with you before launch. Every site is made to read well on smartphones.</p>
     </details>
     <details>
-      <summary>What does the design supervision fee include?</summary>
-      <p>Concept development, supervision of the plan, color, and materials, contractor introductions, and our support through to completion. The construction itself is contracted directly with the construction company.</p>
-    </details>
-    <details>
-      <summary>Can I ask for just one part?</summary>
-      <p>Yes. Visual design only or web design only is welcome. We also hand over the rules for color and type, so you can expand little by little later.</p>
-    </details>
-    <details>
-      <summary>Do you brand shops and companies, not only lodgings?</summary>
-      <p>Yes. Shops, companies, local projects: any brand is welcome. Alongside a renovation, we can also create the building and brand in one consistent world.</p>
-    </details>
-    <details>
-      <summary>Can I also get help opening and running a lodging after the renovation?</summary>
-      <p>Yes. <a class="more cross-inline" href="../consulting/">UBAKU Consulting</a> handles opening and running a lodging and structuring the business. You can ask alongside your renovation.</p>
+      <summary>Can I also ask about opening or running a lodging?</summary>
+      <p>Yes. Opening and running a lodging, and building the business, are handled by <a class="more cross-inline" href="../consulting/">UBAKU Consulting</a>. You can ask together with your renovation.</p>
     </details>
   </div>
 </section>
@@ -393,15 +372,15 @@
         <label for="f-type">Type of inquiry<span class="req">Required</span></label>
         <select id="f-type" name="type" required>
           <option value="">Please select</option>
-          <option>Renovation design</option>
-          <option>Branding (visual and web design)</option>
+          <option>Space design (renovation design supervision)</option>
+          <option>Visual design (branding)</option>
+          <option>Website creation</option>
           <option>Opening or running a lodging business</option>
           <option>Real estate / business planning</option>
           <option>Staying at UBAKU Villa 宇莫別荘</option>
           <option>Moving here / living between two places</option>
           <option>Vegetables / food</option>
           <option>Press / media / collaboration</option>
-          <option>Request materials</option>
           <option>Other</option>
         </select>
       </div>
@@ -440,7 +419,7 @@
 </section>
 
 <script src="https://web3forms.com/client/script.js" async defer></script>
-<script src="../../assets/js/main.js?v=202612040001"></script>
+<script src="../../assets/js/main.js?v=202612040016"></script>
 <!-- UBAKU Letter：右下の札だけ（data-band="off" でページの中の購読欄は入れない） -->
 
 <!-- ページの一番上へ戻るボタン（矢印だけ。スクロールすると右下の UBAKU Letter の札の上に出る。2026-10-25） -->
