@@ -1,6 +1,13 @@
 /* noteの記事一覧（tools/make_notes.py で自動作成。手で直さない） */
 window.UBAKU_NOTES = [
   {
+    "title": "春節の4連休は旭川冬まつりから｜2027年2月6日〜9日 台湾・香港・韓国の休みが重なる冬を美瑛の一棟貸しで",
+    "url": "https://note.com/ubakuvilla/n/n5098bffc4832",
+    "date": "2026.12.06",
+    "source": "UBAKU Villa 宇莫別荘",
+    "image": "https://assets.st-note.com/production/uploads/images/345290028/rectangle_large_type_2_52e19a676ede1c83bbb8cae3df7d72ea.jpeg?width=600"
+  },
+  {
     "title": "大学で叶わなかった建築を日本で働きながら｜二級建築士に合格した",
     "url": "https://note.com/loftershushi/n/nad40ec8e9262",
     "date": "2026.12.03",
@@ -96,7 +103,7 @@ window.UBAKU_NOTES = [
     "url": "https://note.com/ubakuvilla/n/n4201c5faa343",
     "date": "2026.11.19",
     "source": "UBAKU Villa 宇莫別荘",
-    "image": "https://assets.st-note.com/production/uploads/images/337919862/rectangle_large_type_2_999c206a760d0bcee94c76078d259ba8.jpeg?width=600"
+    "image": "https://assets.st-note.com/production/uploads/images/345296159/rectangle_large_type_2_daafc884251aa6d0b4f92341de6b5e5f.jpeg?width=600"
   },
   {
     "title": "会社を辞めなくても、やりたいことは始められた。北海道で宿を開いて10ヶ月",
