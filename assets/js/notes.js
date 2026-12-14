@@ -1,6 +1,27 @@
 /* noteの記事一覧（tools/make_notes.py で自動作成。手で直さない） */
 window.UBAKU_NOTES = [
   {
+    "title": "東川町の「ひがしかわ株主制度」とは｜ふるさと納税で町の株主になる仕組み",
+    "url": "https://note.com/ubaku_jp/n/n1826f6675dab",
+    "date": "2026.12.10",
+    "source": "UBAKU",
+    "image": "https://assets.st-note.com/production/uploads/images/347217023/rectangle_large_type_2_134f78d513ce9957b6298401951f7595.jpeg?width=600"
+  },
+  {
+    "title": "ふもとを編む｜UBAKU Letter Vol.01（美瑛・東川町の11月）",
+    "url": "https://note.com/ubaku_jp/n/n021432b7b384",
+    "date": "2026.12.09",
+    "source": "UBAKU",
+    "image": "https://assets.st-note.com/production/uploads/images/346926884/rectangle_large_type_2_43a0adfb5683e12e28b152c49b2da45a.jpeg?width=600"
+  },
+  {
+    "title": "東川町クリスマスマーケット2026の記録｜雪の2日間の会場のようすと来年行く人へのヒント",
+    "url": "https://note.com/ubaku_jp/n/nf7af0817e54b",
+    "date": "2026.12.07",
+    "source": "UBAKU",
+    "image": "https://assets.st-note.com/production/uploads/images/346145618/rectangle_large_type_2_a34cdd2054a9baf1b8653cc4ed7074c2.jpeg?width=600"
+  },
+  {
     "title": "春節の4連休は旭川冬まつりから｜2027年2月6日〜9日 台湾・香港・韓国の休みが重なる冬を美瑛の一棟貸しで",
     "url": "https://note.com/ubakuvilla/n/n5098bffc4832",
     "date": "2026.12.06",
@@ -12,14 +33,14 @@ window.UBAKU_NOTES = [
     "url": "https://note.com/loftershushi/n/nad40ec8e9262",
     "date": "2026.12.03",
     "source": "mashu",
-    "image": "https://assets.st-note.com/production/uploads/images/344324488/rectangle_large_type_2_1d7d2e18bcb56e20525a7fae19ee6633.jpeg?width=600"
+    "image": "https://assets.st-note.com/production/uploads/images/346159413/rectangle_large_type_2_1c1bbd25f02e82d533f4eb1ba7655568.jpeg?width=600"
   },
   {
     "title": "美瑛・東川町の冬とスキー｜町のスキー場と地元の冬の楽しみ方（2026-27シーズン）",
     "url": "https://note.com/ubaku_jp/n/n8b4cc3f1bb15",
     "date": "2026.12.03",
     "source": "UBAKU",
-    "image": "https://assets.st-note.com/production/uploads/images/343940649/rectangle_large_type_2_92c35079ce186f7ce4cb91291b67b0e7.jpeg?width=600"
+    "image": "https://assets.st-note.com/production/uploads/images/346140228/rectangle_large_type_2_9fdd5b91b0897318b8ddf15c9643b967.jpeg?width=600"
   },
   {
     "title": "冬の青い池は夕方から見に行く｜美瑛の一棟貸しを拠点に、白金のライトアップと雪の夜",
@@ -145,7 +166,7 @@ window.UBAKU_NOTES = [
     "url": "https://note.com/ubakuvilla/n/n7b598312d229",
     "date": "2026.10.08",
     "source": "UBAKU Villa 宇莫別荘",
-    "image": "https://assets.st-note.com/production/uploads/images/322197479/rectangle_large_type_2_bb91c1945cf8f3d60515e7c076924d9e.jpeg?width=600"
+    "image": "https://assets.st-note.com/production/uploads/images/346139408/rectangle_large_type_2_232bcb233b6db4185025891a6b86935b.jpeg?width=600"
   },
   {
     "title": "9年前、東川町へ向かう途中で出会った人がいた",
