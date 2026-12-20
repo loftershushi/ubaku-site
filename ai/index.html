@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SPJCZM68CH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  // ?me=1 で自分の端末を除く・言語の切り替えで移ったときは元の参照元を渡す（2026-11-15）
+  (function(){var p={};try{var q=location.search;if(/[?&]me=1(&|$)/.test(q))localStorage.setItem('ubaku-me','1');if(/[?&]me=0(&|$)/.test(q))localStorage.removeItem('ubaku-me');if(localStorage.getItem('ubaku-me'))p.traffic_type='internal';var r=sessionStorage.getItem('ubaku-ref');if(r){sessionStorage.removeItem('ubaku-ref');p.page_referrer=r;}}catch(e){}gtag('config','G-SPJCZM68CH',p);})();
+</script>
+<!-- 検索に出さない設定で公開（2026-12-20 mashuさん）。検索に出すときに noindex を外す。画像は tools/make_ai_ogp.py で作る。日本語だけなので言語の自動切り替え（lang.js）は入れない -->
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小さな町のAI最前線｜UBAKU</title>
+<meta name="description" content="プログラムを書けない小さなチームが、北海道美瑛・東川町で仕事をAIとどう分けているか。任せた8つの仕事の全体図と、うまくいったこと、失敗したことを実例で伝えます。">
+<link rel="canonical" href="https://ubaku.jp/ai/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UBAKU">
+<meta property="og:title" content="小さな町のAI最前線｜UBAKU">
+<meta property="og:description" content="プログラムを書けない小さなチームが、北海道美瑛・東川町で仕事をAIとどう分けているか。任せた8つの仕事の全体図と、うまくいったこと、失敗したことを実例で伝えます。">
+<meta property="og:url" content="https://ubaku.jp/ai/">
+<meta property="og:image" content="https://ubaku.jp/ai/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ja_JP">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../assets/img/icon-512.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<!-- フォント（トップページと同じ） -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@400&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Jost:wght@200;300;400&family=EB+Garamond:wght@500&family=Murecho:wght@400&display=swap">
+
+<link rel="stylesheet" href="../assets/css/style.css?v=202612202355">
+<link rel="stylesheet" href="../assets/css/sub.css?v=202612202355">
+<link rel="stylesheet" href="../ai/ai.css?v=202612202355">
+<link rel="stylesheet" href="../ai/live.css?v=202612202355">
+<link rel="stylesheet" href="../ai/map.css?v=202612202355">
+</head>
+<body class="page-ai">
+<!-- 固定メニュー（細い帯） -->
+<div class="topbar" id="topbar"><div class="topbar-inner wrap">
+  <a class="topbar-logo wordmark" href="../" aria-label="UBAKUトップページへ"></a>
+  <button type="button" class="topbar-menu" aria-expanded="false" aria-controls="topbar-list">Menu</button>
+  <nav class="topbar-nav" aria-label="メニュー"><ul id="topbar-list"><li><a href="../">Top</a></li><li><a href="#week">Week</a></li><li><a href="#log">Log</a></li><li><a href="#map">Map</a></li><li><a href="#articles">Articles</a></li><li><a href="#rules">Rules</a></li><li><a href="../#contact">Contact</a></li></ul></nav>
+</div></div>
+<header class="sub-hero wrap">
+  <nav class="sub-nav intro" style="--d:0s" aria-label="メインメニュー"><a class="sub-logo wordmark" href="../" aria-label="UBAKUトップページへ"></a><ul><li><a href="../">Top</a></li><li><a href="#week">Week</a></li><li><a href="#log">Log</a></li><li><a href="#map">Map</a></li><li><a href="#articles">Articles</a></li><li><a href="#rules">Rules</a></li><li><a href="../#contact">Contact</a></li></ul></nav>
+  <p class="crumb intro" style="--d:.1s"><a href="../">UBAKU</a>　/　AI</p>
+  <div class="lv-head intro" style="--d:.15s">
+    <h1 class="lv-h1"><span class="phrase">小さな町の</span><span class="phrase"><em>AI最前線</em></span></h1>
+    <p class="lv-lead">北海道の美瑛・東川町で、宿や地域の仕事をAIと分けながら進めています。プログラムは書けません。それでもどこまで任せられるのか。実際に動いている1週間をお見せします。</p>
+  </div>
+  <div class="lv-count intro" style="--d:.3s">
+    <p class="lv-next">つぎの仕事まで<b id="lv-next-name"></b></p>
+    <p class="lv-clock" id="lv-clock" role="timer" aria-live="off"><i>0</i><i>0</i><s>:</s><i>0</i><i>0</i><s>:</s><i>0</i><i>0</i></p>
+  </div>
+  <p class="lv-upd intro" style="--d:.4s"><a href="#log"><i></i><span>最終更新 2026.12.20</span><span>1泊だけ空いた日を見つける見張りを始めた</span></a></p>
+  <p class="lv-skip intro" style="--d:.4s"><a href="#map">急ぐ方は8つの仕事の一覧へ ↓</a></p>
+</header>
+<div class="lv-wave" id="lv-wave">
+  <p class="lv-flag" id="lv-flag" aria-hidden="true"></p>
+  <canvas id="lv-canvas" role="img" aria-label="1週間のうちAIの仕組みが動く時刻を山で表した線。内容は下の一覧と同じ"></canvas>
+  <div class="lv-days" id="lv-days" aria-hidden="true"><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span><span>日</span></div>
+</div>
+<main>
+<section id="week" class="wrap lv-intro">
+  <h2><span class="phrase">毎週27回</span><span class="phrase">AIが動く。</span><br><span class="phrase">止まる所は</span><span class="phrase">人が決めた。</span></h2>
+  <p class="lv-key"><span class="k-ai">AIがすること</span><span class="k-hu">人がすること</span></p>
+  <p class="lv-note">ここから下は仕事の実演です。人の番が来たら押してみてください。中身はすべて見本で、実際のお客様や宿の数字ではありません。秒読みと線の山は予定の時刻です。</p>
+</section>
+
+<section class="scene wrap" data-scene="watch">
+  <div class="sc-text"><p class="sc-day">月<span>8:00</span></p><h2>仕組みが止まっていないかを見張る</h2><p>おもな仕組みが最後に動いた日を、朝のうちに一覧にします。</p></div>
+  <div class="stage"><p class="st-tag">見本</p>
+    <ul class="w-list"><li>問い合わせの返信<b>動いた</b></li><li>料金と空き<b>動いた</b></li><li>1泊だけ空いた日<b>動いた</b></li><li class="ng">請求書と領収書<b>止まっている</b></li><li>発信の点検<b>動いた</b></li><li>アクセス<b>動いた</b></li><li>検索の登録<b>動いた</b></li></ul>
+    <div class="hand"><p class="hand-l">ここからは人</p><button type="button" data-done="直すと決めました。気づくまでがAIの仕事です。">直す</button></div>
+  </div>
+</section>
+
+<section class="scene wrap" data-scene="reply">
+  <div class="sc-text"><p class="sc-day">火<span>19:00</span></p><h2>問い合わせの返信を下書きする</h2><p>届いたメールを読み、返信の案を台帳に書きます。木曜の夜も動きます。送るのは人です。</p></div>
+  <div class="stage"><p class="st-tag">見本</p>
+    <div class="m-in"><small>届いたメール</small><p>2月に8人で泊まりたいです。雪道の運転が初めてなので少し心配です。</p></div>
+    <div class="m-out"><small>AIの下書き</small><p class="typed">お問い合わせありがとうございます。8名様でお泊まりいただけます。日没後の雪道は凍りやすいため、明るいうちのご到着をおすすめします。</p><p class="m-add">ご希望の日が決まりましたら教えてください。空きをお調べします。</p><p class="m-flag">人に確かめてほしい所：2月の空き</p></div>
+    <div class="hand"><p class="hand-l">ここからは人</p><button type="button" data-done="1文足して送りました。見本なので、どこにも届きません。">直して送る</button></div>
+  </div>
+</section>
+
+<section class="scene wrap" data-scene="access">
+  <div class="sc-text"><p class="sc-day">水<span>20:00</span></p><h2>サイトの数字を3つに絞る</h2><p>先週のアクセスを読み、次に直す所を最大3つにします。どれをやるかは人が選びます。</p></div>
+  <div class="stage"><p class="st-tag">見本</p>
+    <div class="a-box"><div class="a-nums" aria-hidden="true"></div>
+    <div class="a-picks"><button type="button" data-done="1つ選びました。残りは来週また考えます。"><i>1</i>予約のボタンを上に出す</button><button type="button" data-done="1つ選びました。残りは来週また考えます。"><i>2</i>記事の終わりに宿への道を足す</button><button type="button" data-done="1つ選びました。残りは来週また考えます。"><i>3</i>英語の記事を1本増やす</button></div></div>
+    <div class="hand"><p class="hand-l">ここからは人　1つ選ぶ</p></div>
+  </div>
+</section>
+
+<section class="scene wrap" data-scene="gap">
+  <div class="sc-text"><p class="sc-day">毎日<span>9:00・17:00</span></p><h2>1泊だけ空いた日を見つける</h2><p>前後が埋まって1泊だけ残った日は、2泊からの設定のままだと予約できません。見つけたら設定を変えて、変わったかも確かめます。</p></div>
+  <div class="stage"><p class="st-tag">見本</p>
+    <div class="g-cal" aria-hidden="true"></div>
+    <p class="g-msg"><span>2泊から</span><b>→</b><strong>1泊でも予約できる</strong></p>
+    <div class="hand hand--none"><p class="hand-l">この仕事に人の番はありません</p><p>変えてよい条件を、先に人が決めてあるからです。元に戻せることなので任せています。</p></div>
+  </div>
+</section>
+
+<section class="scene wrap" data-scene="price">
+  <div class="sc-text"><p class="sc-day">日<span>20:00</span></p><h2>まわりの宿の料金を並べる</h2><p>公開されている料金と空きを見て回り、1枚にまとめます。いくらにするかは人が決めます。</p></div>
+  <div class="stage"><p class="st-tag">見本</p>
+    <div class="p-field" aria-hidden="true"><div class="p-me"></div></div>
+    <div class="p-axis" aria-hidden="true"><span>3万円</span><span>6万円</span><span>9万円</span></div>
+    <div class="hand"><p class="hand-l">ここからは人</p>
+      <label class="p-range"><span>自分たちの料金<output id="p-val">6.0万円</output></span><input type="range" id="p-in" min="3" max="9" step="0.1" value="6"></label>
+      <p class="p-rank" id="p-rank"></p>
+      <button type="button" data-done="料金を決めました。材料を集めるのがAIの仕事です。">この料金にする</button></div>
+  </div>
+</section>
+
+<section class="scene wrap" data-scene="book">
+  <div class="sc-text"><p class="sc-day">21日<span>毎月</span></p><h2>請求書と領収書を集める</h2><p>決まった場所から集めて、会計ソフトへ送ります。帳簿に付ける前に、人が中身を確かめます。</p></div>
+  <div class="stage"><p class="st-tag">見本</p>
+    <div class="b-box"><div class="b-rec"><p class="b-t">領収書</p><p><span>電球</span><span>1,280</span></p><p><span>洗剤</span><span>640</span></p><p class="b-sum"><span>合計</span><span>1,920円</span></p><p class="b-d">2026.12.03　見本商店</p><i class="b-scan"></i></div>
+    <dl class="b-row"><div><dt>日付</dt><dd>12月3日</dd></div><div><dt>相手</dt><dd>見本商店</dd></div><div><dt>金額</dt><dd>1,920円</dd></div><div><dt>科目の候補</dt><dd>消耗品費</dd></div></dl></div>
+    <div class="hand"><p class="hand-l">ここからは人</p><button type="button" data-done="帳簿に付けました。お金のことは最後に必ず人が見ます。">確かめて付ける</button></div>
+  </div>
+</section>
+
+<section class="wrap lv-sum">
+  <p class="lv-sum-n"><span>AIが動く</span><b>27</b><span>回</span></p>
+  <p class="lv-sum-n hu"><span>あなたが決めた</span><b id="lv-you">0</b><span>回</span></p>
+  <p class="lv-note">27回は毎週決まって動く予定の数です。決める・送る・公開する・払うの4つは人に残しています。</p>
+</section>
+
+<section class="lv-fail" id="fail"><div class="wrap">
+  <p class="lf-when">2026年12月17日</p>
+  <h2><span class="lf-n">約<b id="lf-n">20</b>分</span><span class="lf-t"><span class="phrase">宿のサイトが</span><span class="phrase">消えた。</span></span></h2>
+  <div class="lf-cols"><div><h3>何が起きたか</h3><p>別々に作業を頼んでいたAIの、片方の確認用のファイルが公開に混ざりました。同じ種類の事故は3回目です。「気をつけて」と頼むだけでは防げませんでした。</p></div>
+  <div><h3>どう変えたか</h3><p>公開の直前に自動で点検する門番を作りました。大事なファイルが消えるときや、確認用のものが混ざるときは、公開が止まります。</p></div></div>
+  <a class="lf-more" href="small-business-ai-map/">失敗とその後をくわしく読む →</a>
+</div></section>
+
+<section id="log" class="sub-sec wrap">
+  <div class="sec-head"><h2 class="display">Log</h2><span class="aside">動きの記録</span></div>
+  <p class="lg-h"><span class="phrase"><b>28</b>日で</span><span class="phrase"><b>8</b>回変わった。</span></p>
+  <p class="lg-n"><span class="k-s">始めた 4</span> <span class="k-f">直した 2</span> <span class="k-q">やめた 1</span> <span class="k-x">失敗 1</span></p>
+  <p class="lg-lead">完成した事例集ではありません。始めたことも、やめたことも、そのたびに足していきます。</p>
+  <ol class="lg">
+<li class="k-s"><time datetime="2026-12-20">12.20</time><b>始めた</b><div><h3>1泊だけ空いた日を見つける見張り</h3><p>2泊からの設定のままだと、その日は予約できなかったから。</p></div></li>
+<li class="k-q"><time datetime="2026-12-20"></time><b>やめた</b><div><h3>毎朝7時に届くやることメール</h3><p>3週間使って、要らないと分かった。</p></div></li>
+<li class="k-x"><time datetime="2026-12-17">12.17</time><b>失敗</b><div><h3>宿のサイトが約20分消えた</h3><p>確認用のファイルが公開に混ざった。</p></div></li>
+<li class="k-s"><time datetime="2026-12-17"></time><b>始めた</b><div><h3>公開の直前に止める門番</h3><p>「気をつけて」と頼むだけでは防げなかったから。</p></div></li>
+<li class="k-s"><time datetime="2026-12-17"></time><b>始めた</b><div><h3>新しいページが検索に出たかの確認</h3><p>人が3日後に覚えているのは無理だったから。</p></div></li>
+<li class="k-f"><time datetime="2026-11-29">11.29</time><b>直した</b><div><h3>知らせをスマホの通知からメールに</h3><p>自動の仕組みからは通知が届かなかったから。</p></div></li>
+<li class="k-f"><time datetime="2026-11-25">11.25</time><b>直した</b><div><h3>請求書集めに次の日の取り直しを足した</h3><p>ログイン切れで取れない月があったから。</p></div></li>
+<li class="k-s"><time datetime="2026-11-23">11.23</time><b>始めた</b><div><h3>仕組みが止まっていないかの見張り</h3><p>止まっても誰も気づかないのがいちばん怖いから。</p></div></li>
+</ol>
+</section>
+<section id="map" class="sub-sec wrap">
+  <div class="sec-head"><h2 class="display">Map</h2><span class="aside">任せた仕事の全体図</span></div>
+  <p class="rg-lead"><span class="phrase">青はAI。緑は人。</span><br><span class="phrase">境目は</span><span class="phrase">仕事ごとに違う。</span></p>
+  <div class="rg-steps"><span>集める</span><span>まとめる</span><span>案を作る</span><span>決める</span><span>動かす</span></div>
+  <div class="rg"><svg viewBox="0 0 100 800" preserveAspectRatio="none" aria-hidden="true"><path class="a"/><path class="l"/></svg><ol>
+<li data-to="3" data-job="問い合わせの返信"><div class="ai"><b><i>1</i>問い合わせの返信</b><small>メールを読み、要約と返信の案を書く</small></div><p class="hu"><span>案を直して送る</span></p><span class="pt" aria-hidden="true"></span></li>
+<li data-to="2" data-job="まわりの宿の料金と空き"><div class="ai"><b><i>2</i>まわりの宿の料金</b><small>公開の料金と空きを見て、変化をまとめる</small></div><p class="hu"><span>自分たちの料金を決める</span></p><span class="pt" aria-hidden="true"></span></li>
+<li data-to="5" data-job="1泊だけ空いた日" class="all"><div class="ai"><b><i>3</i>1泊だけ空いた日</b><small>条件に合う日を見つけ、設定を変えて確かめる</small></div><p class="hu"><span>先に条件だけ決める</span></p><span class="pt" aria-hidden="true"></span></li>
+<li data-to="2" data-job=""><div class="ai"><b><i>4</i>請求書と領収書</b><small>決まった場所から集め、会計ソフトへ送る</small></div><p class="hu"><span>中身を確かめて帳簿に付ける</span></p><span class="pt" aria-hidden="true"></span></li>
+<li data-to="2" data-job="発信の点検"><div class="ai"><b><i>5</i>発信の点検</b><small>予定表と実際の投稿を比べ、抜けを知らせる</small></div><p class="hu"><span>何を出すか決めて公開する</span></p><span class="pt" aria-hidden="true"></span></li>
+<li data-to="3" data-job="サイトのアクセス"><div class="ai"><b><i>6</i>サイトのアクセス</b><small>先週の数字を読み、直す所を3つに絞る</small></div><p class="hu"><span>どれをやるか選ぶ</span></p><span class="pt" aria-hidden="true"></span></li>
+<li data-to="5" data-job="検索の登録" class="all"><div class="ai"><b><i>7</i>検索の登録</b><small>日が来たページを調べ、だめなら頼み直す</small></div><p class="hu"><span>結果のメールを見るだけ</span></p><span class="pt" aria-hidden="true"></span></li>
+<li data-to="2" data-job="仕組みの見張り"><div class="ai"><b><i>8</i>仕組みの見張り</b><small>最後に動いた日を一覧にする</small></div><p class="hu"><span>止まったものを直すか決める</span></p><span class="pt" aria-hidden="true"></span></li>
+</ol></div>
+  <p class="rg-note">左から右へ、1つの仕事が進む順です。右端まで青い2つは最後までAIに任せています。光っている丸は、つぎに動く予定の仕事です。</p>
+</section>
+<div class="sub-band"><section id="articles" class="sub-sec wrap">
+  <div class="sec-head"><h2 class="display">Articles</h2><span class="aside">記事</span></div>
+  <ul class="ai-list">
+    <li><a href="small-business-ai-map/"><span class="kind">実例</span><h3>小さな会社の仕事をAIに任せる全体図</h3><span class="state">読む →</span><p>任せた8つの仕事と、人に残した4つのこと。サイトが止まった失敗と、そのあと作った守り方まで。</p></a></li>
+    <li><div class="soon"><span class="kind">やり方</span><h3><span class="phrase">プログラムを書けない人が</span><span class="phrase">Claude Codeを使い始めて</span><span class="phrase">分かったこと</span></h3><span class="state">準備中</span></div></li>
+    <li><div class="soon"><span class="kind">実例</span><h3><span class="phrase">記帳でAIに任せたことと</span><span class="phrase">人が必ず見ること</span></h3><span class="state">準備中</span></div></li>
+    <li><div class="soon"><span class="kind">実例</span><h3><span class="phrase">お客様への返信を</span><span class="phrase">AIに下書きしてもらう</span></h3><span class="state">準備中</span></div></li>
+  </ul>
+</section></div>
+<section id="rules" class="sub-sec wrap">
+  <div class="sec-head"><h2 class="display">Rules</h2><span class="aside">ここで守ること</span></div>
+  <ul class="rl">
+    <li><h3><span class="phrase"><del>聞いた話</del></span> <span class="phrase">使った話だけ。</span></h3><p>自分たちで使ったものだけを実例にします。ほかの人の話を紹介するときは、出典を付けて分けて書きます。</p></li>
+    <li><h3><span class="phrase"><del>全部うまくいった</del></span> <span class="phrase">失敗も書く。</span></h3><p>止まったこと、直したこと、やめたことも載せます。うまくいった話だけでは、同じ所でつまずくからです。</p></li>
+    <li><h3><span class="phrase">お客様の<span class="ink">名前</span>は</span><span class="phrase">出さない。</span></h3><p>画面を見せるときは、見本のデータで作り直します。お名前やご予約の内容は載せません。</p></li>
+    <li><h3><span class="phrase">確かめた日を</span><span class="phrase">書く。<span class="stamp" aria-hidden="true"><span>2026</span><span>12.20</span></span></span></h3><p>AIは変わるのが早いので、いつ確かめた話かを記事に入れます。古くなったら直します。</p></li>
+  </ul>
+</section>
+<section class="sub-sec wrap"><div class="cross">
+  <div><p class="biz-name">UBAKU Consulting</p><p class="body">宿の開業や運営、新しい事業の進め方のご相談を受けています。自分たちの現場で試したことも、そのままお話しします。</p></div>
+  <a class="more" href="../consulting/">Consulting を見る →</a>
+</div></section>
+</main>
+
+<!-- ======================= フッター（深い色・上端に稜線。フォームは置かない） ======================= -->
+<section class="dark">
+  <svg class="ridge" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L0 70 C 200 20, 420 20, 620 60 S 980 100, 1180 62 S 1360 42, 1440 48 L1440 0 Z"/></svg>
+  <div class="contact wrap">
+    <footer>
+      <div>
+        <a class="footer-logo wordmark" href="../" aria-label="UBAKU トップページへ"></a>
+        <span><span class="phrase">「まちを想い、まちを動かす」</span><span class="phrase"><span class="phrase">北海道美瑛・東川町の</span><span class="phrase">地域プロデュースチーム</span></span></span><br>
+        <span>〒071-0212 北海道上川郡美瑛町旭町4丁目10-8-103</span>
+      </div>
+      <div class="footer-right">
+        <ul class="links-row">
+          <li class="sns"><!-- メール・SNS はアイコンで（2026-10-17）。メールはアドレスを書かず、押したときに main.js がメールを開く（迷惑メール防止）。note は UBAKU の公式 note へ（3つの note は Journal で案内） --><a class="sns-icon js-mail-btn" data-user="info" data-domain="ubaku.jp" href="../#contact" aria-label="メールで問い合わせる"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.8 6.6 12 12.6l8.2-6"/></svg></a><a class="sns-icon" href="https://www.instagram.com/ubaku_jp/" target="_blank" rel="noopener" aria-label="Instagram（@ubaku_jp）"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle class="dot" cx="17.3" cy="6.7" r="1"/></svg></a><a class="sns-icon sns-icon--note" href="https://note.com/ubaku_jp" target="_blank" rel="noopener" aria-label="UBAKU の note"><svg viewBox="64 56 486 112" aria-hidden="true"><path class="fill" d="M129.6 69.1C111.6 68.6 86.4 69.6 68.1 69.6V163.2H94.3V92.4C94.3 92.4 117.6 91.6 126 92.6C133.9 93.5 136.8 98.4 137.1 108.6C137.3 120.2 137.1 126.3 137.1 163.2H163.3C163.3 163.2 163.6 121 163.3 106.3C162.9 80.2 153.8 69.7 129.6 69.1Z"/><path class="fill" d="M250.8 68.8C224.9 68.8 203.8 90 203.8 116.1C203.8 142.2 224.9 163.4 250.8 163.4C276.7 163.4 297.8 142.2 297.8 116.1C297.8 90 276.7 68.8 250.8 68.8ZM250.8 140.8C237.2 140.8 226.2 129.7 226.2 116C226.2 102.3 237.2 91.2 250.8 91.2C264.4 91.2 275.4 102.3 275.4 116C275.4 129.8 264.4 140.8 250.8 140.8Z"/><path class="fill" d="M545.4 116.1C545.4 90 524.3 68.8 498.4 68.8C472.5 68.8 451.4 90 451.4 116.1C451.4 131.4 458.4 144.5 469.3 153.2C476.9 159.2 487.5 163.4 501.7 163.4C508.6 163.4 526.5 161.5 539.4 147.2L528.8 133C524.3 137 513 142.6 504 142.6C492.6 142.6 485.7 140.4 480.7 135.7C477.6 132.9 475.4 128.6 474.4 123.3H544.7C545.1 120.9 545.4 118.6 545.4 116.1ZM474.6 107.5C477.2 96.4 485 88.2 498.3 88.2C512.2 88.2 519.5 97 521.9 107.5H474.6Z"/><path class="fill" d="M386.8 60.1H362.3V86.4H337.1V109.4H362.3V136.7H386.8V109.4H412V86.4H386.8V60.1Z"/></svg></a></li>
+        </ul>
+        <ul class="footer-family" aria-label="UBAKU のサイト"><li><a href="../">UBAKU</a></li><li><a href="https://ubakuvilla.com" target="_blank" rel="noopener">UBAKU Villa</a></li><li><a href="https://okanohata.jp/" target="_blank" rel="noopener">おかのはた</a></li><li><a href="../design/">UBAKU Design</a></li><li><a href="../consulting/">UBAKU Consulting</a></li></ul>
+        <span><a class="footer-privacy" href="../privacy/">プライバシーポリシー</a>　<span class="en">© 2026 UBAKU</span></span>
+      </div>
+    </footer>
+  </div>
+</section>
+
+<script src="../assets/js/main.js?v=202612202355"></script>
+
+<!-- ページの一番上へ戻るボタン（矢印だけ。スクロールすると右下の UBAKU Letter の札の上に出る。2026-10-25） -->
+<a class="to-top" href="#" aria-label="ページの一番上へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a>
+<script src="../ai/live.js?v=202612202355"></script>
+<script src="../ai/map.js?v=202612202355"></script>
+</body>
+</html>
