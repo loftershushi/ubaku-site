@@ -1,6 +1,48 @@
 /* noteの記事一覧（tools/make_notes.py で自動作成。手で直さない） */
 window.UBAKU_NOTES = [
   {
+    "title": "二拠点生活の制度まとめ｜住民票・税金・町の支援（美瑛町・東川町 2026年）",
+    "url": "https://note.com/ubaku_jp/n/n62a1aa78e3d1",
+    "date": "2026.12.19",
+    "source": "UBAKU",
+    "image": "https://assets.st-note.com/production/uploads/images/351474849/rectangle_large_type_2_7cfe2d64ac0cbd4cc32a82572868440a.jpeg?width=600"
+  },
+  {
+    "title": "冬の美瑛に泊まったお客様の口コミ11件がすべて満点でした｜雪景色と静けさと暖かい家",
+    "url": "https://note.com/ubakuvilla/n/nfbe2750400b9",
+    "date": "2026.12.18",
+    "source": "UBAKU Villa 宇莫別荘",
+    "image": "https://assets.st-note.com/production/uploads/images/351575823/rectangle_large_type_2_8ea15208d5f011e0a9198cc75921c3c3.jpeg?width=600"
+  },
+  {
+    "title": "美瑛町のふるさと納税｜寄付の使い道と年末の締め切り（2026年）",
+    "url": "https://note.com/ubaku_jp/n/n2eafbb8b22fc",
+    "date": "2026.12.18",
+    "source": "UBAKU",
+    "image": "https://assets.st-note.com/production/uploads/images/351455691/rectangle_large_type_2_64b154423aa0d3a0909e2753c467757d.jpeg?width=600"
+  },
+  {
+    "title": "東川町のクリスマスマーケットに行ってきた｜町まるごとが会場になる雪の2日間",
+    "url": "https://note.com/loftershushi/n/ndbdb0a45b051",
+    "date": "2026.12.18",
+    "source": "mashu",
+    "image": "https://assets.st-note.com/production/uploads/images/351238978/rectangle_large_type_2_0a5792be4376ddcb269e6afaf8bb5540.jpeg?width=600"
+  },
+  {
+    "title": "旭川冬まつり2027は2月6日から｜美瑛の一棟貸しに泊まってゴジラの大雪像と冬の夜を見に行く",
+    "url": "https://note.com/ubakuvilla/n/n4213e83982c7",
+    "date": "2026.12.17",
+    "source": "UBAKU Villa 宇莫別荘",
+    "image": "https://assets.st-note.com/production/uploads/images/351077415/rectangle_large_type_2_14c4d17f7e34f055259169d57ae6103a.jpeg?width=600"
+  },
+  {
+    "title": "事業計画書は「質問への答え」だった｜会社員の僕が日本政策金融公庫の融資を受けるまでに考えたこと",
+    "url": "https://note.com/loftershushi/n/n295fd782855e",
+    "date": "2026.12.17",
+    "source": "mashu",
+    "image": "https://assets.st-note.com/production/uploads/images/350988410/rectangle_large_type_2_04fdf99d5da1c64715daa57a2eaebb5f.jpeg?width=600"
+  },
+  {
     "title": "東川町の「ひがしかわ株主制度」とは｜ふるさと納税で町の株主になる仕組み",
     "url": "https://note.com/ubaku_jp/n/n1826f6675dab",
     "date": "2026.12.10",
