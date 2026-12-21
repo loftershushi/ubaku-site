@@ -46,6 +46,19 @@
     });
   }
 
+  /* ---- 今日ためす1つ：押した仕事を指示文に入れる ---- */
+  all(document, '.try').forEach(function (box) {
+    var out = box.querySelector('.ask-t'), first = out.textContent, bs = all(box, '.try-c button');
+    bs.forEach(function (b) {
+      b.addEventListener('click', function () {
+        b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+        var on = bs.filter(function (x) { return x.getAttribute('aria-pressed') === 'true'; }).map(function (x) { return '・' + x.textContent; });
+        out.textContent = on.length ? on.join('\n') : first;
+        out.classList.toggle('has', on.length > 0);
+      });
+    });
+  });
+
   /* ---- 指示文のコピー ---- */
   all(document, '.ask-copy').forEach(function (b) {
     b.addEventListener('click', function () {

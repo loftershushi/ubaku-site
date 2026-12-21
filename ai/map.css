@@ -22,6 +22,8 @@
 .rg .pt{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff}
 .rg .next .pt{animation:rgPulse 2s ease-out infinite}
 @keyframes rgPulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}75%,100%{box-shadow:0 0 0 26px rgba(255,255,255,0)}}
+.page-ai i.phrase{display:inline-block;font-style:normal;font-family:inherit;font-size:inherit}
+.lg .k-q h3 .phrase{text-decoration:inherit}
 .rg-live .hu,.rg-live .pt{opacity:0;transition:opacity .6s}
 .rg-live .on .hu,.rg-live .on .pt{opacity:1}
 .rg-note{margin-top:16px;font-size:13px;line-height:1.9;color:var(--sub)}
@@ -46,6 +48,27 @@
 .lg p{margin-top:4px;font-size:14px;line-height:1.9;color:var(--muted);text-wrap:balance}
 .rl-live.lg li{opacity:0;transform:translateY(26px)}
 .rl-live.lg li.on{opacity:1;transform:none}
+
+.lg-more summary{display:inline-flex;align-items:center;min-height:48px;margin-top:20px;cursor:pointer;font-size:15px;color:var(--ink);list-style:none;}
+.lg-more summary span{border-bottom:1px solid var(--rule-long);padding-bottom:3px}
+.lg-more summary::-webkit-details-marker{display:none}
+.lg-more summary::after{content:"＋";margin-left:10px;color:var(--accent-hl)}
+.lg-more[open] summary::after{content:"−"}
+.lg-more summary:focus-visible{outline:2px solid var(--accent-hl);outline-offset:3px}
+.lg-more .lg{margin-top:16px}
+
+/* ---------- 今日ためす1つ ---------- */
+.page-ai .try .try-q{display:flex;align-items:baseline;gap:14px;font-family:var(--f-heading);font-size:20px;line-height:1.5;color:var(--ink);margin:0;text-align:left}
+.try-q span{font-family:var(--f-title);font-weight:200;font-size:44px;line-height:1;color:var(--accent-hl)}
+.try-c{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 44px}
+.try-c button{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 20px;min-height:48px;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.try-c button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.try-c button:focus-visible{outline:2px solid var(--accent-hl);outline-offset:3px}
+.page-ai .try .ask{margin:18px 0 20px;line-height:1.9;color:var(--ink)}
+.ask-t{white-space:pre-line;color:var(--sub)}
+.ask-t.has{color:var(--green)}
+.page-ai .try .try-n{margin:8px 0 0;max-width:680px;font-size:14px;line-height:1.9;color:var(--sub)}
+html[lang="ja"] .try .try-n{text-align:justify}
 
 /* ---------- ルール：言葉が決まりどおりに動く ---------- */
 .rl{list-style:none;margin:0;padding:0}

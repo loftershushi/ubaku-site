@@ -19,6 +19,7 @@
 .lv-days{display:grid;grid-template-columns:repeat(7,1fr);font-size:13px;color:var(--sub);padding-top:8px}
 .lv-days span{text-align:center}
 .lv-days .is-today{color:var(--accent-hl)}
+.lv-wave .lv-late{margin-top:14px;font-size:13px;line-height:1.8;color:var(--sub);text-wrap:balance}
 .lv-flag{position:absolute;top:0;left:0;white-space:nowrap;font-size:13px;color:var(--ink);pointer-events:none}
 
 .lv-intro{padding-top:var(--sec-y);padding-bottom:40px}
@@ -41,7 +42,7 @@
 .hand{margin-top:auto;border-top:1px solid var(--rule-long);padding-top:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;min-height:78px}
 .hand-l{font-family:var(--f-heading);font-size:20px;color:var(--green)}
 .hand>button{font:inherit;font-weight:400;font-size:16px;color:#fff;background:var(--green);border:0;border-radius:999px;padding:14px 32px;min-height:48px;cursor:pointer}
-.hand button:focus-visible,.a-picks button:focus-visible{outline:2px solid var(--accent-hl);outline-offset:3px}
+.hand button:focus-visible{outline:2px solid var(--accent-hl);outline-offset:3px}
 .hand--none{display:block}
 .hand--none p+p{margin-top:6px;font-size:14px;line-height:1.9;color:var(--muted)}
 .live .hand{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s;visibility:hidden}
@@ -50,16 +51,6 @@
 @keyframes lvCall{0%{box-shadow:0 0 0 0 rgba(41,70,61,.45)}75%,100%{box-shadow:0 0 0 20px rgba(41,70,61,0)}}
 .hand .res{font-size:15px;line-height:1.8;color:var(--ink);flex:1 1 220px}
 .hand .again{background:none;color:var(--sub);font-size:13px;padding:8px 0;min-height:44px;border-radius:0;animation:none!important;text-decoration:underline;text-underline-offset:4px}
-
-/* 見張り */
-.w-list{list-style:none;margin:0;padding:0}
-.w-list li{display:flex;justify-content:space-between;gap:12px;font-size:16px;padding:11px 0;border-bottom:1px solid var(--rule-short);transition:opacity .4s}
-.w-list b{font-weight:400;color:var(--accent-hl);transition:opacity .3s}
-.w-list .ng,.w-list .ng b{color:#B4553A}
-.live .w-list b{opacity:0}
-.live .w-list li{opacity:.4}
-.live .w-list li.on,.live .w-list li.on b{opacity:1}
-.is-wait .w-list .ng.on b{animation:lvBlink 1s steps(2,jump-none) infinite}
 
 /* 返信 */
 .m-in,.m-out{font-size:16px;line-height:1.9}
@@ -76,20 +67,6 @@
 .typed,.m-add,.hand .res,.hand--none p{text-wrap:balance}
 .typed span{visibility:hidden}
 .typed span.on{visibility:visible}
-
-/* アクセス */
-.a-box{position:relative;min-height:290px;display:grid}
-.a-nums{position:absolute;inset:0;display:grid;grid-template-columns:repeat(8,1fr);align-items:center;justify-items:center;font-family:var(--f-title);font-weight:300;font-size:clamp(14px,1.7vw,24px);color:var(--ink);overflow:hidden}
-.a-nums span{transition:opacity .5s,color .3s}
-.a-nums span.hit{color:var(--accent-hl)}
-.a-nums span.off{opacity:0}
-.a-picks{position:relative;display:flex;flex-direction:column;justify-content:center;gap:12px}
-.a-picks button{font:inherit;font-size:17px;text-align:left;color:var(--ink);background:#fff;border:1px solid var(--rule-long);padding:16px 22px;min-height:60px;cursor:pointer;display:flex;align-items:center;gap:16px;transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1),background .3s,color .3s}
-.a-picks i{font-family:var(--f-title);font-style:normal;font-size:24px;font-weight:300;color:var(--accent-hl)}
-.a-picks button.sel{background:var(--green);color:#fff;border-color:var(--green)}
-.a-picks button.sel i{color:#fff}
-.live:not(.is-wait):not(.is-done) .a-picks button{opacity:0;transform:scale(.94);visibility:hidden}
-.live.is-done .a-picks button:not(.sel){opacity:.35}
 
 /* 1泊の空き */
 .g-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
@@ -175,7 +152,6 @@ html[lang="ja"] :is(.lv-lead,.lv-note,.sc-text>p:last-child,.lf-cols p){text-ali
   .p-field span{width:38px;height:38px;margin-left:-19px;font-size:12px}
   .hand>button{width:100%}
   .hand .again{width:auto}
-  .a-picks button{font-size:16px;padding:12px 16px}
   .lf-cols{grid-template-columns:minmax(0,1fr);margin-top:32px}
   .lv-sum-n span:first-child{width:7.2em}
 }

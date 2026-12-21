@@ -119,8 +119,7 @@
   // 見本の部品を用意する（数字はすべて作り物）
   var ty = document.querySelector('.typed');
   if (ty) { var words = ty.textContent; ty.textContent = ''; words.split('').forEach(function (c) { add(ty, c); }); }
-  var nums = document.querySelector('.a-nums'), i;
-  for (i = 0; nums && i < 48; i++) { add(nums, (i * 7919 + 137) % (i % 3 ? 97 : 890) + 3); }
+  var i;
   var cal = document.querySelector('.g-cal'), FREE = [4, 5, 9, 12, 13], GAP = 9;
   for (i = 0; cal && i < 14; i++) { add(cal, i + 1, FREE.indexOf(i) < 0 ? 'full' : ''); }
   var field = document.querySelector('.p-field'), me = document.querySelector('.p-me'), pin = document.getElementById('p-in');
@@ -138,24 +137,16 @@
 
   // はじめの形に戻す
   var RESET = {
-    access: function () { all(nums, 'span').forEach(function (e) { e.className = ''; }); },
     gap: function () { all(cal, 'span').forEach(function (e) { e.classList.remove('hit', 'look'); }); },
     price: function () { dots.forEach(function (d, i) { d.style.left = SC[i][0] + '%'; d.style.bottom = SC[i][1] + '%'; }); },
     book: function (sc) { sc.classList.remove('is-scan'); }
   };
   // AI の番の動き
   var PLAY = {
-    watch: async function (sc) { await each(all(sc, '.w-list li'), 330); },
     reply: async function (sc) {
       sc.querySelector('.m-in').classList.add('on'); await sleep(1300);
       sc.querySelector('.m-out small').classList.add('on'); await each(all(sc, '.typed span'), 42);
       await sleep(300); sc.querySelector('.m-flag').classList.add('on'); await sleep(500);
-    },
-    access: async function () {
-      var sp = all(nums, 'span'), hit = [10, 21, 36]; await sleep(700);
-      await each(hit, 250, function (h) { sp[h].classList.add('hit'); }); await sleep(300);
-      await each(sp.filter(function (e, i) { return hit.indexOf(i) < 0; }), 22, function (e) { e.classList.add('off'); });
-      await sleep(500); sp.forEach(function (e) { e.classList.add('off'); }); await sleep(300);
     },
     gap: async function (sc) {
       var sp = all(cal, 'span'); await sleep(400);
