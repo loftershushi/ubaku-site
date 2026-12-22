@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SPJCZM68CH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  // ?me=1 で自分の端末を除く・言語の切り替えで移ったときは元の参照元を渡す（2026-11-15）
+  (function(){var p={};try{var q=location.search;if(/[?&]me=1(&|$)/.test(q))localStorage.setItem('ubaku-me','1');if(/[?&]me=0(&|$)/.test(q))localStorage.removeItem('ubaku-me');if(localStorage.getItem('ubaku-me'))p.traffic_type='internal';var r=sessionStorage.getItem('ubaku-ref');if(r){sessionStorage.removeItem('ubaku-ref');p.page_referrer=r;}}catch(e){}gtag('config','G-SPJCZM68CH',p);})();
+</script>
+<script src="../../assets/js/lang.js?v=202612230006"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ふもとごと｜地域のWEBニュースのブランドとWebサイトの事例｜Works｜UBAKU</title>
+<meta name="description" content="UBAKU Design の事例。美瑛町・東川町・富良野エリアのWEBニュース「ふもとごと」のブランドづくり。名前と題字のようなロゴ、青を軸にした色から、Webサイト、挿絵、メールマガジンまでをそろえました。">
+<link rel="canonical" href="https://ubaku.jp/works/fumotogoto/">
+<link rel="alternate" hreflang="ja" href="https://ubaku.jp/works/fumotogoto/">
+<link rel="alternate" hreflang="en" href="https://ubaku.jp/en/works/fumotogoto/">
+<link rel="alternate" hreflang="x-default" href="https://ubaku.jp/works/fumotogoto/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="UBAKU">
+<meta property="og:title" content="ふもとごと｜地域のWEBニュースのブランドとWebサイトの事例｜Works｜UBAKU">
+<meta property="og:description" content="UBAKU Design の事例。美瑛町・東川町・富良野エリアのWEBニュース「ふもとごと」のブランドづくり。名前と題字のようなロゴ、青を軸にした色から、Webサイト、挿絵、メールマガジンまでをそろえました。">
+<meta property="og:url" content="https://ubaku.jp/works/fumotogoto/">
+<meta property="og:image" content="https://ubaku.jp/assets/img/works/ogp-fumotogoto.jpg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<!-- アイコンは Design と同じ（Ū の横線が琥珀） -->
+<link rel="icon" href="../../design/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../../design/icon-512.png">
+<link rel="apple-touch-icon" href="../../design/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@400&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Jost:wght@200;300;400&family=EB+Garamond:wght@500&family=Murecho:wght@400&display=swap">
+<!-- デザイン：共通の style.css・下層ページの sub.css ＋ 事例ページ用の works.css -->
+<link rel="stylesheet" href="../../assets/css/style.css?v=202612230006">
+<link rel="stylesheet" href="../../assets/css/sub.css?v=202612230006">
+<link rel="stylesheet" href="../../assets/css/works.css?v=202612230006">
+<link rel="stylesheet" href="../../assets/css/letter.css?v=202612230006">
+<style>
+/* ふもとごとの事例：ロゴは横長・青。空に置く */
+.wk-cover .wk-cover-logo{width:min(30vw,430px);top:32%}
+.vi-fumo{width:min(80%,300px);height:auto}.vi-fumo-face{background:#F7F7F3}
+.vi-fumo--white{filter:brightness(0) invert(1)}
+/* つくったもの の面は、ふもとごとの青に */
+.wk-band{background:#2B5F75;padding-bottom:0}
+.vi-face--main{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4) !important}
+.fg-colors{display:grid;grid-template-columns:2.4fr 1fr 1fr 1fr 1fr 1fr;height:clamp(150px,15vw,210px)}
+.fg-colors span{background:var(--c);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:14px 16px;font-size:12px;line-height:1.6;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.fg-colors b{font-family:var(--f-en);font-weight:400;font-size:11px;letter-spacing:.08em}.fg-colors .is-light{color:#191919}
+.fg-pano{margin-top:var(--sec-y)}
+.fg-pano-copy{display:flex;justify-content:space-between;align-items:end;gap:16px 48px;margin-bottom:clamp(28px,3vw,44px);color:#fff}
+.fg-pano-copy h3{font-family:var(--f-heading);font-weight:400;font-size:clamp(21px,2.5vw,34px);letter-spacing:.06em;line-height:1.6}
+.fg-pano-copy p{font-size:14px;line-height:1.9;font-weight:300;max-width:34em;color:rgba(255,255,255,.86)}
+.fg-strip{overflow:hidden}
+.fg-strip-in{display:flex;width:max-content;animation:fg-flow 90s linear infinite}
+.fg-strip img{display:block;width:auto;height:clamp(250px,32vw,500px);max-width:none;flex:none}
+@keyframes fg-flow{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.fg-strip-in{animation:none}}
+/* 運用 */
+.fg-use{padding-top:var(--sec-y)}
+.fg-use-lead{font-family:var(--f-heading);font-size:clamp(24px,3.4vw,46px);letter-spacing:.06em;line-height:1.6;color:var(--ink);margin:clamp(28px,4vw,56px) 0}
+html[lang="en"] .fg-use-lead,html[lang="en"] .fg-pano-copy h3,html[lang="en"] .fg-mail h3{font-family:var(--f-title);font-weight:300;letter-spacing:.02em;line-height:1.35}
+.fg-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px clamp(20px,2.6vw,40px)}
+.fg-steps li{position:relative;padding-top:24px;border-top:1px solid #2B5F75}
+.fg-steps li::before{content:"";position:absolute;left:0;top:-5px;width:9px;height:9px;border-radius:50%;background:#2B5F75}
+.fg-step{display:block;font-size:14px;letter-spacing:.08em;color:#2B5F75;margin-bottom:12px}
+.fg-num{display:flex;align-items:baseline;gap:8px;font-family:var(--f-title);font-weight:200;font-size:clamp(48px,5.6vw,80px);line-height:1;color:#2B5F75;margin-bottom:18px;white-space:nowrap}
+.fg-num small{font-family:var(--f-body);font-weight:400;font-size:13px;letter-spacing:.04em;color:var(--ink)}
+.fg-steps p{font-size:14px;line-height:1.9;font-weight:300;color:var(--muted);margin:0}
+.fg-asof{text-align:right;font-size:11px;color:var(--sub);margin:20px 0 0}
+/* メールマガジン：スマホ3台を、面の下へ沈めて見せる */
+.fg-mail{margin-top:clamp(48px,6vw,88px);background:#E6EEF1;display:grid;grid-template-columns:minmax(0,.58fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);overflow:hidden;padding:0 clamp(24px,4.4vw,72px);height:clamp(360px,34vw,490px)}
+.fg-mail-copy{align-self:center}.fg-mail-copy > span{font-family:var(--f-en);font-size:12px;letter-spacing:.14em;color:#2B5F75}
+.fg-mail h3{font-family:var(--f-heading);font-weight:400;font-size:clamp(22px,2.6vw,36px);letter-spacing:.06em;line-height:1.6;color:var(--ink);margin:16px 0 18px}
+.fg-mail-copy p{font-size:14px;line-height:1.9;font-weight:300;color:var(--muted)}
+.fg-mail-phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,20px);align-items:start}
+.fg-phone{border:6px solid #1b1b1b;border-bottom:0;border-radius:24px 24px 0 0;overflow:hidden;background:#fff;margin-top:clamp(40px,5vw,76px);box-shadow:0 18px 40px rgba(25,45,56,.18)}
+.fg-phone:nth-child(2){margin-top:clamp(90px,10vw,150px)}.fg-phone:nth-child(3){margin-top:clamp(64px,7.4vw,112px)}
+.fg-phone img{display:block;width:100%;height:auto}
+html[lang="en"] .fg-steps p,html[lang="en"] .fg-mail-copy p,html[lang="en"] .fg-pano-copy p{font-size:16px;line-height:1.75}
+html[lang="ja"] :is(.fg-steps p,.fg-mail-copy p){text-align:justify}
+/* 町の中で */
+.fg-town{margin-top:clamp(56px,7vw,104px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.4vw,36px) clamp(14px,1.6vw,24px)}
+.fg-town-copy{grid-column:1 / -1}.fg-town-copy > span{font-family:var(--f-en);font-size:12px;letter-spacing:.14em;color:#2B5F75}
+.fg-town-copy h3{font-family:var(--f-heading);font-weight:400;font-size:clamp(22px,2.6vw,36px);letter-spacing:.06em;line-height:1.6;color:var(--ink);margin-top:10px}
+html[lang="en"] .fg-town-copy h3{font-family:var(--f-title);font-weight:300;letter-spacing:.02em;line-height:1.35}
+.fg-town figure{margin:0}.fg-town img{display:block;width:100%;height:auto}.fg-town figcaption{margin-top:10px;font-family:var(--f-en);font-size:11px;letter-spacing:.06em;color:var(--sub)}
+@media (max-width:640px){.fg-town{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1000px){.fg-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.fg-mail{grid-template-columns:minmax(0,1fr);height:auto;gap:0;padding-top:48px}.fg-mail-phones{height:clamp(300px,62vw,520px)}}
+@media (max-width:760px){.fg-pano-copy{display:block}.fg-pano-copy p{margin-top:12px}.fg-colors{grid-template-columns:repeat(3,minmax(0,1fr));height:220px}.fg-colors span{padding:10px 10px}}
+@media (max-width:640px){
+  .fg-steps{grid-template-columns:minmax(0,1fr);gap:36px}
+  .fg-mail{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding:44px 20px 0}
+  .fg-mail-phones{display:block;position:relative;height:366px}      /* 真ん中に1台、後ろに2台 */
+  .fg-phone,.fg-phone:nth-child(n){position:absolute;top:36px;margin:0;width:52%;left:24%;z-index:2}
+  .fg-phone:nth-child(2){top:84px;left:-12%;z-index:1}.fg-phone:nth-child(3){top:84px;left:60%;z-index:1}
+}
+.wk-others--three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){.wk-others--three{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.wk-cover .wk-cover-logo{width:56vw;top:30%}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "ふもとごと｜地域のWEBニュースのブランドとWebサイトの事例", "description": "UBAKU Design の事例。美瑛町・東川町・富良野エリアのWEBニュース「ふもとごと」のブランドづくり。名前と題字のようなロゴ、青を軸にした色から、Webサイト、挿絵、メールマガジンまでをそろえました。", "url": "https://ubaku.jp/works/fumotogoto/", "inLanguage": "ja", "image": "https://ubaku.jp/assets/img/works/ogp-fumotogoto.jpg", "creator": {"@type": "Organization", "@id": "https://ubaku.jp/#organization", "name": "UBAKU", "url": "https://ubaku.jp/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "UBAKU", "item": "https://ubaku.jp/"}, {"@type": "ListItem", "position": 2, "name": "Works", "item": "https://ubaku.jp/works/"}, {"@type": "ListItem", "position": 3, "name": "ふもとごと｜地域のWEBニュースのブランドとWebサイトの事例", "item": "https://ubaku.jp/works/fumotogoto/"}]}</script>
+</head>
+<body class="page-design page-works">
+
+<!-- ======================= 固定メニュー（細い帯。Design と同じ） ======================= -->
+<div class="topbar" id="topbar">
+  <div class="topbar-inner wrap">
+    <a class="topbar-logo wordmark" href="../../" aria-label="UBAKU トップページへ"></a>
+    <button type="button" class="topbar-menu" aria-expanded="false" aria-controls="topbar-list">Menu</button>
+    <nav class="topbar-nav" aria-label="メニュー">
+      <ul id="topbar-list">
+        <li><a href="../../design/">Design</a></li>
+        <li><a href="../">Works</a></li>
+        <li><a href="../../consulting/">Consulting</a></li>
+        <li><a href="../../design/#contact">Contact</a></li>
+        <li class="lang-switch"><span aria-current="true">JA</span><span aria-hidden="true"> / </span><a href="../../en/works/fumotogoto/" lang="en" hreflang="en">EN</a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<!-- 事例ページ：おかのはた（2026-11-22 作成・未公開）。形は UBAKU の事例ページと同じ。文は案（mashuさんの確認待ち） -->
+<header class="hero wrap wk-hero wk-hero--case">
+  <nav class="nav intro" style="--d:0s" aria-label="メインメニュー">
+    <div class="nav-brand"><a class="nav-logo wordmark" href="../../" aria-label="UBAKU トップページへ"></a><span class="nav-tagline"><span class="phrase">「まちを想い、まちを動かす」</span><span class="phrase"><span class="phrase">北海道美瑛・東川町の</span><span class="phrase">地域プロデュースチーム</span></span></span></div>
+    <ul>
+      <li><a href="../../design/">Design</a></li>
+      <li><a href="../">Works</a></li>
+      <li><a href="../../consulting/">Consulting</a></li>
+      <li><a href="../../design/#contact">Contact</a></li>
+      <li class="lang-switch"><span aria-current="true">JA</span><span aria-hidden="true"> / </span><a href="../../en/works/fumotogoto/" lang="en" hreflang="en">EN</a></li>
+    </ul>
+  </nav>
+  <!-- 表紙：美瑛の丘の畑の写真を画面いっぱいに。空のところに、おかのはたのロゴ（横線の青以外は白） -->
+  <div class="wk-cover wk-cover--full photo intro" style="--d:.2s"><img src="../../assets/img/works/04-cover.webp" alt="雪原の向こうに連なる、雪の大雪山と旭岳" width="3200" height="1600" fetchpriority="high"><img class="wk-cover-logo" src="../../assets/img/works/04-fumotogoto-logo.svg" alt="fumotogoto のロゴ" width="1200" height="257"></div>
+  <div class="wk-hero-copy wk-hero-copy--case intro" style="--d:.6s">
+    <p class="wk-crumb"><a href="../">Works</a><span>/</span>04</p>
+    <div class="wk-titlerow">
+      <h1 class="wk-name wk-name--case">ふもとごと</h1>
+      <p class="wk-lead"><span class="phrase">町ごとのお知らせを、</span><span class="phrase">ひとつの場所で。</span></p>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- 概要の表 -->
+<section class="wk-meta wrap js-reveal" aria-label="事例の概要">
+  <dl>
+    <div><dt>Client</dt><dd>自社プロジェクト<span class="nw">（ふもとごと）</span></dd></div>
+    <div class="wk-meta-wide"><dt>Service</dt><dd><ul class="wk-chips"><li>ネーミング</li><li>ブランドデザイン</li><li>Webサイト</li><li>メールマガジン</li></ul></dd></div>
+    <div><dt>Year</dt><dd>2026</dd></div>
+    <div><dt>Place</dt><dd>北海道美瑛町・東川町・富良野エリア</dd></div>
+  </dl>
+</section>
+<!-- 概要の文 -->
+<section class="wk-overview wrap" id="overview">
+  <h2 class="wk-h">Overview</h2>
+  <div class="wk-col js-reveal"><p class="body">美瑛町・東川町・富良野エリアのWEBニュース「ふもとごと（fumotogoto）」のブランド。役場や観光協会、地域の企業の発表をもとに、6つの市町の新しい動きを町ごとに伝えます。名前とロゴ、色から、Webサイトとメールマガジンまでを、ひとつの世界観でそろえました。</p></div>
+</section>
+<!-- 問い -->
+<section class="wk-question wrap js-reveal"><span class="label">Question</span><p><span class="phrase">町ごとに分かれている</span><span class="phrase">お知らせを、</span><br><span class="phrase"><em class="hl">ひとつの場所</em>で</span><span class="phrase">読めるように</span><span class="phrase">できるだろうか。</span></p></section>
+<!-- 物語 -->
+<section class="wk-story wrap" id="story">
+  <div class="wk-chapter js-reveal">
+    <div class="wk-chapter-head"><span class="wk-no">01</span><h3><span class="wk-ch-en">Name<span class="wk-ch-bar">｜</span></span><span class="wk-ch-ja"><span class="phrase">山のふもとの、</span><span class="phrase">町のこと</span></span></h3></div>
+    <div class="wk-chapter-body"><p class="body">大雪山から十勝岳まで連なる山々のふもとに、6つの市町が並んでいます。そこで起きる「こと」を伝えるメディアだから、ふもとごと。ひとつの町の名前は付けず、このエリア全体を表せる言葉を<span class="nw">選びました。</span></p></div>
+  </div>
+  <div class="wk-chapter js-reveal">
+    <div class="wk-chapter-head"><span class="wk-no">02</span><h3><span class="wk-ch-en">Approach<span class="wk-ch-bar">｜</span></span><span class="wk-ch-ja"><span class="phrase">新聞の題字のように</span></span></h3></div>
+    <div class="wk-chapter-body"><p class="body">ロゴは、新聞の題字を思わせる英字だけの形に。色は、落ち着いた青をひとつ。小さな画面では「g」の一文字が目印になります。Webサイトは、町と分野のどちらからでも記事を探せるようにし、発表をもとにした記事には発表元を書きました。写真がない話題には、山なみの見える挿絵を添えています。</p></div>
+  </div>
+</section>
+<!-- つくったもの：Brand -->
+<section class="wk-band" id="brand">
+  <div class="wrap">
+    <div class="works-sub"><span class="works-sub-en">Brand</span><span class="works-sub-ja">ブランド｜<span class="nw">ビジュアルアイデンティティ</span></span></div>
+    <div class="wk-devices js-reveal">
+      <figure class="wk-device">
+        <div class="wk-device-screen"><img src="../../assets/img/works/04-site-2.webp" alt="fumotogoto.jp のトップページの画面" width="1920" height="2400" loading="lazy"></div>
+        <div class="wk-device-base" aria-hidden="true"></div>
+        <figcaption>Web｜fumotogoto.jp</figcaption>
+      </figure>
+      <figure class="wk-phone">
+        <div class="wk-phone-screen"><img src="../../assets/img/works/04-phone-2.webp" alt="fumotogoto.jp のスマホの画面" width="680" height="2872" loading="lazy"></div>
+        <figcaption>Mobile｜スマホ</figcaption>
+      </figure>
+    </div>
+    <article class="brand" style="--b-main:#2B5F75;--b-sub:#191919">
+    <div class="vi-grid">
+      <figure class="vi vi--w2 js-reveal vi-m2"><div class="vi-face vi-fumo-face"><img class="vi-fumo" src="../../assets/img/works/04-fumotogoto-logo.svg" alt="fumotogoto のロゴ" width="1200" height="257" loading="lazy"></div><figcaption>Logo｜ロゴ</figcaption></figure>
+      <figure class="vi vi--w2 js-reveal vi-m2"><div class="vi-face vi-face--main"><img class="vi-fumo vi-fumo--white" src="../../assets/img/works/04-fumotogoto-logo.svg" alt="fumotogoto のロゴ（青の地に白）" width="1200" height="257" loading="lazy"></div><figcaption>Blue｜青</figcaption></figure>
+      <figure class="vi vi--w2 js-reveal vi-m2"><div class="vi-face vi-fumo-face"><img class="vi-okano-icon" src="../../assets/img/works/04-icon.svg" alt="fumotogoto のアイコン。青の地に g の字" width="512" height="512" loading="lazy"></div><figcaption>Icon｜アイコン</figcaption></figure>
+      <figure class="vi vi--w6 js-reveal vi-m6"><div class="fg-colors"><span style="--c:#2B5F75"><b>#2B5F75</b>青</span><span style="--c:#191919"><b>#191919</b>墨</span><span style="--c:#F7F7F3" class="is-light"><b>#F7F7F3</b>白</span><span style="--c:#AED04C" class="is-light"><b>#AED04C</b>美瑛町</span><span style="--c:#23A0DA"><b>#23A0DA</b>東川町</span><span style="--c:#8A6BBE"><b>#8A6BBE</b>富良野エリア</span></div><figcaption>Color｜カラー</figcaption></figure>
+    </div>
+    </article>
+  </div>
+  <!-- 挿絵：同じ山なみでつながる1本の帯（ゆっくり流れる。同じ絵を2つ並べて切れ目なく） -->
+  <div class="fg-pano">
+    <div class="wrap fg-pano-copy js-reveal"><h3>どの絵にも、同じ山なみ。</h3><p>写真のない記事には挿絵を添えます。町や季節が変わっても、背景の山なみは同じです。</p></div>
+    <div class="fg-strip"><div class="fg-strip-in"><img src="../../assets/img/works/04-panorama.webp" alt="山なみの見える記事の挿絵4枚。秋の駅前、雪道を走るバス、雪の畑の野菜、演奏会の舞台" width="5210" height="700" loading="lazy"><img src="../../assets/img/works/04-panorama.webp" alt="" aria-hidden="true" width="5210" height="700" loading="lazy"></div></div>
+  </div>
+</section>
+<!-- 運用 -->
+<section class="fg-use wrap" id="use">
+  <div class="works-sub"><span class="works-sub-en">In Use</span><span class="works-sub-ja">運用</span></div>
+  <p class="fg-use-lead js-reveal"><span class="phrase">集めて、</span><span class="phrase">書いて、</span><span class="phrase">町ごとに届ける。</span></p>
+  <ol class="fg-steps js-reveal"><li><span class="fg-step">集める</span><span class="fg-num">16<small>の発表元</small></span><p>6つの市町の役場や観光協会など。新しい発表を見に行きます。</p></li><li><span class="fg-step">書く</span><span class="fg-num">250<small>本の記事</small></span><p>2026年9月からの発表を、短く読みやすい記事に。発表元も書き添えます。</p></li><li><span class="fg-step">並べる</span><span class="fg-num">3×5<small>のさがし方</small></span><p>3つの町・エリアと5つの分野。どちらからでも読みたい記事に届きます。</p></li><li><span class="fg-step">届ける</span><span class="fg-num">1<small>通を毎週</small></span><p>月曜の朝のメールマガジン。受け取る町も選べます。</p></li></ol>
+  <p class="fg-asof">数字は2026年12月時点</p>
+  <div class="fg-mail js-reveal">
+    <div class="fg-mail-copy"><span>Newsletter｜メールマガジン</span><h3><span class="phrase">月曜の朝、</span><span class="phrase">1週間を1通で。</span></h3><p>特集、今週までの催しと締切、そして町ごとのニュース。サイトと同じ色と挿絵で、開いた瞬間にふもとごとだと分かる形に<span class="nw">しました。</span></p></div>
+    <div class="fg-mail-phones"><div class="fg-phone"><img src="../../assets/img/works/04-mail-1.webp" alt="メールの最初の画面。編集部の特集" width="640" height="1351" loading="lazy"></div><div class="fg-phone"><img src="../../assets/img/works/04-mail-2.webp" alt="今週までの催しと締切の一覧" width="640" height="1351" loading="lazy"></div><div class="fg-phone"><img src="../../assets/img/works/04-mail-3.webp" alt="富良野エリアのニュースと、情報を送る欄" width="640" height="1351" loading="lazy"></div></div>
+  </div>
+  <!-- 町の中で：名刺・ポスター・取材の札（名刺は作成済みのデザインで連絡先だけ仮。ポスターと札は実物がないので「イメージ」と書く。画像は tools/make_fumotogoto_town.py） -->
+  <div class="fg-town">
+    <div class="fg-town-copy js-reveal"><span>町の中で</span><h3><span class="phrase">名刺にも、</span><span class="phrase">ポスターにも、</span><span class="phrase">同じ顔で。</span></h3></div>
+    <figure class="fg-card js-reveal"><img src="../../assets/img/works/04-town-card.webp" alt="fumotogoto編集部の名刺の表と裏。名前・住所・電話番号は仮のもの" width="1536" height="1024" loading="lazy"><figcaption>Card｜名刺</figcaption></figure><figure class="fg-poster js-reveal"><img src="../../assets/img/works/04-town-poster.webp" alt="冬の美瑛の写真を使った fumotogoto のポスター3枚（イメージ）" width="1536" height="1024" loading="lazy"><figcaption>Poster｜ポスター（イメージ）</figcaption></figure><figure class="fg-press js-reveal"><img src="../../assets/img/works/04-town-press.webp" alt="取材中と書かれた fumotogoto編集部の札（イメージ）" width="1536" height="1024" loading="lazy"><figcaption>Press｜取材の札（イメージ）</figcaption></figure>
+  </div>
+</section>
+<!-- 学び（案。mashuさんの言葉に差しかえる） -->
+<section class="wk-learning wrap js-reveal">
+  <h2 class="wk-h">Learning</h2>
+  <div class="wk-col"><p class="wk-learning-catch">となりの町のことは、<br>意外と知らない。</p><p class="body">となりの町で何が起きているかは、探しに行かないと分かりません。発表は、それぞれの役場や観光協会のページに分かれているからです。新しく何かを足すより、すでにある情報を読みやすく並べ直す。それも「編み直す」ことのひとつだと<span class="nw">考えています。</span></p></div>
+</section>
+<!-- クレジット（本名は載せず、役割だけ） -->
+<section class="wk-credit wrap js-reveal" id="credit">
+  <h2 class="wk-h">Credits</h2>
+  <div class="wk-col">
+    <dl><div><dt>Visual Identity</dt><dd>UBAKU Design</dd></div><div><dt>Web・Newsletter</dt><dd>UBAKU Design</dd></div></dl>
+    <a class="more" href="https://fumotogoto.jp/" target="_blank" rel="noopener">ふもとごとを読む →</a>
+  </div>
+</section>
+
+<!-- ほかの事例（今のページ以外の2つ） -->
+<section class="wk-nextcase wrap">
+  <span class="label wk-others-head">Other Works｜ほかの事例</span>
+  <div class="wk-others wk-others--three">
+    <a class="wk-nextcase-link js-reveal" href="../ubaku-villa/">
+      <span class="label">Works 01</span>
+      <span class="wk-name">UBAKU Villa <span>宇莫別荘</span></span>
+      <span class="wk-nextcase-sub">事例を見る →</span>
+    </a>
+    <a class="wk-nextcase-link js-reveal" href="../ubaku/">
+      <span class="label">Works 02</span>
+      <span class="wk-name">UBAKU</span>
+      <span class="wk-nextcase-sub">事例を見る →</span>
+    </a>
+    <a class="wk-nextcase-link js-reveal" href="../okanohata/">
+      <span class="label">Works 03</span>
+      <span class="wk-name">おかのはた</span>
+      <span class="wk-nextcase-sub">事例を見る →</span>
+    </a>
+  </div>
+</section>
+</main>
+
+<!-- ======================= ご相談の案内（深い色・上端に稜線）＋ フッター =======================
+     フォームは Design のページにあるので、ここは案内だけ -->
+<section id="contact" class="dark wk-contact">
+  <svg class="ridge" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L0 70 C 200 20, 420 20, 620 60 S 980 100, 1180 62 S 1360 42, 1440 48 L1440 0 Z"/></svg>
+  <div class="contact wrap">
+    <div class="sec-head">
+      <h2 class="display">Contact</h2>
+      <span class="aside">お問い合わせ</span>
+    </div>
+    <div class="contact-lead">
+      <p class="contact-lead-title">建物のこと、ブランドのこと、<br class="sp-br"><em class="hl">お聞かせください。</em></p>
+      <p class="wk-contact-text"><span class="phrase">古い建物を生かしたい、</span><span class="phrase">宿泊施設や店舗に変えたい、</span><span class="phrase">お店の見せ方を整えたい。</span><br class="pc-only-br"><span class="phrase">まだ形になっていない</span><span class="phrase">思いつきでも大丈夫です。</span></p>   <!-- 言葉の切れ目でだけ改行（パソコンは文ごとに2行） -->
+      <a class="wk-btn" href="../../design/#contact">UBAKU Design に相談する →</a>
+    </div>
+    <footer>
+      <div>
+        <a class="footer-logo wordmark" href="../../" aria-label="UBAKU トップページへ"></a>
+        <span><span class="phrase">「まちを想い、まちを動かす」</span><span class="phrase"><span class="phrase">北海道美瑛・東川町の</span><span class="phrase">地域プロデュースチーム</span></span></span><br>
+        <span>〒071-0212 北海道上川郡美瑛町旭町4丁目10-8-103</span>
+      </div>
+      <div class="footer-right">
+        <ul class="links-row">
+          <li class="sns"><!-- メール・SNS はアイコンで（2026-10-17）。メールはアドレスを書かず、押したときに main.js がメールを開く（迷惑メール防止）。note は UBAKU の公式 note へ（3つの note は Journal で案内） --><a class="sns-icon js-mail-btn" data-user="info" data-domain="ubaku.jp" href="../../design/#contact" aria-label="メールで問い合わせる"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.8 6.6 12 12.6l8.2-6"/></svg></a><a class="sns-icon" href="https://www.instagram.com/ubaku_jp/" target="_blank" rel="noopener" aria-label="Instagram（@ubaku_jp）"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle class="dot" cx="17.3" cy="6.7" r="1"/></svg></a><a class="sns-icon sns-icon--note" href="https://note.com/ubaku_jp" target="_blank" rel="noopener" aria-label="UBAKU の note"><svg viewBox="64 56 486 112" aria-hidden="true"><path class="fill" d="M129.6 69.1C111.6 68.6 86.4 69.6 68.1 69.6V163.2H94.3V92.4C94.3 92.4 117.6 91.6 126 92.6C133.9 93.5 136.8 98.4 137.1 108.6C137.3 120.2 137.1 126.3 137.1 163.2H163.3C163.3 163.2 163.6 121 163.3 106.3C162.9 80.2 153.8 69.7 129.6 69.1Z"/><path class="fill" d="M250.8 68.8C224.9 68.8 203.8 90 203.8 116.1C203.8 142.2 224.9 163.4 250.8 163.4C276.7 163.4 297.8 142.2 297.8 116.1C297.8 90 276.7 68.8 250.8 68.8ZM250.8 140.8C237.2 140.8 226.2 129.7 226.2 116C226.2 102.3 237.2 91.2 250.8 91.2C264.4 91.2 275.4 102.3 275.4 116C275.4 129.8 264.4 140.8 250.8 140.8Z"/><path class="fill" d="M545.4 116.1C545.4 90 524.3 68.8 498.4 68.8C472.5 68.8 451.4 90 451.4 116.1C451.4 131.4 458.4 144.5 469.3 153.2C476.9 159.2 487.5 163.4 501.7 163.4C508.6 163.4 526.5 161.5 539.4 147.2L528.8 133C524.3 137 513 142.6 504 142.6C492.6 142.6 485.7 140.4 480.7 135.7C477.6 132.9 475.4 128.6 474.4 123.3H544.7C545.1 120.9 545.4 118.6 545.4 116.1ZM474.6 107.5C477.2 96.4 485 88.2 498.3 88.2C512.2 88.2 519.5 97 521.9 107.5H474.6Z"/><path class="fill" d="M386.8 60.1H362.3V86.4H337.1V109.4H362.3V136.7H386.8V109.4H412V86.4H386.8V60.1Z"/></svg></a></li>
+        </ul>
+        <ul class="footer-family" aria-label="UBAKU のサイト"><li><a href="../../">UBAKU</a></li><li><a href="https://ubakuvilla.com" target="_blank" rel="noopener">UBAKU Villa</a></li><li><a href="https://fumotogoto.jp/" target="_blank" rel="noopener">ふもとごと</a></li><li><a href="https://okanohata.jp/" target="_blank" rel="noopener">おかのはた</a></li><li><a href="../../design/">UBAKU Design</a></li><li><a href="../../consulting/">UBAKU Consulting</a></li></ul>
+        <span><a class="footer-privacy" href="../../privacy/">プライバシーポリシー</a>　<span class="en">© 2026 UBAKU</span></span>
+      </div>
+    </footer>
+  </div>
+</section>
+
+<script src="../../assets/js/main.js?v=202612230006"></script>
+<!-- 下に浮く小さな目次（表紙の写真を過ぎたら出る。いま読んでいる所に印。動きは works.js） -->
+<nav class="wk-dock" aria-label="このページの目次">
+  <a href="#overview">Overview</a><a href="#story">Story</a><a href="#brand">Brand</a><a href="#credit">Credit</a>
+</nav>
+<script src="../../assets/js/works.js?v=202612230006"></script>
+<script src="../../assets/js/letter.js?v=202612230006" data-privacy="../../privacy/" data-band="off"></script>
+<a class="to-top" href="#" aria-label="ページの一番上へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a>
+</body>
+</html>

@@ -863,3 +863,8 @@ html[lang="en"] footer > div:first-child > span:first-of-type{white-space:normal
    対象は本文の段落だけ。見出し・キャッチ・ボタン・中央ぞろえの場所は変えない（どれも中央・右ぞろえでないことを確かめ済み）。
    比べた見本：https://claude.ai/artifact/2FiRsuPk8Q51TJ1uEh4xzJ */
 html[lang="ja"] :is(.body,.ap-b,.ap-lead,.contact-lead p:not(.contact-lead-title),.faq details p,.policy-item p,.policy-item li,.work-item p,.lt-lead,.lt-note,.menu-cta,.sec-lead,.support-note,.wk-contact-text,.biz-extra){text-align:justify}
+
+/* フッターの UBAKU のサイトが6つになったので、1つだけ次の行に落ちないようにそろえる（2026-12-23） */
+@media (min-width:641px) and (max-width:900px){.footer-family{display:grid;grid-template-columns:repeat(2,max-content)}footer{flex-wrap:wrap}footer > div:first-child > span{display:block}footer .footer-right{flex:none;align-items:flex-start;text-align:left}}
+@media (min-width:901px) and (max-width:1140px){.footer-family{display:grid;grid-template-columns:repeat(3,max-content)}}
+@media (min-width:901px) and (max-width:1360px){html[lang="en"] .footer-family{display:grid;grid-template-columns:repeat(3,max-content)}}

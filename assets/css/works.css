@@ -363,3 +363,10 @@
   .wk-chapter-head h3 .wk-ch-en{margin-bottom:4px;line-height:1.4}
   .wk-chapter-head h3 .wk-ch-ja{display:block;line-height:1.5}
 }
+/* 2026-12-20：タブレット幅で、ノートパソコンの枠と稜線が右に3〜4pxはみ出していたのを直す */
+.page-works main,.page-works .wk-contact{overflow-x:clip}
+
+/* ほかの事例が3つ・画面を見せる事例の枠・準備中が1つ（2026-12-23 ふもとごと） */
+.wk-others--three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){.wk-others--three{grid-template-columns:minmax(0,1fr)}}
+/* 画面を見せる事例（UBAKU・ふもとごと）：灰色の枠はなし・細い線だけ（2026-12-20 mashuさん） */.wk-feature-photo--shot{aspect-ratio:auto;align-self:center;background:none;padding:0;overflow:visible}.wk-feature-photo--shot img{box-shadow:none;outline:1px solid #dcdcd8}.wk-soon--one{grid-template-columns:minmax(0,1fr)}.wk-soon--one .wk-soon-face{aspect-ratio:auto;height:clamp(120px,12vw,168px)}

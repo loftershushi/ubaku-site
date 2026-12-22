@@ -11,11 +11,11 @@
   // ?me=1 で自分の端末を除く・言語の切り替えで移ったときは元の参照元を渡す（2026-11-15）
   (function(){var p={};try{var q=location.search;if(/[?&]me=1(&|$)/.test(q))localStorage.setItem('ubaku-me','1');if(/[?&]me=0(&|$)/.test(q))localStorage.removeItem('ubaku-me');if(localStorage.getItem('ubaku-me'))p.traffic_type='internal';var r=sessionStorage.getItem('ubaku-ref');if(r){sessionStorage.removeItem('ubaku-ref');p.page_referrer=r;}}catch(e){}gtag('config','G-SPJCZM68CH',p);})();
 </script>
-<script src="assets/js/lang.js?v=202612171531"></script>
+<script src="assets/js/lang.js?v=202612230006"></script>
 <script>/* オープニングを出すかどうかを、表示の前に決める（2026-11-24 mashuさん：1回出したら、その端末では7日間出さない＝UBAKU Letter の札と同じ。?intro で必ず出す・?nointro と「動きを減らす」設定の人には出さない。前は毎回出していた） */try{var q=location.search,k="ubakuIntro",t=0;try{t=+localStorage.getItem(k)||0}catch(e){}if(q.indexOf("nointro")<0&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&(q.indexOf("intro")>=0||Date.now()-t>7*864e5)){document.documentElement.classList.add("is-opening");try{localStorage.setItem(k,Date.now())}catch(e){}}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UBAKU｜北海道美瑛・東川町の地域プロデュースチーム</title>
-<meta name="description" content="「まちを想い、まちを動かす」北海道美瑛・東川町の地域プロデュースチーム、UBAKU。一棟貸しの宿「UBAKU Villa 宇莫別荘」とはみだし野菜の専門店「おかのはた」を営み、改修のデザイン監修とブランディング、宿と不動産のコンサルティング、移住・二拠点のご相談まで。">
+<meta name="description" content="「まちを想い、まちを動かす」北海道美瑛・東川町の地域プロデュースチーム、UBAKU。一棟貸しの宿「UBAKU Villa 宇莫別荘」とはみだし野菜の専門店「おかのはた」を営み、空間デザインとブランドデザイン、宿泊施設と不動産のコンサルティング、移住・二拠点の相談まで。">
 <link rel="canonical" href="https://ubaku.jp/">
 <link rel="alternate" hreflang="ja" href="https://ubaku.jp/">
 <link rel="alternate" hreflang="en" href="https://ubaku.jp/en/">
@@ -25,7 +25,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="UBAKU">
 <meta property="og:title" content="UBAKU｜北海道美瑛・東川町の地域プロデュースチーム">
-<meta property="og:description" content="「まちを想い、まちを動かす」北海道美瑛・東川町の地域プロデュースチーム、UBAKU。一棟貸しの宿「UBAKU Villa 宇莫別荘」とはみだし野菜の専門店「おかのはた」を営み、改修のデザイン監修とブランディング、宿と不動産のコンサルティング、移住・二拠点のご相談まで。">
+<meta property="og:description" content="「まちを想い、まちを動かす」北海道美瑛・東川町の地域プロデュースチーム、UBAKU。一棟貸しの宿「UBAKU Villa 宇莫別荘」とはみだし野菜の専門店「おかのはた」を営み、空間デザインとブランドデザイン、宿泊施設と不動産のコンサルティング、移住・二拠点の相談まで。">
 <meta property="og:url" content="https://ubaku.jp/">
 <meta property="og:image" content="https://ubaku.jp/ogp.jpg">
 <meta property="og:image:width" content="1200">
@@ -44,8 +44,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@400&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Jost:ital,wght@0,200;0,300;0,400;1,300&family=EB+Garamond:wght@500&family=Murecho:wght@400&display=swap">
 
 <!-- デザイン（色・フォント・余白はすべてこのファイルで管理） -->
-<link rel="stylesheet" href="assets/css/style.css?v=202612171531">
-<link rel="stylesheet" href="assets/css/letter.css?v=202612171531">   <!-- UBAKU Letter（メルマガ）の購読：右下の札・窓・Journal のあとの購読欄 -->
+<link rel="stylesheet" href="assets/css/style.css?v=202612230006">
+<link rel="stylesheet" href="assets/css/letter.css?v=202612230006">   <!-- UBAKU Letter（メルマガ）の購読：右下の札・窓・Journal のあとの購読欄 -->
 
 <!-- Googleに会社情報を伝えるデータ（構造化データ）
      sameAs は UBAKU 自身の SNS だけ（Notion「UBAKU｜SNSアカウント」）。宿は subOrganization、おかのはたは brand（2026-12-17） -->
@@ -79,11 +79,10 @@
     "name": "UBAKU Villa 宇莫別荘",
     "url": "https://ubakuvilla.com/"
   },
-  "brand": {
-    "@type": "Brand",
-    "name": "おかのはた",
-    "url": "https://okanohata.jp/"
-  }
+  "brand": [
+    { "@type": "Brand", "name": "ふもとごと", "alternateName": "fumotogoto", "url": "https://fumotogoto.jp/" },
+    { "@type": "Brand", "name": "おかのはた", "url": "https://okanohata.jp/" }
+  ]
 }
 </script>
 
@@ -101,7 +100,7 @@
 .ap-foot{position:absolute;left:0;bottom:-1px;width:100%;height:var(--ridge-h);display:block;z-index:3}
 .ap-foot path{fill:var(--kraft)}
 #projects .work{padding-top:calc(var(--sec-y) * .6)}
-/* おかのはたの札・ふもとびとの英字 */
+/* おかのはたの札 */
 .pj-tags{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 0}
 .pj-tag{display:inline-block;padding:4px 10px;font-size:12px;letter-spacing:.08em;background:#872F1C;color:#fff}
 .pj-tag--line{background:transparent;color:#872F1C;box-shadow:inset 0 0 0 1px #872F1C}
@@ -245,6 +244,47 @@
   .journal .note-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px}   /* note 4つは2列×2段 */
   .journal .note-links .more{white-space:nowrap}
 }
+/* Services の札（パンフと同じ白い札） */
+.sv-tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:8px 0 0;padding:0}
+.sv-tags li{font-size:12px;line-height:1.5;letter-spacing:.04em;color:var(--muted);border:1px solid var(--rule-long);border-radius:2px;padding:2px 9px;white-space:nowrap;text-align:left}
+@media (max-width:640px){.sv-two{gap:24px}}
+@media (min-width:1101px) and (max-width:1439px){.sv-tags{gap:5px}.sv-tags li{font-size:11px;letter-spacing:0;padding:2px 6px}}      /* 札が1段に収まるように */
+@media (min-width:1101px) and (max-width:1279px){.sv-tags{gap:4px}.sv-tags li{padding:2px 4px}}
+/* 2026-12-20 見本：Projects を 写真つき3つ＋Place の細い帯に */
+.pj-grid{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:40px;row-gap:0}
+.pj-grid article{display:grid;grid-template-rows:subgrid;grid-row:span 6;gap:0}
+.pj-grid .biz-body{display:grid;grid-template-rows:subgrid;grid-row:span 5;gap:0}   /* 3つの札・名前・キャッチ・本文・ボタンの高さをそろえる */
+.pj-grid .photo{aspect-ratio:3 / 2;margin-bottom:24px}
+.pj-grid .label{margin-bottom:14px}
+.pj-grid .pj-name{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:12px;margin-bottom:18px;font-size:26px}
+.pj-grid .pj-name .pj-nm{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.pj-grid .catch{margin-bottom:12px}
+.pj-grid .body{margin-bottom:20px}
+.pj-grid .more{margin-top:0;align-self:start;justify-self:start}
+.pj-fumo{position:relative}
+.pj-fumo .pj-fumo-logo{position:absolute;left:50%;top:42%;width:42%;height:auto;transform:translate(-50%,-50%) !important;pointer-events:none}
+#fumotogoto .more{background:#2B5F75}
+#fumotogoto .pj-tag--line{color:#2B5F75;box-shadow:inset 0 0 0 1px #2B5F75}
+/* 宇莫別荘の札も枠線だけに（2026-12-20 mashuさん） */
+.pj-tag--green{background:transparent;color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+/* Place：写真なしの細い帯（左に札と言葉・右に説明） */
+.pj-band{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);align-items:center;gap:12px 40px;padding:28px 0 0;border-top:1px solid var(--rule-short-on-green)}
+.pj-band .pj-band-top{display:flex;align-items:center;gap:14px;margin-bottom:12px}.pj-band .label{font-size:12px}
+.pj-band p{font-size:14px;line-height:1.9;font-weight:300;color:var(--on-green-sub);margin:0}
+.pj-grid .catch .phrase,.pj-band h3 .phrase,.pj-band p .phrase{display:inline-block}
+@media (max-width:1100px){
+  .pj-grid{grid-template-columns:minmax(0,1fr);row-gap:48px}
+  .pj-grid article{grid-template-rows:none;grid-row:auto}
+  .pj-grid .biz-body{grid-template-rows:none;grid-row:auto}
+  .pj-grid .photo{aspect-ratio:15 / 8}
+}
+@media (min-width:641px) and (max-width:1100px){      /* タブレット：写真を左・文字を右に（写真が大きくなりすぎないように） */
+  .pj-grid article{grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:32px;align-items:center}
+  .pj-grid .photo{aspect-ratio:4 / 3 !important;margin-bottom:0}
+}
+@media (max-width:640px){.pj-grid .photo{aspect-ratio:3 / 2}}
+@media (max-width:900px){html[lang="en"] .pj-grid .more{font-size:12px;letter-spacing:.03em;padding:7px 12px;white-space:nowrap}}
+@media (max-width:760px){.pj-band{grid-template-columns:minmax(0,1fr);gap:12px}}
 </style>
 </head>
 <body>
@@ -450,36 +490,36 @@
         <a class="photo zoom" href="https://ubakuvilla.com" target="_blank" rel="noopener" aria-label="UBAKU Villa 宇莫別荘の公式サイトへ"><img srcset="assets/img/villa-800w.webp 800w, assets/img/villa-1600w.webp 1600w, assets/img/villa.webp 2000w" sizes="100vw" src="assets/img/villa.webp" alt="UBAKU Villa 宇莫別荘の入口の木製サイン" width="2000" height="1333" loading="lazy"></a>
         <div class="biz-body lift-card">   <!-- マウスを乗せると、この文字の部分だけが少し浮く -->
           <span class="label">Stay｜宿泊</span>
-          <h3 class="biz-name pj-name"><span>UBAKU Villa</span><span class="pj-tail"><span class="biz-name-jp">宇莫別荘</span><span class="pj-tags"><span class="pj-tag pj-tag--green">公式サイトが最もお得</span></span></span></h3>
+          <h3 class="biz-name pj-name"><span class="pj-nm"><span>UBAKU Villa</span><span class="biz-name-jp">宇莫別荘</span></span><span class="pj-tags"><span class="pj-tag pj-tag--green">公式サイトが最もお得</span></span></h3>
           <p class="catch">北海道美瑛、1日1組限定の一棟貸しの宿。</p>
           <p class="body">美瑛の集落・中宇莫別に建つ貸切宿。1968年築、半世紀を超えて受け継がれてきた元農家住宅をフルリノベーションし、2026年1月に開業。約1,800㎡の敷地に、最大10名で一棟まるごと過ごせます。旭川空港から車で約18分、美瑛駅から車で約10分。</p>
                     <a class="more" href="https://ubakuvilla.com" target="_blank" rel="noopener">宇莫別荘の公式サイトへ</a>
+        </div>
+      </article>
+      <article id="fumotogoto">
+        <a class="photo zoom pj-fumo" href="https://fumotogoto.jp/" target="_blank" rel="noopener" aria-label="ふもとごとのサイトへ"><img srcset="assets/img/top-v3/fumotogoto-hero-800w.webp 800w, assets/img/top-v3/fumotogoto-hero.webp 1800w" sizes="100vw" src="assets/img/top-v3/fumotogoto-hero.webp" alt="雪原の向こうにそびえる、雪の大雪山と旭岳" width="1800" height="1200" loading="lazy"><img class="pj-fumo-logo" src="assets/img/works/04-fumotogoto-logo.svg" alt="fumotogoto" width="1200" height="257"></a>
+        <div class="biz-body lift-card">
+          <span class="label">Media｜地域メディア</span>
+          <h3 class="biz-name pj-name"><span class="pj-nm">ふもとごと</span><span class="pj-tags"><span class="pj-tag pj-tag--line">WEBニュース</span></span></h3>
+          <p class="catch"><span class="phrase">美瑛町・東川町・</span><span class="phrase">富良野エリアのWEBニュース。</span></p>
+          <p class="body">6つの市町の、くらし・経済・行政・観光・文化のニュースをお届けしています。役場や観光協会、地域の企業の発表をもとに、町ごとに読みやすくまとめました。週に一度のメールマガジンでも、地域の動きをまとめて読めます。</p>
+          <a class="more" href="https://fumotogoto.jp/" target="_blank" rel="noopener">ふもとごとを読む</a>
         </div>
       </article>
       <article id="okanohata">
         <a class="photo zoom pj-okano" href="https://okanohata.jp/" target="_blank" rel="noopener" aria-label="おかのはたの公式サイトへ"><img srcset="assets/img/top-v3/okanohata-hero-800w.webp 800w, assets/img/top-v3/okanohata-hero-1600w.webp 1600w, assets/img/top-v3/okanohata-hero.webp 2400w" sizes="100vw" src="assets/img/top-v3/okanohata-hero.webp" alt="秋の草の上にのせた3つのトマト" width="2400" height="1600" loading="lazy"><img class="pj-okano-logo" src="assets/img/top-v3/okanohata-logo.svg" alt="おかのはた 丘の畑 by UBAKU"></a>
         <div class="biz-body lift-card">
           <span class="label">Market｜地域産品</span>
-          <h3 class="biz-name pj-name">おかのはた<span class="pj-tags"><span class="pj-tag">ご予約受付中</span><span class="pj-tag pj-tag--line">オンラインショップ</span></span></h3>
-          <p class="catch">北海道美瑛の、はみだし野菜の専門店。</p>
+          <h3 class="biz-name pj-name">おかのはた<span class="pj-tags"><span class="pj-tag pj-tag--line">オンラインショップ</span></span></h3>
+          <p class="catch">北海道美瑛のはみだし野菜の専門店。</p>
           <p class="body">形やサイズが少しちがうだけで、お店に並ばないアスパラとトマト。美瑛の農家さんから受け取り、産地直送でお届けします。いまはオンラインで、2027年のお届け分をご予約受付中。飲食店・お店への卸も、ご相談ください。</p>
           <a class="more" href="https://okanohata.jp/" target="_blank" rel="noopener">おかのはたの公式サイトへ</a>
         </div>
       </article>
     </div>
-    <div class="pj-soon">
-      <div class="work-item">
-        <span class="label">Media｜地域メディア</span>
-        <h3 class="work-catch">ふもとびと<span class="pj-en">fumotobito</span></h3>
-        <p>美瑛・東川で暮らす人と、<span class="phrase">その土地の日常を伝える。</span></p>
-        <span class="en badge">Coming soon</span>
-      </div>
-      <div class="work-item">
-        <span class="label">Place｜場づくり</span>
-        <h3 class="work-catch">すでにある場所から、新しい可能性を。</h3>
-        <p>空き家や既存の建物を生かし、<span class="phrase">次の営みが</span><span class="phrase">生まれる場を考える。</span></p>
-        <span class="en badge">Coming soon</span>
-      </div>
+    <div class="pj-band" id="place">
+      <div><div class="pj-band-top"><span class="label">Place｜場づくり</span><span class="en badge">構想中</span></div><h3 class="work-catch">まちの複合文化交流拠点</h3></div>
+      <p>まちなかにすでにある建物を生かし、地元の人と外から訪れる人が出会い、交流が生まれる、まちの新しい複合文化交流拠点を構想しています。</p>
     </div>
   </div>
 </section>
@@ -507,8 +547,8 @@
           <p class="catch">建物も、ブランドも、その土地らしく。</p>
           <p class="body">建物とブランドの両方を、ひとつの世界観でデザインします。</p>
           <dl class="sv-two">
-            <div><dt><span class="en">Hard</span>建物</dt><dd>古い建物の改修のデザイン監修。宿・住宅・店舗・事務所まで、建物の良さを生かして整えます。</dd></div>
-            <div><dt><span class="en">Soft</span>ブランド</dt><dd>宿やお店・会社のブランディング（ビジュアルデザイン・Webデザイン）。土地の物語から、伝わるかたちをつくります。</dd></div>
+            <div><dt><span class="en">Space Design</span>空間デザイン</dt><dd>古い建物を生かす改修のデザイン監修。<ul class="sv-tags" aria-label="お手伝いすること"><li>宿泊施設</li><li>住宅</li><li>店舗</li><li>事務所</li></ul></dd></div>
+            <div><dt><span class="en">Brand Design</span>ブランドデザイン</dt><dd>その土地らしさを、見える形に。<ul class="sv-tags" aria-label="お手伝いすること"><li>ロゴ</li><li>写真撮影</li><li>Webサイト</li><li>印刷物</li></ul></dd></div>
           </dl>
           <a class="more" href="design/">改修とブランドの実績を見る</a>
         </div>
@@ -518,11 +558,11 @@
         <div class="biz-body lift-card">   <!-- マウスを乗せると、この文字の部分だけが少し浮く -->
           <span class="label">Consult｜企画・支援</span>
           <h3 class="biz-name">UBAKU Consulting</h3>
-          <p class="catch"><span class="phrase">宿と不動産の実務から、</span><span class="phrase">事業をかたちに。</span></p>
+          <p class="catch"><span class="phrase">宿泊施設と不動産の実務から、</span><span class="phrase">事業をかたちに。</span></p>
           <p class="body">収益不動産で培った数字の見方と、地方で事業を営む現場感覚で支えます。</p>
           <dl class="sv-two">
-            <div><dt><span class="en">Utilization</span>不動産有効活用</dt><dd>宿泊施設の開業支援・運営改善・運営受託から、空き家・空き店舗の再生まで。自分たちの宿で確かめた方法を手渡します。</dd></div>
-            <div><dt><span class="en">Development</span>不動産開発</dt><dd>不動産開発・事業企画、投資用不動産、新規事業の立ち上げ。選ばれる商品を、事業者の方と一緒に組み立てます。</dd></div>
+            <div><dt><span class="en">Real Estate</span>不動産事業企画</dt><dd>土地や建物から、事業を組み立てます。<ul class="sv-tags" aria-label="お手伝いすること"><li>空き家・空き店舗の再生</li><li>収益不動産の企画</li><li>融資の事業計画書</li></ul></dd></div>
+            <div><dt><span class="en">Hospitality</span>宿泊施設運営企画</dt><dd>開業から運営まで伴走します。<ul class="sv-tags" aria-label="お手伝いすること"><li>物件選定</li><li>開業支援</li><li>運営改善</li><li>運営受託</li></ul></dd></div>
           </dl>
           <a class="more" href="consulting/">コンサルの詳細を知る</a>
         </div>
@@ -531,7 +571,7 @@
     <!-- Services の下に吹き出し2つ：左＝Works（この2つの仕事の事例）、右＝Live（移住・二拠点の相談）（2026-11-21） -->
     <div class="sv-bubbles2">
       <a class="sv-bub" href="works/"><span class="en sv-bub-en">Works</span><span class="sv-bub-ja">これまでの事例を、まとめています。</span><span class="en sv-bub-go">事例を見る →</span></a>
-      <a class="sv-bub js-live" href="#contact"><span class="en sv-bub-en">Live</span><span class="sv-bub-ja">移住・二拠点のご相談も、受付中です。</span><span class="en sv-bub-go">Contact →</span></a>
+      <a class="sv-bub js-live" href="#contact"><span class="en sv-bub-en">Live</span><span class="sv-bub-ja">移住・二拠点のご相談も受付中です。</span><span class="en sv-bub-go">Contact →</span></a>
     </div>
   </div>
 </section>
@@ -627,7 +667,7 @@
     </div>
     <div class="contact-lead">
       <p class="contact-lead-title">どんなことでも、<em class="hl">お気軽に。</em></p>
-      <p>宿のこと、移住や二拠点のこと、不動産のこと、野菜のこと。まだ形になっていない思いつきでも大丈夫です。お話しできるのを、楽しみに待っています。</p>
+      <p>宿泊施設のこと、移住や二拠点のこと、不動産のこと、野菜のこと。まだ形になっていない思いつきでも大丈夫です。お話しできるのを、楽しみに待っています。</p>
     </div>
     <!-- お問い合わせフォーム（Web3Forms → UBAKU のメール。自動返信はなし）
          アクセスキー（Web3Forms の管理画面で info のアカウントに登録済み）
@@ -651,9 +691,9 @@
           <option>宿泊について</option>
           <option>移住・二拠点</option>
           <option>不動産・事業企画</option>
-          <option>宿の開業・運営</option>
-          <option>デザイン監修・改修プロデュース</option>
-          <option>ブランディング（ビジュアル・Webデザイン）</option>
+          <option>宿泊施設の開業・運営</option>
+          <option>空間デザイン（建物改修のデザイン監修）</option>
+          <option>ブランドデザイン（ブランディング）</option>
           <option>野菜・食</option>
           <option>取材・メディア・協業</option>
           <option>その他</option>
@@ -686,7 +726,7 @@
         <ul class="links-row">
           <li class="sns"><!-- メール・SNS はアイコンで（2026-10-17）。メールはアドレスを書かず、押したときに main.js がメールを開く（迷惑メール防止）。note は UBAKU の公式 note へ（3つの note は Journal で案内） --><a class="sns-icon js-mail-btn" data-user="info" data-domain="ubaku.jp" href="#contact" aria-label="メールで問い合わせる"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.8 6.6 12 12.6l8.2-6"/></svg></a><a class="sns-icon" href="https://www.instagram.com/ubaku_jp/" target="_blank" rel="noopener" aria-label="Instagram（@ubaku_jp）"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle class="dot" cx="17.3" cy="6.7" r="1"/></svg></a><a class="sns-icon sns-icon--note" href="https://note.com/ubaku_jp" target="_blank" rel="noopener" aria-label="UBAKU の note"><svg viewBox="64 56 486 112" aria-hidden="true"><path class="fill" d="M129.6 69.1C111.6 68.6 86.4 69.6 68.1 69.6V163.2H94.3V92.4C94.3 92.4 117.6 91.6 126 92.6C133.9 93.5 136.8 98.4 137.1 108.6C137.3 120.2 137.1 126.3 137.1 163.2H163.3C163.3 163.2 163.6 121 163.3 106.3C162.9 80.2 153.8 69.7 129.6 69.1Z"/><path class="fill" d="M250.8 68.8C224.9 68.8 203.8 90 203.8 116.1C203.8 142.2 224.9 163.4 250.8 163.4C276.7 163.4 297.8 142.2 297.8 116.1C297.8 90 276.7 68.8 250.8 68.8ZM250.8 140.8C237.2 140.8 226.2 129.7 226.2 116C226.2 102.3 237.2 91.2 250.8 91.2C264.4 91.2 275.4 102.3 275.4 116C275.4 129.8 264.4 140.8 250.8 140.8Z"/><path class="fill" d="M545.4 116.1C545.4 90 524.3 68.8 498.4 68.8C472.5 68.8 451.4 90 451.4 116.1C451.4 131.4 458.4 144.5 469.3 153.2C476.9 159.2 487.5 163.4 501.7 163.4C508.6 163.4 526.5 161.5 539.4 147.2L528.8 133C524.3 137 513 142.6 504 142.6C492.6 142.6 485.7 140.4 480.7 135.7C477.6 132.9 475.4 128.6 474.4 123.3H544.7C545.1 120.9 545.4 118.6 545.4 116.1ZM474.6 107.5C477.2 96.4 485 88.2 498.3 88.2C512.2 88.2 519.5 97 521.9 107.5H474.6Z"/><path class="fill" d="M386.8 60.1H362.3V86.4H337.1V109.4H362.3V136.7H386.8V109.4H412V86.4H386.8V60.1Z"/></svg></a></li>
         </ul>
-        <ul class="footer-family" aria-label="UBAKU のサイト"><li><a href="./">UBAKU</a></li><li><a href="https://ubakuvilla.com" target="_blank" rel="noopener">UBAKU Villa</a></li><li><a href="https://okanohata.jp/" target="_blank" rel="noopener">おかのはた</a></li><li><a href="design/">UBAKU Design</a></li><li><a href="consulting/">UBAKU Consulting</a></li></ul>
+        <ul class="footer-family" aria-label="UBAKU のサイト"><li><a href="./">UBAKU</a></li><li><a href="https://ubakuvilla.com" target="_blank" rel="noopener">UBAKU Villa</a></li><li><a href="https://fumotogoto.jp/" target="_blank" rel="noopener">ふもとごと</a></li><li><a href="https://okanohata.jp/" target="_blank" rel="noopener">おかのはた</a></li><li><a href="design/">UBAKU Design</a></li><li><a href="consulting/">UBAKU Consulting</a></li></ul>
         <span><a class="footer-privacy" href="privacy/">プライバシーポリシー</a>　<span class="en">© 2026 UBAKU</span></span>
       </div>
     </footer>
@@ -694,9 +734,9 @@
 </section>
 
 <script src="https://web3forms.com/client/script.js" async defer></script>
-<script src="assets/js/notes.js?v=202612171531"></script>
-<script src="assets/js/main.js?v=202612171531"></script>
-<script src="assets/js/letter.js?v=202612171531" data-auto="on"></script>   <!-- data-auto="on"：開いて少したったら真ん中に大きな購読の窓を出す（トップだけ。2026-10-31） -->
+<script src="assets/js/notes.js?v=202612230006"></script>
+<script src="assets/js/main.js?v=202612230006"></script>
+<script src="assets/js/letter.js?v=202612230006" data-auto="on"></script>   <!-- data-auto="on"：開いて少したったら真ん中に大きな購読の窓を出す（トップだけ。2026-10-31） -->
 
 <!-- ページの一番上へ戻るボタン（矢印だけ。スクロールすると右下の UBAKU Letter の札の上に出る。2026-10-25） -->
 <a class="to-top" href="#" aria-label="ページの一番上へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a>
