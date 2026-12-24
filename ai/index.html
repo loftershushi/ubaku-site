@@ -35,10 +35,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@400&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Jost:wght@200;300;400&family=EB+Garamond:wght@500&family=Murecho:wght@400&display=swap">
 
-<link rel="stylesheet" href="../assets/css/style.css?v=202612241317">
-<link rel="stylesheet" href="../assets/css/sub.css?v=202612241317">
-<link rel="stylesheet" href="top.css?v=202612241317">
-<link rel="stylesheet" href="page.css?v=202612241317">
+<link rel="stylesheet" href="../assets/css/style.css?v=202612241349">
+<link rel="stylesheet" href="../assets/css/sub.css?v=202612241349">
+<link rel="stylesheet" href="top.css?v=202612241343">
+<link rel="stylesheet" href="page.css?v=202612241343">
 </head>
 <body class="page-ai hh">
 <div class="topbar" id="topbar"><div class="topbar-inner wrap">
@@ -210,12 +210,13 @@
     <input type="hidden" name="access_key" value="b46b2166-b396-4841-bbcf-230af2f710f4">
     <input type="hidden" name="subject" value="【ubaku.jp】AIに頼みたい手間">
     <input type="hidden" name="from_name" value="ubaku.jp AIのページ">
-    <input type="hidden" name="手間" id="ask-k" value="">
-    <input type="hidden" name="どのくらい" id="ask-h" value="">
+    <!-- 項目の名前は英字にする（日本語だと、届くメールの中で文字化けする。2026-12-24） -->
+    <input type="hidden" name="Task" id="ask-k" value="">
+    <input type="hidden" name="How often" id="ask-h" value="">
     <p class="ask-n"><span>30秒ほどで送れます</span></p>
     <div class="ask-s"><small>あなたの手間</small><p id="ask-s"></p></div>
     <fieldset><legend>どのくらいありますか？</legend><div class="ak-w" id="ask-o"><button type="button" aria-pressed="false">ほぼ毎日</button><button type="button" aria-pressed="false">週に数回</button><button type="button" aria-pressed="false">月に数回</button></div></fieldset>
-    <label>困っていること<small>書ける方だけ</small><textarea name="message" rows="3" maxlength="1500" placeholder="例：閉店後に30分かけて、明日の予約をノートに写しています"></textarea></label>
+    <label>ほかに伝えたいこと<small>なくても送れます</small><textarea name="message" rows="3" maxlength="1500" placeholder="例：閉店後にやっていて、写し間違いもあります"></textarea></label>
     <label>お返事の届くメールアドレス<input type="email" name="email" autocomplete="email" placeholder="example@example.com" required></label>
     <input type="checkbox" name="botcheck" class="gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
     <label class="agree"><input type="checkbox" name="agree" value="同意する" required><span><a href="../privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>を確認し、個人情報のお取り扱いに同意する</span></label>
@@ -258,12 +259,12 @@
   </div>
 </section>
 
-<script src="../assets/js/main.js?v=202612241317"></script>
+<script src="../assets/js/main.js?v=202612241349"></script>
 
 <!-- ページの一番上へ戻るボタン（矢印だけ。スクロールすると右下の UBAKU Letter の札の上に出る。2026-10-25） -->
 <a class="to-top" href="#" aria-label="ページの一番上へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a>
 <script type="application/json" id="ask-data">{"お店":[{"q":"商品の紹介文を考える","v":"できる","a":"特徴を書いて渡すと、いくつも案を出してくれます。気に入った1つを自分の言葉に直すと、お店らしくなります。","p":"この商品の紹介文を20字くらいで5つ考えてください。書いていないことは足さないでください。\n\n（ここに商品の特徴を書く）","k":["紹介","説明文","ポップ","POP","キャッチ","商品"]},{"q":"予約や注文を書き写す","v":"途中まで","a":"ノートやメモの写真を渡すと、表に並べてくれます。数と時間は人が見比べてください。","p":"この写真の予約を、商品・数・受け取り時間の表にしてください。読めない字は「？」と書いてください。","k":["予約","注文","書き写","転記","ノート","入力"]},{"q":"忙しい時間の電話に出る","v":"まだ","a":"電話に出るAIもありますが、聞き間違えるとお客様が困ります。よくある質問を紙にまとめて貼るほうが先です。","p":"お店によくある質問と答えを10個にまとめてください。\n\n（ここに営業時間や駐車場のことを書く）","k":["電話"]}],"宿":[{"q":"外国語のメールに返事をする","v":"できる","a":"日本語に直して、返事の案まで作ってくれます。料金と日付だけは、送る前に人が確かめてください。","p":"このメールを日本語に直してください。そのあと、ていねいな返事を日本語と英語で書いてください。分からないことは最後に教えてください。\n\n（ここにメールの文を貼る）","k":["外国","英語","海外","中国語","韓国語","メール","返信","返事"]},{"q":"たまった口コミを読む","v":"できる","a":"よかった点と直したい点に分けて、多い順に並べてくれます。","p":"次の口コミから、ほめられたことと直したいことを3つずつ、多い順に教えてください。\n\n（ここに口コミを貼る）","k":["口コミ","クチコミ","レビュー","感想"]},{"q":"料金を決める","v":"途中まで","a":"まわりの料金を並べるところまでは頼めます。いくらにするかは、うちも人が決めています。","p":"この料金の一覧から、平日と土曜の高い順と安い順を教えてください。うちの料金はどのあたりですか。\n\n（ここに料金の一覧を貼る）","k":["料金","値段","価格","値付け"]}],"畑":[{"q":"出荷の記録をつける","v":"途中まで","a":"伝票の写真を渡すと、日付と数を表にしてくれます。月末に合計だけ人が合わせてください。","p":"この伝票の写真を、日付・品名・数・重さの表にしてください。読めない字は「？」と書いてください。","k":["出荷","伝票","記録","収穫"]},{"q":"直売所の案内を書く","v":"できる","a":"今日とれたものを伝えると、貼り紙やSNSの文にしてくれます。","p":"直売所の貼り紙の文を書いてください。大きな字で読めるように30字までにしてください。\n\n（ここに今日の野菜と値段を書く）","k":["直売","案内","貼り紙","SNS","投稿","インスタ"]},{"q":"病気や虫を見分ける","v":"まだ","a":"写真から候補は出ますが、間違えると畑に響きます。候補を聞いたうえで、くわしい人に確かめてください。","p":"この葉の写真で考えられる原因を3つ挙げてください。くわしい人に聞くときに伝えることも教えてください。","k":["病気","虫","葉"]}],"役場や団体":[{"q":"会議の記録を作る","v":"途中まで","a":"録音を文字にして、決まったことをまとめてくれます。名前と数字は人が直してください。使ってよいAIの決まりも先に確かめてください。","p":"次の会議の記録から、決まったこと・担当・期限を表にしてください。決まっていないことは分けて書いてください。\n\n（ここに会議の文字を貼る）","k":["会議","議事録","録音","打ち合わせ"]},{"q":"お知らせをやさしく書き直す","v":"できる","a":"むずかしい言葉を直してくれます。日付と場所が変わっていないかだけ見比べてください。","p":"このお知らせを、中学生が読んで分かる文に直してください。日付・場所・申し込み方法は変えないでください。\n\n（ここにお知らせを貼る）","k":["お知らせ","広報","回覧","チラシ"]},{"q":"窓口の相談に答える","v":"まだ","a":"人によって答えが変わる相談は、まだ人の仕事です。どの係に案内するかの一覧作りなら頼めます。","p":"次の相談の一覧を、担当する係ごとに分けてください。迷うものは「確かめる」と書いてください。\n\n（ここに相談の種類を書く）","k":["窓口","相談","問い合わせ"]}],"会社の事務":[{"q":"請求書や領収書を集める","v":"途中まで","a":"うちでは月に2〜3時間かかっていた作業が、ほとんどなくなりました。帳簿に付ける前に、人が1件ずつ確かめています。","p":"毎月集める請求書の一覧を作りたいです。どこから届くか、いつ届くかを私に1つずつ質問して、表にしてください。","k":["請求書","領収書","経費","帳簿","会計","記帳"]},{"q":"長い書類を読む","v":"できる","a":"しないといけないことと締め切りだけを抜き出してくれます。大事な書類は、その所だけ元の文も読んでください。","p":"次の文を読んで、私がしないといけないことと締め切りだけを教えてください。元の文のどこに書いてあるかも教えてください。\n\n（ここに文を貼る）","k":["書類","契約","長い","読む"]},{"q":"先月の表と見比べる","v":"できる","a":"変わった所だけを教えてくれます。","p":"この2つの表を見比べて、変わった所だけを表にしてください。\n\n（ここに先月の表と今月の表を貼る）","k":["表","エクセル","Excel","集計","比べ","在庫","シフト"]}],"そのほか":[]}</script>
-<script src="top.js?v=202612241317"></script>
-<script src="page.js?v=202612241317"></script>
+<script src="top.js?v=202612241343"></script>
+<script src="page.js?v=202612241343"></script>
 </body>
 </html>

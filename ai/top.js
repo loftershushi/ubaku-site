@@ -147,7 +147,7 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var b = form.querySelector('.send'), data, kind = WORK[w];
-    if (w === WORK.length - 1 && $('#ask-s').textContent === NONE && !form.elements.message.value.trim()) { note.textContent = '困っていることを書いてください。'; form.elements.message.focus(); return; }
+    if (w === WORK.length - 1 && $('#ask-s').textContent === NONE && !form.elements.message.value.trim()) { note.textContent = 'どんな手間かを書いてください。'; form.elements.message.focus(); return; }
     $('#ask-k').value = $('#ask-s').textContent;
     data = new FormData(form); data.set('subject', '【ubaku.jp】AIに頼みたい手間（' + kind + '）');
     b.disabled = true; note.textContent = '送信しています…';
