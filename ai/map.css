@@ -28,48 +28,6 @@
 .rg-live .on .hu,.rg-live .on .pt{opacity:1}
 .rg-note{margin-top:16px;font-size:13px;line-height:1.9;color:var(--sub)}
 
-/* ---------- 動きの記録 ---------- */
-.lv-upd{margin-top:18px;font-size:14px}
-.lv-upd a{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 14px;color:var(--ink)}
-.lv-upd i{width:9px;height:9px;border-radius:50%;background:var(--accent-hl);animation:aiPulse 2.4s ease-out infinite}
-.lv-upd span:nth-of-type(2){border-bottom:1px solid var(--rule-long)}
-.lg-h{font-family:var(--f-heading);font-size:clamp(30px,5.6vw,84px);line-height:1.15;color:var(--ink)}
-.lg-h b{font-family:var(--f-title);font-weight:200;font-size:2.3em;line-height:1;letter-spacing:-.02em;margin-right:.04em}
-.lg-n{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:20px;font-size:16px}
-.lg-lead{margin-top:16px;max-width:680px;font-size:15px;line-height:1.95;color:var(--muted)}
-.k-s{--k:var(--accent-hl)}.k-f{--k:var(--green)}.k-q{--k:#8A8275}.k-x{--k:#B4553A}
-.lg-n span{color:var(--k)}
-.lg{list-style:none;margin:56px 0 0;padding:0}
-.lg li{display:grid;grid-template-columns:minmax(130px,2fr) minmax(130px,2fr) minmax(0,6fr);gap:0 32px;align-items:baseline;padding:22px 0;border-top:1px solid var(--rule-short);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
-.lg time{font-family:var(--f-title);font-weight:200;font-size:clamp(40px,4.6vw,68px);line-height:1;color:var(--ink)}
-.lg li>b{font-family:var(--f-heading);font-weight:400;font-size:clamp(24px,2.6vw,38px);line-height:1.2;color:var(--k);white-space:nowrap}
-.lg h3{font-family:var(--f-heading);font-weight:400;font-size:20px;line-height:1.5;color:var(--ink);text-wrap:balance}
-.lg .k-q h3{text-decoration:line-through;text-decoration-color:#B4553A;text-decoration-thickness:2px}
-.lg p{margin-top:4px;font-size:14px;line-height:1.9;color:var(--muted);text-wrap:balance}
-.rl-live.lg li{opacity:0;transform:translateY(26px)}
-.rl-live.lg li.on{opacity:1;transform:none}
-
-.lg-more summary{display:inline-flex;align-items:center;min-height:48px;margin-top:20px;cursor:pointer;font-size:15px;color:var(--ink);list-style:none;}
-.lg-more summary span{border-bottom:1px solid var(--rule-long);padding-bottom:3px}
-.lg-more summary::-webkit-details-marker{display:none}
-.lg-more summary::after{content:"＋";margin-left:10px;color:var(--accent-hl)}
-.lg-more[open] summary::after{content:"−"}
-.lg-more summary:focus-visible{outline:2px solid var(--accent-hl);outline-offset:3px}
-.lg-more .lg{margin-top:16px}
-
-/* ---------- 今日ためす1つ ---------- */
-.page-ai .try .try-q{display:flex;align-items:baseline;gap:14px;font-family:var(--f-heading);font-size:20px;line-height:1.5;color:var(--ink);margin:0;text-align:left}
-.try-q span{font-family:var(--f-title);font-weight:200;font-size:44px;line-height:1;color:var(--accent-hl)}
-.try-c{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 44px}
-.try-c button{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 20px;min-height:48px;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
-.try-c button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
-.try-c button:focus-visible{outline:2px solid var(--accent-hl);outline-offset:3px}
-.page-ai .try .ask{margin:18px 0 20px;line-height:1.9;color:var(--ink)}
-.ask-t{white-space:pre-line;color:var(--sub)}
-.ask-t.has{color:var(--green)}
-.page-ai .try .try-n{margin:8px 0 0;max-width:680px;font-size:14px;line-height:1.9;color:var(--sub)}
-html[lang="ja"] .try .try-n{text-align:justify}
-
 /* ---------- ルール：言葉が決まりどおりに動く ---------- */
 .rl{list-style:none;margin:0;padding:0}
 .rl li{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px 64px;align-items:center;padding:clamp(36px,5vw,64px) 0;border-top:1px solid var(--rule-short)}
@@ -152,3 +110,8 @@ html[lang="ja"] .page-ai .ask{text-align:left}
   .page-ai .ask{padding:24px 20px;font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){.lv-upd i,.lg li,.rg *,.rl *,.rl *::after,.ar-four li{animation:none!important;transition:none!important}}
+/* 記事の中のリンク */
+.page-ai .art-body a.in{border-bottom:1px solid var(--accent-hl);color:var(--ink)}
+.page-ai .art-body .in-b{margin-top:28px;text-align:left}
+.in-b a{display:inline-flex;align-items:center;min-height:52px;padding:12px 30px;border-radius:999px;background:var(--green);color:#fff;font-weight:400;font-size:17px;line-height:1.5}
+.in-b a:hover{background:var(--accent-hl);color:#fff}

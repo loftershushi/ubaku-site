@@ -69,7 +69,7 @@
 .typed span.on{visibility:visible}
 
 /* 1泊の空き */
-.g-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.g-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .g-cal span{aspect-ratio:1.15;display:flex;align-items:flex-start;padding:8px;font-family:var(--f-title);font-size:15px;background:#fff;color:var(--sub);transition:background .5s,color .5s}
 .g-cal .full{background:#D9DEDB}
 .g-cal .look{box-shadow:inset 0 0 0 2px var(--accent-hl)}

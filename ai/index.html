@@ -11,16 +11,16 @@
   // ?me=1 で自分の端末を除く・言語の切り替えで移ったときは元の参照元を渡す（2026-11-15）
   (function(){var p={};try{var q=location.search;if(/[?&]me=1(&|$)/.test(q))localStorage.setItem('ubaku-me','1');if(/[?&]me=0(&|$)/.test(q))localStorage.removeItem('ubaku-me');if(localStorage.getItem('ubaku-me'))p.traffic_type='internal';var r=sessionStorage.getItem('ubaku-ref');if(r){sessionStorage.removeItem('ubaku-ref');p.page_referrer=r;}}catch(e){}gtag('config','G-SPJCZM68CH',p);})();
 </script>
-<!-- 検索に出さない設定で公開（2026-12-20 mashuさん）。検索に出すときに noindex を外す。画像は tools/make_ai_ogp.py で作る。日本語だけなので言語の自動切り替え（lang.js）は入れない -->
+<!-- 検索に出さない設定（2026-12-20 mashuさん）。検索に出すときに noindex を外す。日本語だけなので言語の自動切り替え（lang.js）は入れない -->
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>小さな町のAI最前線｜UBAKU</title>
-<meta name="description" content="プログラムを書けない小さなチームが、北海道美瑛・東川町で仕事をAIとどう分けているか。任せた8つの仕事の全体図と、うまくいったこと、失敗したことを実例で伝えます。">
+<title>小さな町のAI最前線｜うちのスタッフの1人はAIです｜UBAKU</title>
+<meta name="description" content="北海道の美瑛・東川町の小さなチームが、AIに頼んだ仕事を全部見せます。めざすのは100の仕事。朝から夜までの1日、人が決めること、失敗したことも紹介します。">
 <link rel="canonical" href="https://ubaku.jp/ai/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="UBAKU">
-<meta property="og:title" content="小さな町のAI最前線｜UBAKU">
-<meta property="og:description" content="プログラムを書けない小さなチームが、北海道美瑛・東川町で仕事をAIとどう分けているか。任せた8つの仕事の全体図と、うまくいったこと、失敗したことを実例で伝えます。">
+<meta property="og:title" content="小さな町のAI最前線｜うちのスタッフの1人はAIです｜UBAKU">
+<meta property="og:description" content="北海道の美瑛・東川町の小さなチームが、AIに頼んだ仕事を全部見せます。めざすのは100の仕事。朝から夜までの1日、人が決めること、失敗したことも紹介します。">
 <meta property="og:url" content="https://ubaku.jp/ai/">
 <meta property="og:image" content="https://ubaku.jp/ai/ogp.jpg">
 <meta property="og:image:width" content="1200">
@@ -35,158 +35,206 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@400&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Jost:wght@200;300;400&family=EB+Garamond:wght@500&family=Murecho:wght@400&display=swap">
 
-<link rel="stylesheet" href="../assets/css/style.css?v=202612230006">
-<link rel="stylesheet" href="../assets/css/sub.css?v=202612230006">
-<link rel="stylesheet" href="../ai/ai.css?v=202612212158">
-<link rel="stylesheet" href="../ai/live.css?v=202612212158">
-<link rel="stylesheet" href="../ai/map.css?v=202612212158">
+<link rel="stylesheet" href="../assets/css/style.css?v=202612241317">
+<link rel="stylesheet" href="../assets/css/sub.css?v=202612241317">
+<link rel="stylesheet" href="top.css?v=202612241317">
+<link rel="stylesheet" href="page.css?v=202612241317">
 </head>
-<body class="page-ai">
-<!-- 固定メニュー（細い帯） -->
+<body class="page-ai hh">
 <div class="topbar" id="topbar"><div class="topbar-inner wrap">
   <a class="topbar-logo wordmark" href="../" aria-label="UBAKUトップページへ"></a>
   <button type="button" class="topbar-menu" aria-expanded="false" aria-controls="topbar-list">Menu</button>
-  <nav class="topbar-nav" aria-label="メニュー"><ul id="topbar-list"><li><a href="../">Top</a></li><li><a href="#log">Log</a></li><li><a href="#week">Week</a></li><li><a href="#map">Map</a></li><li><a href="#try">Try</a></li><li><a href="#articles">Articles</a></li><li><a href="../#contact">Contact</a></li></ul></nav>
+  <nav class="topbar-nav" aria-label="メニュー"><ul id="topbar-list"><li><a href="#day">AIの1日</a></li><li><a href="#shigoto">100の仕事</a></li><li><a href="#try">ためす</a></li><li><a href="#read">読みもの</a></li><li><a href="../#contact">お問い合わせ</a></li></ul></nav>
 </div></div>
 <header class="sub-hero wrap">
-  <nav class="sub-nav intro" style="--d:0s" aria-label="メインメニュー"><a class="sub-logo wordmark" href="../" aria-label="UBAKUトップページへ"></a><ul><li><a href="../">Top</a></li><li><a href="#log">Log</a></li><li><a href="#week">Week</a></li><li><a href="#map">Map</a></li><li><a href="#try">Try</a></li><li><a href="#articles">Articles</a></li><li><a href="../#contact">Contact</a></li></ul></nav>
+  <nav class="sub-nav intro" style="--d:0s" aria-label="メインメニュー"><a class="sub-logo wordmark" href="../" aria-label="UBAKUトップページへ"></a><ul><li><a href="#day">AIの1日</a></li><li><a href="#shigoto">100の仕事</a></li><li><a href="#try">ためす</a></li><li><a href="#read">読みもの</a></li><li><a href="../#contact">お問い合わせ</a></li></ul></nav>
   <p class="crumb intro" style="--d:.1s"><a href="../">UBAKU</a>　/　AI</p>
-  <div class="lv-head intro" style="--d:.15s">
-    <h1 class="lv-h1"><span class="phrase">小さな町の</span><span class="phrase"><em>AI最前線</em></span></h1>
-    <p class="lv-lead">北海道の美瑛・東川町で、宿や地域の仕事をAIと分けながら進めています。プログラムは書けません。それでもどこまで任せられるのか。実際に動いている1週間をお見せします。</p>
+  <!-- はじめの画面：何のページかを、1つの文と1つの報告で伝える -->
+  <div class="hh-top">
+    <div class="intro" style="--d:.15s">
+      <h1><span class="phrase">小さな町の</span><br><span class="phrase"><em>AI</em>最前線</span></h1>
+      <p class="hh-catch">うちのスタッフの1人はAIです。</p>
+    </div>
+    <div class="intro" style="--d:.35s">
+      <p class="hh-lead">北海道の美瑛・東川町の小さなチームです。宿の仕事や町のニュースづくりを、AIに手伝ってもらっています。</p>
+      <div class="hh-msg"><span class="face" aria-hidden="true"></span><div>
+        <p class="who">AIのスタッフ<span>12月24日の朝</span></p>
+        <p class="say">おはようございます。町のお知らせを<b>41件</b>読んで、記事を<b>8本</b>書きました。1件は載せてよいか迷っています。見てもらえますか。</p>
+      </div></div>
+      <p class="hh-small">実際に届いた報告を短くしたものです。</p>
+      <p class="hh-now"><a href="#shigoto"><b>47</b>個の仕事を頼みました。<span class="nw">めざすのは<b>100</b>個。</span></a></p>
+    </div>
   </div>
-  <div class="lv-count intro" style="--d:.3s">
-    <p class="lv-next">つぎの仕事まで<b id="lv-next-name"></b></p>
-    <p class="lv-clock" id="lv-clock" role="timer" aria-live="off"><i>0</i><i>0</i><s>:</s><i>0</i><i>0</i><s>:</s><i>0</i><i>0</i></p>
-  </div>
-  <p class="lv-upd intro" style="--d:.4s"><a href="#log"><i></i><span>最終更新 2026.12.20</span><span>1泊だけ空いた日を見つける見張りを始めた</span></a></p>
-  <p class="lv-skip intro" style="--d:.4s"><a href="#try">急ぐ方は今日ためす1つへ ↓</a></p>
 </header>
-<div class="lv-wave" id="lv-wave">
-  <p class="lv-flag" id="lv-flag" aria-hidden="true"></p>
-  <canvas id="lv-canvas" role="img" aria-label="1週間のうちAIの仕組みが動く時刻を山で表した線。内容は下の一覧と同じ"></canvas>
-  <div class="lv-days" id="lv-days" aria-hidden="true"><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span><span>日</span></div>
-  <p class="lv-late wrap"><span class="phrase">時刻は予定です。</span><span class="phrase">パソコンが閉じているあいだは動かず、</span><span class="phrase">開いたときに遅れて動きます。</span></p>
-</div>
 <main>
-<section id="log" class="sub-sec wrap">
-  <div class="sec-head"><h2 class="display">Log</h2><span class="aside">動きの記録</span></div>
-  <p class="lg-h"><span class="phrase"><b>28</b>日で</span><span class="phrase"><b>8</b>回変わった。</span></p>
-  <p class="lg-n"><span class="k-s">始めた 4</span> <span class="k-f">直した 2</span> <span class="k-q">やめた 1</span> <span class="k-x">失敗 1</span></p>
-  <p class="lg-lead">完成した事例集ではありません。始めたことも、やめたことも、そのたびに足していきます。</p>
-  <ol class="lg">
-<li class="k-s"><time datetime="2026-12-20">12.20</time><b>始めた</b><div><h3><i class="phrase">1泊だけ空いた日を</i><i class="phrase">見つける見張り</i></h3><p><i class="phrase">2泊からの設定のままだと、</i><i class="phrase">その日は予約できなかったから。</i></p></div></li>
-<li class="k-q"><time datetime="2026-12-20"></time><b>やめた</b><div><h3><i class="phrase">毎朝7時に届く</i><i class="phrase">やることメール</i></h3><p><i class="phrase">3週間使って、</i><i class="phrase">要らないと分かった。</i></p></div></li>
-<li class="k-x"><time datetime="2026-12-17">12.17</time><b>失敗</b><div><h3><i class="phrase">宿のサイトが</i><i class="phrase">約20分消えた</i></h3><p><i class="phrase">確認用のファイルが</i><i class="phrase">公開に混ざった。</i></p></div></li>
-</ol>
-  <details class="lg-more"><summary><span>その前の5件も見る</span></summary><ol class="lg">
-<li class="k-s"><time datetime="2026-12-17">12.17</time><b>始めた</b><div><h3><i class="phrase">公開の直前に</i><i class="phrase">止める門番</i></h3><p><i class="phrase">「気をつけて」と頼むだけでは</i><i class="phrase">防げなかったから。</i></p></div></li>
-<li class="k-s"><time datetime="2026-12-17"></time><b>始めた</b><div><h3><i class="phrase">新しいページが</i><i class="phrase">検索に出たかの確認</i></h3><p><i class="phrase">人が3日後に覚えているのは</i><i class="phrase">無理だったから。</i></p></div></li>
-<li class="k-f"><time datetime="2026-11-29">11.29</time><b>直した</b><div><h3><i class="phrase">知らせをスマホの通知から</i><i class="phrase">メールに</i></h3><p><i class="phrase">自動の仕組みからは</i><i class="phrase">通知が届かなかったから。</i></p></div></li>
-<li class="k-f"><time datetime="2026-11-25">11.25</time><b>直した</b><div><h3><i class="phrase">請求書集めに</i><i class="phrase">次の日の取り直しを足した</i></h3><p><i class="phrase">ログイン切れで</i><i class="phrase">取れない月があったから。</i></p></div></li>
-<li class="k-s"><time datetime="2026-11-23">11.23</time><b>始めた</b><div><h3><i class="phrase">仕組みが</i><i class="phrase">止まっていないかの見張り</i></h3><p><i class="phrase">止まっても誰も気づかないのが</i><i class="phrase">いちばん怖いから。</i></p></div></li>
-</ol></details>
-</section>
-<section id="week" class="wrap lv-intro">
-  <h2><span class="phrase">毎週27回</span><span class="phrase">AIが動く。</span><br><span class="phrase">止まる所は</span><span class="phrase">人が決めた。</span></h2>
-  <p class="lv-key"><span class="k-ai">AIがすること</span><span class="k-hu">人がすること</span></p>
-  <p class="lv-note">8つの仕事から、人の番がある3つを実演します。緑のボタンが出たら押してみてください。中身はすべて見本で、実際のお客様や宿の数字ではありません。</p>
-</section>
+<div class="day" id="day">
+  <div class="orb" aria-hidden="true"><i></i></div>
+  <div class="wrap day-head"><h2>AIの1日</h2><p>朝から夜まで、こんな仕事をしています。</p></div>
 
-<section class="scene wrap" data-scene="reply">
-  <div class="sc-text"><p class="sc-day">火<span>19:00</span></p><h2>問い合わせの返信を下書きする</h2><p>届いたメールを読み、返信の案を台帳に書きます。木曜の夜も動きます。送るのは人です。</p></div>
-  <div class="stage"><p class="st-tag">見本</p>
-    <div class="m-in"><small>届いたメール</small><p>2月に8人で泊まりたいです。雪道の運転が初めてなので少し心配です。</p></div>
-    <div class="m-out"><small>AIの下書き</small><p class="typed">お問い合わせありがとうございます。8名様でお泊まりいただけます。日没後の雪道は凍りやすいため、明るいうちのご到着をおすすめします。</p><p class="m-add">ご希望の日が決まりましたら教えてください。空きをお調べします。</p><p class="m-flag">人に確かめてほしい所：2月の空き</p></div>
-    <div class="hand"><p class="hand-l">ここからは人</p><button type="button" data-done="1文足して送りました。見本なので、どこにも届きません。">直して送る</button></div>
+  <section class="sc sc-1 wrap">
+    <div class="sc-t"><p class="time">朝<b>6</b>時<small>毎日</small></p><h3>町のニュースを書く</h3>
+      <p>役場や観光協会のお知らせを読んで、分かりやすい記事にします。写真がないときは絵も描きます。英語や中国語、韓国語にも直します。</p>
+      <p class="hito"><b>人</b>迷った記事だけ載せるか決める</p>
+      <p class="rm"><a href="news/">この仕事をくわしく →</a></p></div>
+    <div class="sc-v">
+      <div class="paper"><small>観光協会のお知らせ</small><p>【イベント】「ひがしかわ氷まつり」1月16日（土）・<span class="nw">17日（日）開催！</span></p></div>
+      <div class="ar" aria-hidden="true"><span class="face"></span></div>
+      <a class="news" href="https://fumotogoto.jp/r1052" target="_blank" rel="noopener"><img src="news.webp" width="1000" height="563" alt="AIが描いた氷まつりの絵。氷の白鳥と花火"><span class="news-b"><small>AIが書いた記事と絵</small><strong><span class="phrase">第53回「ひがしかわ氷まつり」、</span><span class="phrase">1月16日・17日に</span><span class="phrase">羽衣公園で</span></strong><span class="go">ふもとごと（fumotogoto）で読む →</span></span></a>
+    </div>
+  </section>
+
+  <section class="sc sc-2 wrap">
+    <div class="sc-t"><p class="time">朝<b>9</b>時<small>毎日・夕方5時にも</small></p><h3><span class="phrase">宿の空いた1日を</span><span class="phrase">見つける</span></h3>
+      <p>うちの宿は、ふだん2泊から泊まれます。予約と予約のあいだに1日だけ空くと、だれも泊まれません。その日を見つけて、1泊でも泊まれるようにします。</p>
+      <p class="hito"><b>人</b>やってよいことを先に決めておく</p>
+      <p class="rm"><a href="one-night/">この仕事をくわしく →</a></p></div>
+    <div class="sc-v"><div class="cal"><span class="mihon">見本</span>
+      <ol><li><b>8</b>予約</li><li><b>9</b>予約</li><li class="e"><b>10</b><span class="was">空き</span><span class="now">1泊OK</span></li><li><b>11</b>予約</li><li><b>12</b>予約</li></ol>
+      <p class="cal-m"><span class="face" aria-hidden="true"></span>10日も泊まれるようにしました。</p></div></div>
+  </section>
+
+  <div class="wrap minis">
+  <section class="mini">
+    <p class="time">昼<b>1</b>時<small>毎日</small></p>
+    <div><h3>朝の返事を読んで直す</h3><p>朝の報告に返ってきた答えのとおりに直します。</p><p class="hito"><b>人</b>ボタンを1つ押す</p></div>
+    <div class="yn"><p>あの1件はどうしますか？</p><div><button type="button">載せる</button><button type="button">載せない</button></div><p class="yn-r" role="status"></p><span class="mihon">見本</span></div>
+  </section>
+  <section class="mini mini-3">
+    <div class="m3-h"><p class="time">昼間<small>いつでも</small></p><h3>頼まれた仕事をする</h3><p>話すように頼むと始めます。</p></div>
+    <ul>
+      <li><h4><a href="reply/">メールに返事を書く →</a></h4><p class="t-h">きのうの質問に返事を書いて</p><div><span class="face" aria-hidden="true"></span><p>前のやりとりも読みました。</p></div></li>
+      <li><h4><a href="ideas/">アイデアを練る →</a></h4><p class="t-h">もっと送りたくなる形を考えて</p><div><span class="face" aria-hidden="true"></span><p>5つ考えて1つに絞りました。</p></div></li>
+      <li><h4><a href="website/">ホームページを直す →</a></h4><p class="t-h">スマホだと字が小さい</p><div><span class="face" aria-hidden="true"></span><p>大きくして確かめました。</p></div></li>
+    </ul>
+    <p class="hito"><b>人</b>選んで、直して、送る</p><span class="mihon">見本</span>
+  </section>
   </div>
-</section>
 
-<section class="scene wrap" data-scene="price">
-  <div class="sc-text"><p class="sc-day">日<span>20:00</span></p><h2>まわりの宿の料金を並べる</h2><p>公開されている料金と空きを見て回り、1枚にまとめます。いくらにするかは人が決めます。</p></div>
-  <div class="stage"><p class="st-tag">見本</p>
-    <div class="p-field" aria-hidden="true"><div class="p-me"></div></div>
-    <div class="p-axis" aria-hidden="true"><span>3万円</span><span>6万円</span><span>9万円</span></div>
-    <div class="hand"><p class="hand-l">ここからは人</p>
-      <label class="p-range"><span>自分たちの料金<output id="p-val">6.0万円</output></span><input type="range" id="p-in" min="3" max="9" step="0.1" value="6"></label>
-      <p class="p-rank" id="p-rank"></p>
-      <button type="button" data-done="料金を決めました。材料を集めるのがAIの仕事です。">この料金にする</button></div>
-  </div>
-</section>
+  <div class="dusk"><div class="wrap minis"><section class="mini">
+    <p class="time">夕方<b>6</b>時半<small>日曜</small></p>
+    <div><h3>投稿の出し忘れを見つける</h3><p>1週間の予定表と、出た投稿を見比べます。</p><p class="hito"><b>人</b>出すかどうかを決める</p></div>
+    <ul class="wk"><li>月<b>出た</b></li><li>水<b>出た</b></li><li class="ng">金<b>まだ</b></li><li>日<b>出た</b></li></ul>
+  </section></div></div>
 
-<section class="scene wrap" data-scene="book">
-  <div class="sc-text"><p class="sc-day">21日<span>毎月</span></p><h2>請求書と領収書を集める</h2><p>決まった場所から集めて会計ソフトへ送り、帳簿に付ける案まで作ります。付ける前に、人が1件ずつ確かめます。</p></div>
-  <div class="stage"><p class="st-tag">見本</p>
-    <div class="b-box"><div class="b-rec"><p class="b-t">領収書</p><p><span>電球</span><span>1,280</span></p><p><span>洗剤</span><span>640</span></p><p class="b-sum"><span>合計</span><span>1,920円</span></p><p class="b-d">2026.12.03　見本商店</p><i class="b-scan"></i></div>
-    <dl class="b-row"><div><dt>日付</dt><dd>12月3日</dd></div><div><dt>相手</dt><dd>見本商店</dd></div><div><dt>金額</dt><dd>1,920円</dd></div><div><dt>科目の候補</dt><dd>消耗品費</dd></div></dl></div>
-    <div class="hand"><p class="hand-l">ここからは人</p><button type="button" data-done="帳簿に付けました。お金のことは最後に必ず人が見ます。">確かめて付ける</button></div>
-  </div>
-</section>
+  <section class="sc sc-3 wrap">
+    <div class="sc-t"><p class="time">夜<b>7</b>時<small>火曜と木曜</small></p><h3><span class="phrase">お客様への返事を</span><span class="phrase">下書きする</span></h3>
+      <p>届いたメールを読んで、返事の案を書きます。送る前に、かならず人が読みます。</p>
+      <p class="hito"><b>人</b>読んで直して送る</p>
+      <p class="rm"><a href="reply/">この仕事をくわしく →</a></p></div>
+    <div class="sc-v"><div class="chat"><span class="mihon">見本</span>
+      <p class="b-in">2月に8人で泊まれますか。雪道の運転が初めてで少し心配です。</p>
+      <div class="b-out"><span class="face" aria-hidden="true"></span><p>お問い合わせありがとうございます。8名様でお泊まりいただけます。雪道は日が沈むと凍りやすいので、明るいうちのご到着をおすすめします。</p></div>
+      <div class="b-act"><button type="button" class="send">読んだので送る</button><p class="sent" role="status"></p></div></div></div>
+  </section>
 
-<section class="wrap lv-sum">
-  <p class="lv-sum-n"><span>AIが動く</span><b>27</b><span>回</span></p>
-  <p class="lv-sum-n hu"><span>あなたが決めた</span><b id="lv-you">0</b><span>回</span></p>
-  <p class="lv-note">27回は毎週決まって動く予定の数です。決める・送る・公開する・払うの4つは人に残しています。</p>
-</section>
+  <section class="sc sc-4 wrap">
+    <div class="sc-t"><p class="time">夜<b>8</b>時<small>日曜</small></p><h3><span class="phrase">まわりの宿の料金を</span><span class="phrase">調べる</span></h3>
+      <p>ネットに出ている料金を見て回り、1枚の表にまとめます。</p>
+      <p class="hito"><b>人</b>うちの料金を決める</p>
+      <p class="rm"><a href="one-night/#price">料金をそろえて比べる方法 →</a></p></div>
+    <div class="sc-v"><div class="fee"><span class="mihon">見本</span>
+      <ul><li><svg viewBox="0 0 60 52" aria-hidden="true"><path d="M30 2 L57 24 H50 V50 H10 V24 H3 Z"/></svg>5万円</li><li><svg viewBox="0 0 60 52" aria-hidden="true"><path d="M30 2 L57 24 H50 V50 H10 V24 H3 Z"/></svg>7万円</li><li><svg viewBox="0 0 60 52" aria-hidden="true"><path d="M30 2 L57 24 H50 V50 H10 V24 H3 Z"/></svg>4万円</li><li><svg viewBox="0 0 60 52" aria-hidden="true"><path d="M30 2 L57 24 H50 V50 H10 V24 H3 Z"/></svg>8万円</li></ul>
+      <div class="ours"><span>うちは</span><button type="button" data-d="-1" aria-label="1万円下げる">−</button><output id="fee-v">6万円</output><button type="button" data-d="1" aria-label="1万円上げる">＋</button></div></div></div>
+  </section>
 
-<section id="map" class="sub-sec wrap">
-  <div class="sec-head"><h2 class="display">Map</h2><span class="aside">任せた8つの仕事</span></div>
-  <p class="rg-lead"><span class="phrase">青はAI。緑は人。</span><br><span class="phrase">境目は</span><span class="phrase">仕事ごとに違う。</span></p>
-  <div class="rg-steps"><span>集める</span><span>まとめる</span><span>案を作る</span><span>決める</span><span>動かす</span></div>
-  <div class="rg"><svg viewBox="0 0 100 800" preserveAspectRatio="none" aria-hidden="true"><path class="a"/><path class="l"/></svg><ol>
-<li data-to="3" data-job="問い合わせの返信"><div class="ai"><b><i>1</i>問い合わせの返信</b><small>メールを読み、要約と返信の案を書く</small></div><p class="hu"><span><i class="phrase">案を直して</i><i class="phrase">送る</i></span></p><span class="pt" aria-hidden="true"></span></li>
-<li data-to="2" data-job="まわりの宿の料金と空き"><div class="ai"><b><i>2</i>まわりの宿の料金</b><small>公開の料金と空きを見て、変化をまとめる</small></div><p class="hu"><span><i class="phrase">自分たちの</i><i class="phrase">料金を決める</i></span></p><span class="pt" aria-hidden="true"></span></li>
-<li data-to="5" data-job="1泊だけ空いた日" class="all"><div class="ai"><b><i>3</i>1泊だけ空いた日</b><small>条件に合う日を見つけ、設定を変えて確かめる</small></div><p class="hu"><span><i class="phrase">先に条件だけ</i><i class="phrase">決める</i></span></p><span class="pt" aria-hidden="true"></span></li>
-<li data-to="3" data-job=""><div class="ai"><b><i>4</i>請求書と領収書</b><small>決まった場所から集め、帳簿に付ける案まで作る</small></div><p class="hu"><span><i class="phrase">1件ずつ</i><i class="phrase">確かめて付ける</i></span></p><span class="pt" aria-hidden="true"></span></li>
-<li data-to="2" data-job="発信の点検"><div class="ai"><b><i>5</i>発信の点検</b><small>予定表と実際の投稿を比べ、抜けを知らせる</small></div><p class="hu"><span><i class="phrase">何を出すか</i><i class="phrase">決めて公開する</i></span></p><span class="pt" aria-hidden="true"></span></li>
-<li data-to="3" data-job="サイトのアクセス"><div class="ai"><b><i>6</i>サイトのアクセス</b><small>先週の数字を読み、直す所を3つに絞る</small></div><p class="hu"><span><i class="phrase">どれをやるか</i><i class="phrase">選ぶ</i></span></p><span class="pt" aria-hidden="true"></span></li>
-<li data-to="5" data-job="検索の登録" class="all"><div class="ai"><b><i>7</i>検索の登録</b><small>日が来たページを調べ、だめなら頼み直す</small></div><p class="hu"><span><i class="phrase">メールで</i><i class="phrase">結果を見る</i></span></p><span class="pt" aria-hidden="true"></span></li>
-<li data-to="2" data-job="仕組みの見張り"><div class="ai"><b><i>8</i>仕組みの見張り</b><small>最後に動いた日を一覧にする</small></div><p class="hu"><span><i class="phrase">止まったものを</i><i class="phrase">直すか決める</i></span></p><span class="pt" aria-hidden="true"></span></li>
-</ol></div>
-  <p class="rg-note">左から右へ、1つの仕事が進む順です。右端まで青い2つは最後までAIに任せています。光っている丸は、つぎに動く予定の仕事です。</p>
-</section>
-<section id="try" class="sub-sec wrap">
-  <div class="sec-head"><h2 class="display">Try</h2><span class="aside">今日ためす1つ</span></div>
-  <p class="rg-lead"><span class="phrase">全部は任せない。</span><br><span class="phrase">まず1つだけ</span><span class="phrase">選んでもらう。</span></p>
-  <div class="try">
-    <p class="try-q"><span>1</span>先週した仕事を3つ以上押す</p>
-    <div class="try-c"><button type="button" aria-pressed="false">メールの返信</button><button type="button" aria-pressed="false">予約の確認</button><button type="button" aria-pressed="false">請求書づくり</button><button type="button" aria-pressed="false">領収書の整理</button><button type="button" aria-pressed="false">SNSの投稿</button><button type="button" aria-pressed="false">在庫の確認</button><button type="button" aria-pressed="false">見積もりづくり</button><button type="button" aria-pressed="false">シフトづくり</button><button type="button" aria-pressed="false">お客様への案内</button><button type="button" aria-pressed="false">売上の集計</button><button type="button" aria-pressed="false">会議のメモ</button><button type="button" aria-pressed="false">書類さがし</button></div>
-    <p class="try-q"><span>2</span>できた指示文をAIに渡す</p>
-    <p class="ask">次の仕事を「集める・比べる・下書きする・見張る・決める」の5つに分けてください。そのうえで、間違えても取り消せて、手順が決まっているものを1つだけ選び、最初の一歩を教えてください。<br><span class="ask-t">（ここに先週した仕事を書く）</span></p>
-    <button type="button" class="ask-copy">指示文をコピー</button>
-    <p class="try-n">ふだん使っているAIのチャットに貼るだけです。押した内容は外へ送りません。お客様の名前や連絡先、パスワードは書き足さないでください。</p>
-  </div>
-</section>
-<section class="lv-fail" id="fail"><div class="wrap">
-  <p class="lf-when">2026年12月17日</p>
-  <h2><span class="lf-n">約<b id="lf-n">20</b>分</span><span class="lf-t"><span class="phrase">宿のサイトが</span><span class="phrase">消えた。</span></span></h2>
-  <div class="lf-cols"><div><h3>何が起きたか</h3><p>別々に作業を頼んでいたAIの、片方の確認用のファイルが公開に混ざりました。同じ種類の事故は3回目です。「気をつけて」と頼むだけでは防げませんでした。</p></div>
-  <div><h3>どう変えたか</h3><p>公開の直前に自動で点検する門番を作りました。大事なファイルが消えるときや、確認用のものが混ざるときは、公開が止まります。</p></div></div>
-  <a class="lf-more" href="small-business-ai-map/">失敗とその後をくわしく読む →</a>
+  <p class="wrap day-more">ここまでは、頼んだ仕事の一部です。時刻は予定で、パソコンを閉じていた日は遅れて始まります。</p>
+  <svg class="day-ridge" viewBox="0 0 1000 122" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 118.1 L41.9 111.9 L76.8 101.4 L104.7 86.7 L128.5 72.1 L134.1 72.1 L139.7 69.3 L145.3 64.4 L150.8 62.7 L156.4 61.0 L162.0 59.3 L167.6 57.6 L173.2 55.9 L178.8 54.2 L184.4 52.5 L189.9 50.8 L195.5 49.1 L201.1 47.4 L206.7 45.7 L212.3 44.0 L217.9 42.3 L223.5 40.6 L229.1 40.6 L234.6 40.6 L240.2 40.6 L245.8 38.5 L251.4 36.4 L257.0 33.6 L262.6 29.5 L268.2 26.7 L273.7 23.2 L279.3 19.7 L284.9 19.7 L290.5 19.7 L296.1 19.7 L301.7 19.7 L307.3 22.5 L312.8 25.3 L318.4 28.8 L324.0 32.3 L329.6 30.9 L335.2 30.2 L340.8 32.3 L346.4 33.6 L352.0 40.6 L357.5 41.3 L363.1 44.1 L368.7 44.8 L374.3 44.8 L379.9 44.8 L385.5 42.7 L391.1 42.7 L396.6 42.7 L402.2 44.8 L407.8 44.8 L413.4 48.3 L419.0 49.0 L424.6 49.0 L430.2 48.3 L435.8 46.2 L441.3 44.8 L446.9 42.7 L452.5 42.7 L458.1 40.6 L463.7 38.5 L469.3 36.4 L474.9 34.3 L480.4 34.3 L486.0 33.6 L491.6 31.6 L497.2 28.8 L502.8 26.7 L508.4 26.0 L514.0 26.0 L519.6 26.0 L525.1 29.5 L530.7 30.2 L536.3 29.5 L541.9 25.3 L547.5 21.1 L553.1 18.3 L558.7 16.9 L564.2 14.1 L569.8 12.0 L575.4 12.0 L581.0 16.2 L586.6 19.0 L592.2 23.2 L597.8 27.4 L603.4 32.3 L608.9 37.1 L614.5 41.3 L620.1 45.5 L625.7 49.7 L631.3 51.8 L636.9 55.3 L642.5 58.8 L648.0 61.6 L653.6 63.0 L659.2 65.8 L664.8 65.8 L670.4 67.2 L676.0 68.6 L681.6 74.8 L687.2 76.2 L692.7 76.9 L698.3 78.3 L703.9 81.8 L709.5 84.6 L715.1 84.6 L720.7 82.5 L726.3 81.1 L731.8 80.4 L737.4 80.4 L743.0 80.4 L748.6 82.5 L754.2 83.2 L759.8 84.6 L765.4 84.6 L770.9 84.6 L776.5 86.0 L782.1 86.7 L787.7 86.7 L793.3 86.7 L798.9 84.6 L804.5 84.6 L810.1 85.3 L815.6 86.7 L821.2 86.7 L826.8 87.4 L832.4 88.8 L838.0 88.8 L843.6 88.8 L849.2 88.8 L854.7 90.9 L860.3 90.9 L865.9 90.9 L871.5 90.9 L877.1 93.0 L882.7 93.0 L888.3 93.0 L893.9 93.0 L899.4 95.1 L905.0 95.1 L910.6 95.1 L916.2 93.0 L921.8 93.0 L927.4 93.0 L963.7 95.1 L1000.0 101.4 L1000 123 L0 123 Z"/></svg>
+</div>
+
+<section class="who-sec" id="hito"><div class="wrap">
+  <h2><span class="phrase">大事なことは</span><span class="phrase">人が決めます。</span></h2>
+  <ul><li><b>送る</b><span>お客様への返事</span></li><li><b>決める</b><span>宿の料金と新しい仕事</span></li><li><b>払う</b><span>お金の支払い</span></li></ul>
+  <p class="who-n">町のニュースだけは別です。載せてよい記事の決まりを先に作り、サイトに載せるところまでAIに任せています。</p>
 </div></section>
 
-<div class="sub-band"><section id="articles" class="sub-sec wrap">
-  <div class="sec-head"><h2 class="display">Articles</h2><span class="aside">記事</span></div>
-  <ul class="ai-list">
-    <li><a href="small-business-ai-map/"><span class="kind">実例</span><h3>小さな会社の仕事をAIに任せる全体図</h3><span class="state">読む →</span><p>任せた8つの仕事と、人に残した4つのこと。サイトが止まった失敗と、そのあと作った守り方まで。</p></a></li>
-    <li><div class="soon"><span class="kind">やり方</span><h3><span class="phrase">プログラムを書けない人が</span><span class="phrase">Claude Codeを使い始めて</span><span class="phrase">分かったこと</span></h3><span class="state">準備中</span></div></li>
-    <li><div class="soon"><span class="kind">実例</span><h3><span class="phrase">記帳でAIに任せたことと</span><span class="phrase">人が必ず見ること</span></h3><span class="state">準備中</span></div></li>
-    <li><div class="soon"><span class="kind">実例</span><h3><span class="phrase">お客様への返信を</span><span class="phrase">AIに下書きしてもらう</span></h3><span class="state">準備中</span></div></li>
-  </ul>
-</section></div>
-<section id="rules" class="sub-sec wrap">
-  <div class="sec-head"><h2 class="display">Rules</h2><span class="aside">ここで守ること</span></div>
-  <ul class="rl">
-    <li><h3><span class="phrase"><del>聞いた話</del></span> <span class="phrase">使った話だけ。</span></h3><p>自分たちで使ったものだけを実例にします。ほかの人の話を紹介するときは、出典を付けて分けて書きます。</p></li>
-    <li><h3><span class="phrase"><del>全部うまくいった</del></span> <span class="phrase">失敗も書く。</span></h3><p>止まったこと、直したこと、やめたことも載せます。うまくいった話だけでは、同じ所でつまずくからです。</p></li>
-    <li><h3><span class="phrase">お客様の<span class="ink">名前</span>は</span><span class="phrase">出さない。</span></h3><p>画面を見せるときは、見本のデータで作り直します。お名前やご予約の内容は載せません。</p></li>
-    <li><h3><span class="phrase">確かめた日を</span><span class="phrase">書く。<span class="stamp" aria-hidden="true"><span>2026</span><span>12.20</span></span></span></h3><p>AIは変わるのが早いので、いつ確かめた話かを記事に入れます。古くなったら直します。</p></li>
-  </ul>
+<section class="miss wrap" id="miss">
+  <div class="miss-t"><h2>失敗もします。</h2>
+    <p class="miss-d">2026年12月17日</p>
+    <h3><span class="phrase">宿のホームページが</span><span class="phrase">約20分消えました。</span></h3>
+    <p>AIに2つの作業を同時に頼んだら、作りかけのほうが混ざってしまいました。いまは、載せる前に自動で点検しています。おかしな所があれば、そこで止まります。</p>
+    <p class="miss-a"><a href="https://ubakuvilla.com/" target="_blank" rel="noopener">いまは元気に開いています →</a></p></div>
+  <div class="web"><p class="web-bar"><i></i><i></i><i></i><span>ubakuvilla.com</span></p>
+    <div class="web-b"><img src="villa-site.webp" width="1360" height="907" loading="lazy" alt="UBAKU Villa 宇莫別荘のホームページ。雪の木立と宿の看板"><p class="web-x">ページが見つかりません</p><p class="web-c"><b>0</b>分</p></div></div>
 </section>
-<section class="sub-sec wrap"><div class="cross">
-  <div><p class="biz-name">UBAKU Consulting</p><p class="body">宿の開業や運営、新しい事業の進め方のご相談を受けています。自分たちの現場で試したことも、そのままお話しします。</p></div>
-  <a class="more" href="../consulting/">Consulting を見る →</a>
+
+<section class="jobs wrap" id="shigoto">
+  <h2><span class="phrase">めざすのは</span><span class="phrase">100の仕事。</span></h2>
+  <p class="jobs-l">AIを何に使えばいいか分からない。そう思う人のために、うちで頼んだ仕事を並べました。いま47個です。</p>
+  <div class="jobs-g">
+    <div>
+      <div class="cells" role="img" aria-label="100個のマスのうち47個がうまっている。任せている33個、試している11個、やめた3個"><i class="do" data-c="0"></i><i class="do" data-c="0"></i><i class="try" data-c="0"></i><i class="do" data-c="1"></i><i class="do" data-c="1"></i><i class="try" data-c="1"></i><i class="do" data-c="1"></i><i class="do" data-c="1"></i><i class="do" data-c="1"></i><i class="do" data-c="1"></i><i class="do" data-c="1"></i><i class="do" data-c="1"></i><i class="do" data-c="2"></i><i class="do" data-c="2"></i><i class="do" data-c="2"></i><i class="do" data-c="3"></i><i class="do" data-c="3"></i><i class="do" data-c="3"></i><i class="do" data-c="3"></i><i class="do" data-c="3"></i><i class="try" data-c="3"></i><i class="try" data-c="3"></i><i class="try" data-c="3"></i><i class="do" data-c="4"></i><i class="do" data-c="4"></i><i class="do" data-c="4"></i><i class="try" data-c="4"></i><i class="try" data-c="4"></i><i class="try" data-c="4"></i><i class="stop" data-c="4"></i><i class="do" data-c="5"></i><i class="do" data-c="5"></i><i class="do" data-c="5"></i><i class="do" data-c="5"></i><i class="do" data-c="5"></i><i class="try" data-c="5"></i><i class="do" data-c="6"></i><i class="do" data-c="6"></i><i class="do" data-c="6"></i><i class="do" data-c="6"></i><i class="do" data-c="6"></i><i class="try" data-c="6"></i><i class="do" data-c="7"></i><i class="do" data-c="7"></i><i class="try" data-c="7"></i><i class="stop" data-c="7"></i><i class="stop" data-c="7"></i><i class="nx">48</i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="key"><span class="do">任せている<b>33</b></span><span class="try">試している<b>11</b></span><span class="stop">やめた<b>3</b></span><span>これから<b>53</b></span></p>
+      <p class="next"><a href="#try">48番はまだ空いています。<span class="nw">あなたの手間を入れませんか ↓</span></a></p>
+    </div>
+    <div>
+      <div class="tabs"><button type="button" aria-pressed="true">お客様への返事<small>3</small></button><button type="button" aria-pressed="false">お金と書類<small>9</small></button><button type="button" aria-pressed="false">宿<small>3</small></button><button type="button" aria-pressed="false">町のニュース<small>8</small></button><button type="button" aria-pressed="false">発信<small>7</small></button><button type="button" aria-pressed="false">ホームページ<small>6</small></button><button type="button" aria-pressed="false">考えごと<small>6</small></button><button type="button" aria-pressed="false">見守り<small>5</small></button></div>
+      <div class="jl" data-c="0"><h3>お客様への返事</h3><ol><li class="do"><b>1</b><div><p class="jn">問い合わせの返事を書く</p><p class="jh">火曜と木曜に案を書きます。送るのは人です</p></div><span>任せている</span></li><li class="do"><b>2</b><div><p class="jn">泊まるお客様への返事の案を作る</p><p class="jh">メッセージが届くと案を作ります</p></div><span>任せている</span></li><li class="try"><b>3</b><div><p class="jn">頼んだメールを探して返事を書く</p><p class="jh">「あの人に返事を書いて」と頼むだけです</p></div><span>試している</span></li></ol></div><div class="jl" data-c="1"><h3>お金と書類</h3><ol><li class="do"><b>4</b><div><p class="jn">請求書と領収書を集める</p><p class="jh">毎月21日に決まった場所から集めます</p></div><span>任せている</span></li><li class="do"><b>5</b><div><p class="jn">帳簿に付ける案を作る</p><p class="jh">付ける前に人が1件ずつ確かめます</p></div><span>任せている</span></li><li class="try"><b>6</b><div><p class="jn">帳簿の数字を取り出す</p><p class="jh">毎月7日に取り出します</p></div><span>試している</span></li><li class="do"><b>7</b><div><p class="jn">入金がそろったか確かめる</p><p class="jh">予約の金額と比べます</p></div><span>任せている</span></li><li class="do"><b>8</b><div><p class="jn">毎月の数字を1枚にまとめる</p><p class="jh">月に2回新しくします</p></div><span>任せている</span></li><li class="do"><b>9</b><div><p class="jn">宿泊税の書類を準備する</p><p class="jh">泊まった人数から計算します</p></div><span>任せている</span></li><li class="do"><b>10</b><div><p class="jn">見積書と請求書を作る</p><p class="jh">番号や書き方がそろいます</p></div><span>任せている</span></li><li class="do"><b>11</b><div><p class="jn">町に出す宿泊の統計を数える</p><p class="jh">前は手で1時間かかっていました</p></div><span>任せている</span></li><li class="do"><b>12</b><div><p class="jn">1回の宿泊にかかる費用を出す</p><p class="jh">請求書から計算します</p></div><span>任せている</span></li></ol></div><div class="jl" data-c="2"><h3>宿</h3><ol><li class="do"><b>13</b><div><p class="jn">1日だけ空いた日を見つける</p><p class="jh">1泊でも泊まれるようにします</p></div><span>任せている</span></li><li class="do"><b>14</b><div><p class="jn">まわりの宿の料金と空きを調べる</p><p class="jh">日曜の夜に見て回ります</p></div><span>任せている</span></li><li class="do"><b>15</b><div><p class="jn">新しい宿の収支を試算する</p><p class="jh">前は1件に1時間かかっていました</p></div><span>任せている</span></li></ol></div><div class="jl" data-c="3"><h3>町のニュース</h3><ol><li class="do"><b>16</b><div><p class="jn">町のお知らせを集める</p><p class="jh">毎朝49か所を見ます</p></div><span>任せている</span></li><li class="do"><b>17</b><div><p class="jn">お知らせを記事にする</p><p class="jh">分かりやすい文に書き直します</p></div><span>任せている</span></li><li class="do"><b>18</b><div><p class="jn">英語と中国語と韓国語に直す</p><p class="jh">観光と催しの記事だけです</p></div><span>任せている</span></li><li class="do"><b>19</b><div><p class="jn">締め切りの前に記事を見直す</p><p class="jh">変わった日時を直します</p></div><span>任せている</span></li><li class="do"><b>20</b><div><p class="jn">町ごとの記事の数をそろえる</p><p class="jh">かたよりを毎朝数えます</p></div><span>任せている</span></li><li class="try"><b>21</b><div><p class="jn">人の返事を読んで記事を直す</p><p class="jh">朝の報告に返事をすると昼に直します</p></div><span>試している</span></li><li class="try"><b>22</b><div><p class="jn">記事の絵を描く</p><p class="jh">合う写真がない日だけです</p></div><span>試している</span></li><li class="try"><b>23</b><div><p class="jn">週に1回のメールを作る</p><p class="jh">最初の1通は12月28日です</p></div><span>試している</span></li></ol></div><div class="jl" data-c="4"><h3>発信</h3><ol><li class="do"><b>24</b><div><p class="jn">noteの下書きをそろえる</p><p class="jh">文章から写真まで用意します。出すのは人です</p></div><span>任せている</span></li><li class="do"><b>25</b><div><p class="jn">投稿の出し忘れを見つける</p><p class="jh">日曜の夜に予定表と比べます</p></div><span>任せている</span></li><li class="do"><b>26</b><div><p class="jn">サイトの数字を読む</p><p class="jh">次に直す所を3つまで選びます</p></div><span>任せている</span></li><li class="try"><b>27</b><div><p class="jn">お知らせがどこに載ったか調べる</p><p class="jh">出してから1週間だけ見ます</p></div><span>試している</span></li><li class="try"><b>28</b><div><p class="jn">写真に名前を付けて整理する</p><p class="jh">撮った日と場所で分けます</p></div><span>試している</span></li><li class="try"><b>29</b><div><p class="jn">写真を直す頼み方を考える</p><p class="jh">画像のAIに渡す文を書きます</p></div><span>試している</span></li><li class="stop"><b>30</b><div><p class="jn">インスタの絵を同じ形で作る</p><p class="jh">AIらしさが目立ったのでやめました</p></div><span>やめた</span></li></ol></div><div class="jl" data-c="5"><h3>ホームページ</h3><ol><li class="do"><b>31</b><div><p class="jn">ホームページを作る</p><p class="jh">4つのサイトを自分たちで作りました</p></div><span>任せている</span></li><li class="do"><b>32</b><div><p class="jn">4つの言葉のページをそろえる</p><p class="jh">宿のサイトで使っています</p></div><span>任せている</span></li><li class="do"><b>33</b><div><p class="jn">出す前に間違いを止める</p><p class="jh">大事なページが消えそうなら止めます</p></div><span>任せている</span></li><li class="do"><b>34</b><div><p class="jn">いろいろな画面で見え方を確かめる</p><p class="jh">スマホからパソコンまで15の大きさです</p></div><span>任せている</span></li><li class="do"><b>35</b><div><p class="jn">新しいページが検索に出たか見る</p><p class="jh">出ていなければもう一度頼みます</p></div><span>任せている</span></li><li class="try"><b>36</b><div><p class="jn">お客様のホームページの案を作る</p><p class="jh">5つの質問に答えると案ができます</p></div><span>試している</span></li></ol></div><div class="jl" data-c="6"><h3>考えごと</h3><ol><li class="do"><b>37</b><div><p class="jn">アイデアを何度も練る</p><p class="jh">案を出しては自分で直します</p></div><span>任せている</span></li><li class="do"><b>38</b><div><p class="jn">名前の案を考える</p><p class="jh">同じ名前がないか検索してから出します</p></div><span>任せている</span></li><li class="do"><b>39</b><div><p class="jn">似たサービスを調べる</p><p class="jh">前は17のサイトを開いて比べました</p></div><span>任せている</span></li><li class="do"><b>40</b><div><p class="jn">提案の資料を作る</p><p class="jh">相手に合わせて中身を変えます</p></div><span>任せている</span></li><li class="do"><b>41</b><div><p class="jn">会議の予定をカレンダーに入れる</p><p class="jh">届いたメールから日時を拾います</p></div><span>任せている</span></li><li class="try"><b>42</b><div><p class="jn">打ち合わせのあとを整理する</p><p class="jh">決まったことと宿題を分けます</p></div><span>試している</span></li></ol></div><div class="jl" data-c="7"><h3>見守り</h3><ol><li class="do"><b>43</b><div><p class="jn">止まった仕事がないか見る</p><p class="jh">月曜の朝に一覧にします</p></div><span>任せている</span></li><li class="do"><b>44</b><div><p class="jn">仕事の結果をメールで知らせる</p><p class="jh">1回の仕事に1通だけです</p></div><span>任せている</span></li><li class="try"><b>45</b><div><p class="jn">全部の進み具合を1枚で見せる</p><p class="jh">毎朝新しくします</p></div><span>試している</span></li><li class="stop"><b>46</b><div><p class="jn">毎朝やることをメールで知らせる</p><p class="jh">3週間使っていらないと分かりました</p></div><span>やめた</span></li><li class="stop"><b>47</b><div><p class="jn">動物園の催しが始まる日を調べる</p><p class="jh">いまは止めています</p></div><span>やめた</span></li></ol></div>
+    </div>
+  </div>
+  <p class="try2-n">人がすれば別々の手間になるものを、1個と数えています。AIが毎回考える仕事と、AIに作ってもらった道具が動く仕事があります。</p>
+</section>
+
+<section class="try2" id="try"><div class="wrap">
+  <h2><span class="phrase">その手間は</span><span class="phrase">AIに頼める？</span></h2>
+  <p class="try2-l">お仕事と手間を押してください。<span class="nw">自分の言葉でも書けます。</span></p>
+  <div class="ak">
+    <div>
+      <p class="ak-h"><b>1</b>お仕事は？</p><div class="ak-w" id="ak-w"></div>
+      <p class="ak-h"><b>2</b>何に手間がかかりますか？</p><div class="ak-q" id="ak-q"></div>
+      <form class="ak-f" id="ak-f"><label for="ak-i">自分の言葉で書く</label><div><input id="ak-i" type="text" maxlength="80" autocomplete="off" placeholder="例：シフト表づくりに毎月3時間"><button type="submit">答えを見る</button></div><p class="ak-m">書いたことは、下から送るまで外に出ません。</p></form>
+    </div>
+    <div class="ak-a" aria-live="polite">
+      <div class="ak-v"><span class="face" aria-hidden="true"></span><strong id="ak-v"></strong></div>
+      <p id="ak-t"></p>
+      <div class="ak-n" id="ak-n" hidden><p>近い手間があります</p><div></div></div>
+      <div id="ak-p"><h3>まずはこの文を貼ってみてください</h3>
+      <p class="q" id="q"></p>
+      <div class="ak-b"><button type="button" class="copy">この文をコピー</button><a href="#komari">うちの場合を聞く ↓</a></div></div>
+    </div>
+  </div>
+  <p class="try2-n">ChatGPTやClaude、GeminiなどのAIで使えます。お名前や電話番号、パスワードは消してから貼ってください。AIは間違えることもあるので、使う前に読み直してください。</p>
 </div></section>
+
+<section class="ask2" id="komari"><div class="wrap">
+  <div>
+    <h2><span class="phrase">うちの場合は？と</span><span class="phrase">聞いてみる。</span></h2>
+    <ul class="why">
+      <li><b>全員にお返事します</b><p>頼めるかどうかと、仕事に合わせた頼み方を5営業日以内にお送りします。</p></li>
+      <li><b>月に1つは一緒に試します</b><p>届いた中から1つ選び、本当に使えるかどうかまで、こちらで作って確かめます。</p></li>
+      <li><b>48番の仕事になります</b><p>うまくいけば100の仕事に加わります。同じことで困っている、どこかのお店が助かります。</p></li>
+    </ul>
+    <p class="why-n">どれも無料です。売り込みはしません。むずかしいときは、むずかしいとお返事します。お名前やお店のことは、了解をいただくまで出しません。届く数が多い月は、受付をお休みすることがあります。</p>
+  </div>
+  <!-- 送る欄（トップのお問い合わせと同じ Web3Forms → info。同意・ロボット判定・見えない罠の欄つき） -->
+  <form class="ask-f" id="ask-f" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="b46b2166-b396-4841-bbcf-230af2f710f4">
+    <input type="hidden" name="subject" value="【ubaku.jp】AIに頼みたい手間">
+    <input type="hidden" name="from_name" value="ubaku.jp AIのページ">
+    <input type="hidden" name="手間" id="ask-k" value="">
+    <input type="hidden" name="どのくらい" id="ask-h" value="">
+    <p class="ask-n"><span>30秒ほどで送れます</span></p>
+    <div class="ask-s"><small>あなたの手間</small><p id="ask-s"></p></div>
+    <fieldset><legend>どのくらいありますか？</legend><div class="ak-w" id="ask-o"><button type="button" aria-pressed="false">ほぼ毎日</button><button type="button" aria-pressed="false">週に数回</button><button type="button" aria-pressed="false">月に数回</button></div></fieldset>
+    <label>困っていること<small>書ける方だけ</small><textarea name="message" rows="3" maxlength="1500" placeholder="例：閉店後に30分かけて、明日の予約をノートに写しています"></textarea></label>
+    <label>お返事の届くメールアドレス<input type="email" name="email" autocomplete="email" placeholder="example@example.com" required></label>
+    <input type="checkbox" name="botcheck" class="gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="agree"><input type="checkbox" name="agree" value="同意する" required><span><a href="../privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>を確認し、個人情報のお取り扱いに同意する</span></label>
+    <div class="h-captcha" data-captcha="true"></div>
+    <button type="submit" class="send">聞いてみる</button>
+    <p class="ask-r" role="status" aria-live="polite"></p>
+  </form>
+</div></section>
+
+<section class="diary wrap" id="log">
+  <h2><span class="phrase">毎週なにかが</span><span class="phrase">変わっています。</span></h2>
+  <ol><li><time datetime="2026-12-24">12月24日</time><p>記事に合う絵がない日は、AIがその朝のうちに描くようになりました。</p></li><li><time datetime="2026-12-23">12月23日</time><p>町のニュースを、英語と中国語と韓国語でも出し始めました。</p></li><li><time datetime="2026-12-20">12月20日</time><p>毎朝届く「やることメール」をやめました。3週間使って、いらないと分かりました。</p></li><li><time datetime="2026-12-20">12月20日</time><p>宿の1日だけ空いた日を、AIが見つけるようになりました。</p></li></ol><details><summary>前のできごとも見る</summary><ol><li><time datetime="2026-12-17">12月17日</time><p>宿のホームページが約20分消えました。出す前に自動で点検する仕組みを作りました。</p></li><li><time datetime="2026-12-15">12月15日</time><p>記事9本が、前の決まりの絵で出てしまいました。新しい決まりをAIに伝え忘れていました。</p></li><li><time datetime="2026-12-03">12月3日</time><p>町のお知らせを、毎朝AIが記事にするようになりました。</p></li><li><time datetime="2026-11-29">11月29日</time><p>仕事の結果を、スマホの通知ではなくメールで受け取るようにしました。通知が届かなかったためです。</p></li><li><time datetime="2026-11-23">11月23日</time><p>止まっている仕事がないかを、毎週月曜に見るようになりました。</p></li></ol></details>
+</section>
+
+<section class="rd wrap" id="read">
+  <h2><span class="phrase">1つの仕事を</span><span class="phrase">くわしく読む</span></h2>
+  <div class="rd-g"><a class="t-first" href="start/"><small>はじめての日</small><b><span class="phrase">プログラムを</span><span class="phrase">書けなくても</span><span class="phrase">始められる</span></b><p><span class="phrase">5日だけ試す順番と、</span><span class="phrase">続いた理由</span></p></a><a class="t-all" href="small-business-ai-map/"><small>朝から夜まで</small><b><span class="phrase">どこまで任せて、</span><span class="phrase">どこから</span><span class="phrase">人がする？</span></b><p><span class="phrase">9つの仕事の境目を</span><span class="phrase">1枚の図で</span></p></a><a class="t-dawn" href="news/"><small>朝6時</small><b><span class="phrase">町のニュースを</span><span class="phrase">毎朝書く</span></b><p><span class="phrase">49か所を見て、</span><span class="phrase">記事と絵と翻訳まで</span></p></a><a class="t-morning" href="one-night/"><small>朝9時</small><b><span class="phrase">だれも泊まれない</span><span class="phrase">1日を見つける</span></b><p><span class="phrase">予約と予約の</span><span class="phrase">あいだの空きを拾う</span></p></a><a class="t-noon" href="website/"><small>昼間</small><b><span class="phrase">ホームページを</span><span class="phrase">自分たちで作る</span></b><p><span class="phrase">4つのサイトと、</span><span class="phrase">3回の失敗</span></p></a><a class="t-dusk" href="ideas/"><small>いつでも</small><b><span class="phrase">アイデアを</span><span class="phrase">一緒に練る</span></b><p><span class="phrase">案を出すより、</span><span class="phrase">消すほうが大事</span></p></a><a class="t-night" href="reply/"><small>夜7時</small><b><span class="phrase">お客様への返事を</span><span class="phrase">下書きする</span></b><p>送るのは、かならず人</p></a><a class="t-deep" href="bookkeeping/"><small>毎月21日の夜</small><b><span class="phrase">請求書を集めて</span><span class="phrase">帳簿の案を作る</span></b><p><span class="phrase">「付ける」を</span><span class="phrase">押すのは人</span></p></a></div>
+  <p class="pg-meta"><a href="../consulting/">宿やお店の仕事のご相談は<span class="nw">UBAKU Consulting へ →</span></a></p>
+</section>
 </main>
 
 <!-- ======================= フッター（深い色・上端に稜線。フォームは置かない） ======================= -->
@@ -203,18 +251,19 @@
         <ul class="links-row">
           <li class="sns"><!-- メール・SNS はアイコンで（2026-10-17）。メールはアドレスを書かず、押したときに main.js がメールを開く（迷惑メール防止）。note は UBAKU の公式 note へ（3つの note は Journal で案内） --><a class="sns-icon js-mail-btn" data-user="info" data-domain="ubaku.jp" href="../#contact" aria-label="メールで問い合わせる"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.8 6.6 12 12.6l8.2-6"/></svg></a><a class="sns-icon" href="https://www.instagram.com/ubaku_jp/" target="_blank" rel="noopener" aria-label="Instagram（@ubaku_jp）"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle class="dot" cx="17.3" cy="6.7" r="1"/></svg></a><a class="sns-icon sns-icon--note" href="https://note.com/ubaku_jp" target="_blank" rel="noopener" aria-label="UBAKU の note"><svg viewBox="64 56 486 112" aria-hidden="true"><path class="fill" d="M129.6 69.1C111.6 68.6 86.4 69.6 68.1 69.6V163.2H94.3V92.4C94.3 92.4 117.6 91.6 126 92.6C133.9 93.5 136.8 98.4 137.1 108.6C137.3 120.2 137.1 126.3 137.1 163.2H163.3C163.3 163.2 163.6 121 163.3 106.3C162.9 80.2 153.8 69.7 129.6 69.1Z"/><path class="fill" d="M250.8 68.8C224.9 68.8 203.8 90 203.8 116.1C203.8 142.2 224.9 163.4 250.8 163.4C276.7 163.4 297.8 142.2 297.8 116.1C297.8 90 276.7 68.8 250.8 68.8ZM250.8 140.8C237.2 140.8 226.2 129.7 226.2 116C226.2 102.3 237.2 91.2 250.8 91.2C264.4 91.2 275.4 102.3 275.4 116C275.4 129.8 264.4 140.8 250.8 140.8Z"/><path class="fill" d="M545.4 116.1C545.4 90 524.3 68.8 498.4 68.8C472.5 68.8 451.4 90 451.4 116.1C451.4 131.4 458.4 144.5 469.3 153.2C476.9 159.2 487.5 163.4 501.7 163.4C508.6 163.4 526.5 161.5 539.4 147.2L528.8 133C524.3 137 513 142.6 504 142.6C492.6 142.6 485.7 140.4 480.7 135.7C477.6 132.9 475.4 128.6 474.4 123.3H544.7C545.1 120.9 545.4 118.6 545.4 116.1ZM474.6 107.5C477.2 96.4 485 88.2 498.3 88.2C512.2 88.2 519.5 97 521.9 107.5H474.6Z"/><path class="fill" d="M386.8 60.1H362.3V86.4H337.1V109.4H362.3V136.7H386.8V109.4H412V86.4H386.8V60.1Z"/></svg></a></li>
         </ul>
-        <ul class="footer-family" aria-label="UBAKU のサイト"><li><a href="../">UBAKU</a></li><li><a href="https://ubakuvilla.com" target="_blank" rel="noopener">UBAKU Villa</a></li><li><a href="https://okanohata.jp/" target="_blank" rel="noopener">おかのはた</a></li><li><a href="../design/">UBAKU Design</a></li><li><a href="../consulting/">UBAKU Consulting</a></li></ul>
+        <ul class="footer-family" aria-label="UBAKU のサイト"><li><a href="../">UBAKU</a></li><li><a href="https://ubakuvilla.com" target="_blank" rel="noopener">UBAKU Villa</a></li><li><a href="https://fumotogoto.jp/" target="_blank" rel="noopener">ふもとごと</a></li><li><a href="https://okanohata.jp/" target="_blank" rel="noopener">おかのはた</a></li><li><a href="../design/">UBAKU Design</a></li><li><a href="../consulting/">UBAKU Consulting</a></li></ul>
         <span><a class="footer-privacy" href="../privacy/">プライバシーポリシー</a>　<span class="en">© 2026 UBAKU</span></span>
       </div>
     </footer>
   </div>
 </section>
 
-<script src="../assets/js/main.js?v=202612230006"></script>
+<script src="../assets/js/main.js?v=202612241317"></script>
 
 <!-- ページの一番上へ戻るボタン（矢印だけ。スクロールすると右下の UBAKU Letter の札の上に出る。2026-10-25） -->
 <a class="to-top" href="#" aria-label="ページの一番上へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a>
-<script src="../ai/live.js?v=202612212158"></script>
-<script src="../ai/map.js?v=202612212158"></script>
+<script type="application/json" id="ask-data">{"お店":[{"q":"商品の紹介文を考える","v":"できる","a":"特徴を書いて渡すと、いくつも案を出してくれます。気に入った1つを自分の言葉に直すと、お店らしくなります。","p":"この商品の紹介文を20字くらいで5つ考えてください。書いていないことは足さないでください。\n\n（ここに商品の特徴を書く）","k":["紹介","説明文","ポップ","POP","キャッチ","商品"]},{"q":"予約や注文を書き写す","v":"途中まで","a":"ノートやメモの写真を渡すと、表に並べてくれます。数と時間は人が見比べてください。","p":"この写真の予約を、商品・数・受け取り時間の表にしてください。読めない字は「？」と書いてください。","k":["予約","注文","書き写","転記","ノート","入力"]},{"q":"忙しい時間の電話に出る","v":"まだ","a":"電話に出るAIもありますが、聞き間違えるとお客様が困ります。よくある質問を紙にまとめて貼るほうが先です。","p":"お店によくある質問と答えを10個にまとめてください。\n\n（ここに営業時間や駐車場のことを書く）","k":["電話"]}],"宿":[{"q":"外国語のメールに返事をする","v":"できる","a":"日本語に直して、返事の案まで作ってくれます。料金と日付だけは、送る前に人が確かめてください。","p":"このメールを日本語に直してください。そのあと、ていねいな返事を日本語と英語で書いてください。分からないことは最後に教えてください。\n\n（ここにメールの文を貼る）","k":["外国","英語","海外","中国語","韓国語","メール","返信","返事"]},{"q":"たまった口コミを読む","v":"できる","a":"よかった点と直したい点に分けて、多い順に並べてくれます。","p":"次の口コミから、ほめられたことと直したいことを3つずつ、多い順に教えてください。\n\n（ここに口コミを貼る）","k":["口コミ","クチコミ","レビュー","感想"]},{"q":"料金を決める","v":"途中まで","a":"まわりの料金を並べるところまでは頼めます。いくらにするかは、うちも人が決めています。","p":"この料金の一覧から、平日と土曜の高い順と安い順を教えてください。うちの料金はどのあたりですか。\n\n（ここに料金の一覧を貼る）","k":["料金","値段","価格","値付け"]}],"畑":[{"q":"出荷の記録をつける","v":"途中まで","a":"伝票の写真を渡すと、日付と数を表にしてくれます。月末に合計だけ人が合わせてください。","p":"この伝票の写真を、日付・品名・数・重さの表にしてください。読めない字は「？」と書いてください。","k":["出荷","伝票","記録","収穫"]},{"q":"直売所の案内を書く","v":"できる","a":"今日とれたものを伝えると、貼り紙やSNSの文にしてくれます。","p":"直売所の貼り紙の文を書いてください。大きな字で読めるように30字までにしてください。\n\n（ここに今日の野菜と値段を書く）","k":["直売","案内","貼り紙","SNS","投稿","インスタ"]},{"q":"病気や虫を見分ける","v":"まだ","a":"写真から候補は出ますが、間違えると畑に響きます。候補を聞いたうえで、くわしい人に確かめてください。","p":"この葉の写真で考えられる原因を3つ挙げてください。くわしい人に聞くときに伝えることも教えてください。","k":["病気","虫","葉"]}],"役場や団体":[{"q":"会議の記録を作る","v":"途中まで","a":"録音を文字にして、決まったことをまとめてくれます。名前と数字は人が直してください。使ってよいAIの決まりも先に確かめてください。","p":"次の会議の記録から、決まったこと・担当・期限を表にしてください。決まっていないことは分けて書いてください。\n\n（ここに会議の文字を貼る）","k":["会議","議事録","録音","打ち合わせ"]},{"q":"お知らせをやさしく書き直す","v":"できる","a":"むずかしい言葉を直してくれます。日付と場所が変わっていないかだけ見比べてください。","p":"このお知らせを、中学生が読んで分かる文に直してください。日付・場所・申し込み方法は変えないでください。\n\n（ここにお知らせを貼る）","k":["お知らせ","広報","回覧","チラシ"]},{"q":"窓口の相談に答える","v":"まだ","a":"人によって答えが変わる相談は、まだ人の仕事です。どの係に案内するかの一覧作りなら頼めます。","p":"次の相談の一覧を、担当する係ごとに分けてください。迷うものは「確かめる」と書いてください。\n\n（ここに相談の種類を書く）","k":["窓口","相談","問い合わせ"]}],"会社の事務":[{"q":"請求書や領収書を集める","v":"途中まで","a":"うちでは月に2〜3時間かかっていた作業が、ほとんどなくなりました。帳簿に付ける前に、人が1件ずつ確かめています。","p":"毎月集める請求書の一覧を作りたいです。どこから届くか、いつ届くかを私に1つずつ質問して、表にしてください。","k":["請求書","領収書","経費","帳簿","会計","記帳"]},{"q":"長い書類を読む","v":"できる","a":"しないといけないことと締め切りだけを抜き出してくれます。大事な書類は、その所だけ元の文も読んでください。","p":"次の文を読んで、私がしないといけないことと締め切りだけを教えてください。元の文のどこに書いてあるかも教えてください。\n\n（ここに文を貼る）","k":["書類","契約","長い","読む"]},{"q":"先月の表と見比べる","v":"できる","a":"変わった所だけを教えてくれます。","p":"この2つの表を見比べて、変わった所だけを表にしてください。\n\n（ここに先月の表と今月の表を貼る）","k":["表","エクセル","Excel","集計","比べ","在庫","シフト"]}],"そのほか":[]}</script>
+<script src="top.js?v=202612241317"></script>
+<script src="page.js?v=202612241317"></script>
 </body>
 </html>

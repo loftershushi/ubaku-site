@@ -11,16 +11,16 @@
   // ?me=1 で自分の端末を除く・言語の切り替えで移ったときは元の参照元を渡す（2026-11-15）
   (function(){var p={};try{var q=location.search;if(/[?&]me=1(&|$)/.test(q))localStorage.setItem('ubaku-me','1');if(/[?&]me=0(&|$)/.test(q))localStorage.removeItem('ubaku-me');if(localStorage.getItem('ubaku-me'))p.traffic_type='internal';var r=sessionStorage.getItem('ubaku-ref');if(r){sessionStorage.removeItem('ubaku-ref');p.page_referrer=r;}}catch(e){}gtag('config','G-SPJCZM68CH',p);})();
 </script>
-<!-- 検索に出さない設定で公開（2026-12-20 mashuさん）。検索に出すときに noindex を外す。画像は tools/make_ai_ogp.py で作る。日本語だけなので言語の自動切り替え（lang.js）は入れない -->
+<!-- 検索に出さない設定（2026-12-20 mashuさん）。検索に出すときに noindex を外す。このファイルは tools/make_ai_pages.py が作る（手で直さない） -->
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>小さな会社の仕事をAIに任せる全体図｜UBAKU</title>
-<meta name="description" content="小さな会社がAIに任せている8つの仕事と、人に残した4つのこと。プログラムを書けないチームがClaude Codeで作った仕組みの全体図と、サイトが約20分止まった失敗、今日できる始め方を紹介します。">
+<meta name="description" content="小さな会社がAIに頼んだ47の仕事から代表の9つを並べ、どこまでAIに任せてどこから人がするのかを1枚の図で見せます。人に残した3つのことと、最後まで任せてよい仕事の条件も紹介します。">
 <link rel="canonical" href="https://ubaku.jp/ai/small-business-ai-map/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="UBAKU">
 <meta property="og:title" content="小さな会社の仕事をAIに任せる全体図｜UBAKU">
-<meta property="og:description" content="小さな会社がAIに任せている8つの仕事と、人に残した4つのこと。プログラムを書けないチームがClaude Codeで作った仕組みの全体図と、サイトが約20分止まった失敗、今日できる始め方を紹介します。">
+<meta property="og:description" content="小さな会社がAIに頼んだ47の仕事から代表の9つを並べ、どこまでAIに任せてどこから人がするのかを1枚の図で見せます。人に残した3つのことと、最後まで任せてよい仕事の条件も紹介します。">
 <meta property="og:url" content="https://ubaku.jp/ai/small-business-ai-map/">
 <meta property="og:image" content="https://ubaku.jp/ai/small-business-ai-map/ogp.jpg">
 <meta property="og:image:width" content="1200">
@@ -35,119 +35,39 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@400&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Jost:wght@200;300;400&family=EB+Garamond:wght@500&family=Murecho:wght@400&display=swap">
 
-<link rel="stylesheet" href="../../assets/css/style.css?v=202612230006">
-<link rel="stylesheet" href="../../assets/css/sub.css?v=202612230006">
-<link rel="stylesheet" href="../../ai/ai.css?v=202612212158">
-<link rel="stylesheet" href="../../ai/live.css?v=202612212158">
-<link rel="stylesheet" href="../../ai/map.css?v=202612212158">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"小さな会社の仕事をAIに任せる全体図","inLanguage":"ja","author":{"@type":"Person","name":"Mashu"},"publisher":{"@type":"Organization","name":"UBAKU","url":"https://ubaku.jp/"},"mainEntityOfPage":"https://ubaku.jp/ai/small-business-ai-map/"}
-</script>
+<link rel="stylesheet" href="../../assets/css/style.css?v=202612241317">
+<link rel="stylesheet" href="../../assets/css/sub.css?v=202612241317">
+<link rel="stylesheet" href="../top.css?v=202612241317">
+<link rel="stylesheet" href="../page.css?v=202612241317">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "小さな会社の仕事をAIに任せる全体図", "description": "小さな会社がAIに頼んだ47の仕事から代表の9つを並べ、どこまでAIに任せてどこから人がするのかを1枚の図で見せます。人に残した3つのことと、最後まで任せてよい仕事の条件も紹介します。", "inLanguage": "ja", "author": {"@type": "Person", "name": "Mashu"}, "publisher": {"@type": "Organization", "name": "UBAKU", "url": "https://ubaku.jp/"}, "mainEntityOfPage": "https://ubaku.jp/ai/small-business-ai-map/", "image": "https://ubaku.jp/ai/small-business-ai-map/ogp.jpg", "datePublished": "2026-12-20", "dateModified": "2026-12-24"}</script>
 </head>
-<body class="page-ai">
-<!-- 固定メニュー（細い帯） -->
+<body class="page-ai hh">
 <div class="topbar" id="topbar"><div class="topbar-inner wrap">
   <a class="topbar-logo wordmark" href="../../" aria-label="UBAKUトップページへ"></a>
   <button type="button" class="topbar-menu" aria-expanded="false" aria-controls="topbar-list">Menu</button>
-  <nav class="topbar-nav" aria-label="メニュー"><ul id="topbar-list"><li><a href="../../">Top</a></li><li><a href="../">AI</a></li><li><a href="../../consulting/">Consulting</a></li><li><a href="../../#contact">Contact</a></li></ul></nav>
+  <nav class="topbar-nav" aria-label="メニュー"><ul id="topbar-list"><li><a href="../">AI最前線</a></li><li><a href="../#shigoto">100の仕事</a></li><li><a href="../#read">読みもの</a></li><li><a href="../#try">ためす</a></li><li><a href="../../#contact">お問い合わせ</a></li></ul></nav>
 </div></div>
+<div class="pg-sky t-all" style="--sx:62%;--sy:18%;--sc:#FFE6B8">
+<span class="pg-sun" aria-hidden="true"></span>
 <header class="sub-hero wrap">
-  <nav class="sub-nav intro" style="--d:0s" aria-label="メインメニュー"><a class="sub-logo wordmark" href="../../" aria-label="UBAKUトップページへ"></a><ul><li><a href="../../">Top</a></li><li><a href="../">AI</a></li><li><a href="../../consulting/">Consulting</a></li><li><a href="../../#contact">Contact</a></li></ul></nav>
-  <p class="crumb intro" style="--d:.1s"><a href="../../">UBAKU</a>　/　<a href="../">AI</a>　/　実例</p>
+  <nav class="sub-nav intro" style="--d:0s" aria-label="メインメニュー"><a class="sub-logo wordmark" href="../../" aria-label="UBAKUトップページへ"></a><ul><li><a href="../">AI最前線</a></li><li><a href="../#shigoto">100の仕事</a></li><li><a href="../#read">読みもの</a></li><li><a href="../#try">ためす</a></li><li><a href="../../#contact">お問い合わせ</a></li></ul></nav>
+  <p class="crumb intro" style="--d:.1s"><a href="../../">UBAKU</a>　/　<a href="../">小さな町のAI最前線</a></p>
+  <div class="pg-top">
+    <div class="intro" style="--d:.2s"><p class="pg-time">朝から夜まで</p><h1>小さな会社の<br>仕事をAIに<br>任せる全体図</h1><p class="pg-lead">頼んだ47の仕事から、代表の9つを並べました。青がAI、緑が人です。どこで交代するかは、仕事ごとに違います。</p></div>
+    <div class="pg-say intro" style="--d:.4s"><span class="face" aria-hidden="true"></span><p>どこまでやってよいかは、仕事ごとに<b>人が決めています。</b>わたしが勝手に広げることはありません。</p></div>
+  </div>
 </header>
-<main><article>
-<div class="wrap ar-top">
-  <h1 class="ar-h1"><span class="phrase">小さな会社の仕事を</span><br><span class="phrase">AIに任せる全体図</span></h1>
-  <p class="art-meta"><span class="phrase">実例　｜　2026年12月20日に確かめた内容</span>　<span class="phrase">文：Mashu</span></p>
-  <ul class="ar-nums">
-    <li><b>8</b><h2>任せた仕事</h2><p>集める・比べる・下書きする・見張る仕事です。</p></li>
-    <li class="g"><b>4</b><h2>人に残したこと</h2><p>決める・送る・公開する・払うことです。</p></li>
-    <li class="r"><b>2</b><h2>失敗したこと</h2><p>止まったときに気づける仕組みが先でした。</p></li>
-  </ul>
+<svg class="pg-ridge" viewBox="0 0 1000 122" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 118.1 L41.9 111.9 L76.8 101.4 L104.7 86.7 L128.5 72.1 L134.1 72.1 L139.7 69.3 L145.3 64.4 L150.8 62.7 L156.4 61.0 L162.0 59.3 L167.6 57.6 L173.2 55.9 L178.8 54.2 L184.4 52.5 L189.9 50.8 L195.5 49.1 L201.1 47.4 L206.7 45.7 L212.3 44.0 L217.9 42.3 L223.5 40.6 L229.1 40.6 L234.6 40.6 L240.2 40.6 L245.8 38.5 L251.4 36.4 L257.0 33.6 L262.6 29.5 L268.2 26.7 L273.7 23.2 L279.3 19.7 L284.9 19.7 L290.5 19.7 L296.1 19.7 L301.7 19.7 L307.3 22.5 L312.8 25.3 L318.4 28.8 L324.0 32.3 L329.6 30.9 L335.2 30.2 L340.8 32.3 L346.4 33.6 L352.0 40.6 L357.5 41.3 L363.1 44.1 L368.7 44.8 L374.3 44.8 L379.9 44.8 L385.5 42.7 L391.1 42.7 L396.6 42.7 L402.2 44.8 L407.8 44.8 L413.4 48.3 L419.0 49.0 L424.6 49.0 L430.2 48.3 L435.8 46.2 L441.3 44.8 L446.9 42.7 L452.5 42.7 L458.1 40.6 L463.7 38.5 L469.3 36.4 L474.9 34.3 L480.4 34.3 L486.0 33.6 L491.6 31.6 L497.2 28.8 L502.8 26.7 L508.4 26.0 L514.0 26.0 L519.6 26.0 L525.1 29.5 L530.7 30.2 L536.3 29.5 L541.9 25.3 L547.5 21.1 L553.1 18.3 L558.7 16.9 L564.2 14.1 L569.8 12.0 L575.4 12.0 L581.0 16.2 L586.6 19.0 L592.2 23.2 L597.8 27.4 L603.4 32.3 L608.9 37.1 L614.5 41.3 L620.1 45.5 L625.7 49.7 L631.3 51.8 L636.9 55.3 L642.5 58.8 L648.0 61.6 L653.6 63.0 L659.2 65.8 L664.8 65.8 L670.4 67.2 L676.0 68.6 L681.6 74.8 L687.2 76.2 L692.7 76.9 L698.3 78.3 L703.9 81.8 L709.5 84.6 L715.1 84.6 L720.7 82.5 L726.3 81.1 L731.8 80.4 L737.4 80.4 L743.0 80.4 L748.6 82.5 L754.2 83.2 L759.8 84.6 L765.4 84.6 L770.9 84.6 L776.5 86.0 L782.1 86.7 L787.7 86.7 L793.3 86.7 L798.9 84.6 L804.5 84.6 L810.1 85.3 L815.6 86.7 L821.2 86.7 L826.8 87.4 L832.4 88.8 L838.0 88.8 L843.6 88.8 L849.2 88.8 L854.7 90.9 L860.3 90.9 L865.9 90.9 L871.5 90.9 L877.1 93.0 L882.7 93.0 L888.3 93.0 L893.9 93.0 L899.4 95.1 L905.0 95.1 L910.6 95.1 L916.2 93.0 L921.8 93.0 L927.4 93.0 L963.7 95.1 L1000.0 101.4 L1000 123 L0 123 Z"/></svg>
 </div>
-<section class="wrap ar-sec">
-  <div class="art"><div class="art-body"><h2>任せている8つの仕事</h2>
-  <p>UBAKUは、北海道の美瑛・東川町で宿や地域の仕事をしている小さなチームです。私はプログラムを書けません。日本語で頼み、AIに仕組みを作ってもらっています。中心で使っているのはClaude（Claude Code）です。</p></div></div>
-  <div style="margin-top:64px"><p class="rg-lead"><span class="phrase">青はAI。緑は人。</span><br><span class="phrase">境目は</span><span class="phrase">仕事ごとに違う。</span></p>
-  <div class="rg-steps"><span>集める</span><span>まとめる</span><span>案を作る</span><span>決める</span><span>動かす</span></div>
-  <div class="rg"><svg viewBox="0 0 100 800" preserveAspectRatio="none" aria-hidden="true"><path class="a"/><path class="l"/></svg><ol>
-<li data-to="3" data-job="問い合わせの返信"><div class="ai"><b><i>1</i>問い合わせの返信</b><small>メールを読み、要約と返信の案を書く</small></div><p class="hu"><span><i class="phrase">案を直して</i><i class="phrase">送る</i></span></p><span class="pt" aria-hidden="true"></span></li>
-<li data-to="2" data-job="まわりの宿の料金と空き"><div class="ai"><b><i>2</i>まわりの宿の料金</b><small>公開の料金と空きを見て、変化をまとめる</small></div><p class="hu"><span><i class="phrase">自分たちの</i><i class="phrase">料金を決める</i></span></p><span class="pt" aria-hidden="true"></span></li>
-<li data-to="5" data-job="1泊だけ空いた日" class="all"><div class="ai"><b><i>3</i>1泊だけ空いた日</b><small>条件に合う日を見つけ、設定を変えて確かめる</small></div><p class="hu"><span><i class="phrase">先に条件だけ</i><i class="phrase">決める</i></span></p><span class="pt" aria-hidden="true"></span></li>
-<li data-to="3" data-job=""><div class="ai"><b><i>4</i>請求書と領収書</b><small>決まった場所から集め、帳簿に付ける案まで作る</small></div><p class="hu"><span><i class="phrase">1件ずつ</i><i class="phrase">確かめて付ける</i></span></p><span class="pt" aria-hidden="true"></span></li>
-<li data-to="2" data-job="発信の点検"><div class="ai"><b><i>5</i>発信の点検</b><small>予定表と実際の投稿を比べ、抜けを知らせる</small></div><p class="hu"><span><i class="phrase">何を出すか</i><i class="phrase">決めて公開する</i></span></p><span class="pt" aria-hidden="true"></span></li>
-<li data-to="3" data-job="サイトのアクセス"><div class="ai"><b><i>6</i>サイトのアクセス</b><small>先週の数字を読み、直す所を3つに絞る</small></div><p class="hu"><span><i class="phrase">どれをやるか</i><i class="phrase">選ぶ</i></span></p><span class="pt" aria-hidden="true"></span></li>
-<li data-to="5" data-job="検索の登録" class="all"><div class="ai"><b><i>7</i>検索の登録</b><small>日が来たページを調べ、だめなら頼み直す</small></div><p class="hu"><span><i class="phrase">メールで</i><i class="phrase">結果を見る</i></span></p><span class="pt" aria-hidden="true"></span></li>
-<li data-to="2" data-job="仕組みの見張り"><div class="ai"><b><i>8</i>仕組みの見張り</b><small>最後に動いた日を一覧にする</small></div><p class="hu"><span><i class="phrase">止まったものを</i><i class="phrase">直すか決める</i></span></p><span class="pt" aria-hidden="true"></span></li>
-</ol></div>
-  <p class="rg-note">左から右へ、1つの仕事が進む順です。右端まで青い2つは最後までAIに任せています。光っている丸は、つぎに動く予定の仕事です。</p></div>
-</section>
-<section class="wrap ar-sec"><div class="art"><div class="art-body">
-  <h2>AIには2つの使い方がある</h2>
-  <p>並べてみると、AIの使い方は2つに分かれます。</p>
-  <h3>AIが作った道具が動く</h3>
-  <p>請求書を集める仕事がこれです。手順がいつも同じなので、AIに小さなプログラムを作ってもらい、動かすときはそのプログラムだけが働きます。毎回同じ結果になりやすいのが良い所です。</p>
-  <div class="scene" data-scene="book"><div class="stage"><p class="st-tag">見本</p>
-    <div class="b-box"><div class="b-rec"><p class="b-t">領収書</p><p><span>電球</span><span>1,280</span></p><p><span>洗剤</span><span>640</span></p><p class="b-sum"><span>合計</span><span>1,920円</span></p><p class="b-d">2026.12.03　見本商店</p><i class="b-scan"></i></div>
-    <dl class="b-row"><div><dt>日付</dt><dd>12月3日</dd></div><div><dt>相手</dt><dd>見本商店</dd></div><div><dt>金額</dt><dd>1,920円</dd></div><div><dt>科目の候補</dt><dd>消耗品費</dd></div></dl></div>
-    <div class="hand"><p class="hand-l">ここからは人</p><button type="button" data-done="帳簿に付けました。お金のことは最後に必ず人が見ます。">確かめて付ける</button></div>
-  </div>
-</div>
-  <h3>AIが毎回読んで考える</h3>
-  <p>問い合わせの返信案や、アクセスの数字を読む仕事がこれです。毎回中身が違うので、AIがその場で読みます。そのぶん間違えることもあるので、人が確かめる前提にしています。</p>
-  <div class="scene" data-scene="reply"><div class="stage"><p class="st-tag">見本</p>
-    <div class="m-in"><small>届いたメール</small><p>2月に8人で泊まりたいです。雪道の運転が初めてなので少し心配です。</p></div>
-    <div class="m-out"><small>AIの下書き</small><p class="typed">お問い合わせありがとうございます。8名様でお泊まりいただけます。日没後の雪道は凍りやすいため、明るいうちのご到着をおすすめします。</p><p class="m-add">ご希望の日が決まりましたら教えてください。空きをお調べします。</p><p class="m-flag">人に確かめてほしい所：2月の空き</p></div>
-    <div class="hand"><p class="hand-l">ここからは人</p><button type="button" data-done="1文足して送りました。見本なので、どこにも届きません。">直して送る</button></div>
-  </div>
-</div>
-  <p>手順が決まっているなら道具を作ってもらう。読んで考える必要があるなら毎回頼む。迷ったら、まずここで分けます。</p>
-</div></div></section>
-<section class="wrap ar-sec">
-  <div class="art"><div class="art-body"><h2>人に残した4つのこと</h2></div></div>
-  <ul class="ar-four">
-    <li><b>決める</b><span>料金、やること、やらないこと</span></li>
-    <li><b>送る</b><span>お客様や取引先へのメール</span></li>
-    <li><b>公開する</b><span>記事やサイトを外に出す合図</span></li>
-    <li><b>払う</b><span>支払いと契約</span></li>
-  </ul>
-  <div class="art" style="margin-top:56px"><div class="art-body">
-  <p>どれも、間違えると相手に迷惑がかかるか、取り消しにくいことです。AIの下書きがどれだけ良くても、最後は人が受け持ちます。</p>
-  <p>例外もあります。1泊だけ空いた日を予約できるようにする設定は、条件を先に決めたうえで、変えるところまで任せています。元に戻せて、条件がはっきりしているからです。</p>
-  <div class="scene" data-scene="gap"><div class="stage"><p class="st-tag">見本</p>
-    <div class="g-cal" aria-hidden="true"></div>
-    <p class="g-msg"><span>2泊から</span><b>→</b><strong>1泊でも予約できる</strong></p>
-    <div class="hand hand--none"><p class="hand-l">この仕事に人の番はありません</p><p>変えてよい条件を、先に人が決めてあるからです。元に戻せることなので任せています。</p></div>
-  </div>
-</div>
-  </div></div>
-</section>
-<section class="lv-fail ar-fail"><div class="wrap">
-  <p class="lf-when">失敗 1　2026年12月17日</p>
-  <h2><span class="lf-n">約<b id="lf-n">20</b>分</span><span class="lf-t"><span class="phrase">宿のサイトが</span><span class="phrase">消えた。</span></span></h2>
-  <div class="lf-cols"><div><h3>何が起きたか</h3><p>宿の公式サイトが約20分表示されなくなりました。別々に作業を頼んでいたAIの、片方の確認用のファイルが公開に混ざったためです。同じ種類の事故はこれで3回目です。</p></div>
-  <div><h3>どう変えたか</h3><p>「気をつけて」と頼むだけでは防げませんでした。そこで、公開の直前に自動で点検する門番を作りました。大事なファイルが消えるときや、確認用のものが混ざるときは、公開が止まります。</p></div></div>
-</div></section>
-<section class="wrap ar-sec"><div class="art"><div class="art-body">
-  <h2><span class="phrase">失敗 2</span>　<span class="phrase">毎月の仕組みが</span><span class="phrase">ログイン切れで止まった</span></h2>
-  <p>会計ソフトのログインが切れ、帳簿のデータを取れなかったことがあります。そこで、うまくいかなかったものだけを次の日にもう一度動かす形に変えました。毎週月曜は、おもな仕組みの動きを見張っています。</p>
-  <p>2つの失敗で分かったのは、AIは間違えるし、仕組みは止まるということです。任せる量を増やすより先に、気づける形を作るほうが大事でした。</p>
-  <h2>今日できること</h2>
-  <p>先週した仕事を選ぶと、AIへの指示文ができます。まず1つだけ選んでもらうところから始めてください。</p>
-  <div class="try">
-    <p class="try-q"><span>1</span>先週した仕事を3つ以上押す</p>
-    <div class="try-c"><button type="button" aria-pressed="false">メールの返信</button><button type="button" aria-pressed="false">予約の確認</button><button type="button" aria-pressed="false">請求書づくり</button><button type="button" aria-pressed="false">領収書の整理</button><button type="button" aria-pressed="false">SNSの投稿</button><button type="button" aria-pressed="false">在庫の確認</button><button type="button" aria-pressed="false">見積もりづくり</button><button type="button" aria-pressed="false">シフトづくり</button><button type="button" aria-pressed="false">お客様への案内</button><button type="button" aria-pressed="false">売上の集計</button><button type="button" aria-pressed="false">会議のメモ</button><button type="button" aria-pressed="false">書類さがし</button></div>
-    <p class="try-q"><span>2</span>できた指示文をAIに渡す</p>
-    <p class="ask">次の仕事を「集める・比べる・下書きする・見張る・決める」の5つに分けてください。そのうえで、間違えても取り消せて、手順が決まっているものを1つだけ選び、最初の一歩を教えてください。<br><span class="ask-t">（ここに先週した仕事を書く）</span></p>
-    <button type="button" class="ask-copy">指示文をコピー</button>
-    <p class="try-n">ふだん使っているAIのチャットに貼るだけです。押した内容は外へ送りません。お客様の名前や連絡先、パスワードは書き足さないでください。</p>
-  </div>
-  </div>
-  <div class="art-end"><p>この記事は、実際の仕組みの記録をもとにAIが下書きし、Mashu が確かめて直したものです。仕組みや時刻は変わることがあります。</p><p><a class="more" href="../">AI最前線の一覧へ →</a></p></div>
-</div></section>
-<div style="height:var(--sec-y)"></div>
-</article></main>
+<main>
+<section class="pg wrap"><h2><span class="phrase">青はAI。</span><span class="phrase">緑は人。</span></h2><p class="pg-p">左から右へ、1つの仕事が進みます。右の端まで青い3つは、最後までAIに任せています。</p><p class="mp-s" aria-hidden="true"><span>集める</span><span>まとめる</span><span>案を作る</span><span>決める</span><span>動かす</span></p><div class="mp"><svg viewBox="0 0 100 900" preserveAspectRatio="none" aria-hidden="true"><path class="a"/><path class="l"/></svg><ol><li data-to="5" class=all><div class="ai"><b>町のニュース</b><span>お知らせを読み、記事にして載せる</span></div><p class="hu"><span><i class="phrase">迷った記事だけ</i><i class="phrase">決める</i></span></p><i class="pt" style="left:97%"></i></li><li data-to="3"><div class="ai"><b>お客様への返事</b><span>メールを読み、返事の案と理由を書く</span></div><p class="hu"><span><i class="phrase">案を直して</i><i class="phrase">送る</i></span></p><i class="pt" style="left:60%"></i></li><li data-to="2"><div class="ai"><b>まわりの宿の料金</b><span>公開の料金と空きを見て、変化をまとめる</span></div><p class="hu"><span><i class="phrase">自分たちの</i><i class="phrase">料金を決める</i></span></p><i class="pt" style="left:40%"></i></li><li data-to="5" class=all><div class="ai"><b>1日だけ空いた日</b><span>見つけて、1泊から泊まれるようにする</span></div><p class="hu"><span><i class="phrase">先に条件だけ</i><i class="phrase">決める</i></span></p><i class="pt" style="left:97%"></i></li><li data-to="3"><div class="ai"><b>請求書と領収書</b><span>決まった場所から集め、帳簿に付ける案まで作る</span></div><p class="hu"><span><i class="phrase">1件ずつ</i><i class="phrase">確かめて付ける</i></span></p><i class="pt" style="left:60%"></i></li><li data-to="2"><div class="ai"><b>投稿の出し忘れ</b><span>予定表と実際の投稿を比べ、抜けを知らせる</span></div><p class="hu"><span><i class="phrase">何を出すか</i><i class="phrase">決めて出す</i></span></p><i class="pt" style="left:40%"></i></li><li data-to="3"><div class="ai"><b>サイトの数字</b><span>先週の数字を読み、直す所を3つに絞る</span></div><p class="hu"><span><i class="phrase">どれをやるか</i><i class="phrase">選ぶ</i></span></p><i class="pt" style="left:60%"></i></li><li data-to="5" class=all><div class="ai"><b>検索に出たか</b><span>新しいページを調べ、なければ頼み直す</span></div><p class="hu"><span><i class="phrase">メールで</i><i class="phrase">結果を見る</i></span></p><i class="pt" style="left:97%"></i></li><li data-to="2"><div class="ai"><b>止まった仕事</b><span>最後に動いた日を一覧にする</span></div><p class="hu"><span><i class="phrase">止まったものを</i><i class="phrase">直すか決める</i></span></p><i class="pt" style="left:40%"></i></li></ol></div></section>
+<section class="pg wrap"><h2><span class="phrase">AIの使い方は</span><span class="phrase">2つある</span></h2><ul class="ru"><li><b>道具を作ってもらう</b><p>請求書を集める仕事がこれです。やることがいつも同じなので、AIに小さな道具を作ってもらい、その道具が毎月動きます。</p></li><li><b>毎回読んで考えてもらう</b><p>お客様への返事がこれです。中身が毎回違うので、AIがその場で読みます。間違えることもあるので、人が確かめます。</p></li></ul></section>
+<section class="pg wrap"><h2><span class="phrase">人に残した</span><span class="phrase">3つのこと</span></h2><ul class="ru three"><li><b>送る</b><p>お客様や取引先への返事。相手の気持ちが分かるのは人だからです。</p></li><li><b>決める</b><p>料金と、やること、やらないこと。</p></li><li><b>払う</b><p>支払いと契約。取り消しにくいからです。</p></li></ul></section><section class="pg wrap"><h2><span class="phrase">最後まで任せてよい</span><span class="phrase">仕事の条件</span></h2><ul class="ru"><li><b>先に決まりを書ける</b><p>「こうなったら、こうする」と言葉にできる仕事だけです。</p></li><li><b><span class="phrase">あとから</span><span class="phrase">元に戻せる</span></b><p>間違えても、すぐ直せるものに限ります。</p></li><li><b><span class="phrase">迷ったら</span><span class="phrase">止まって聞く</span></b><p>決まりにないことが起きたら、何もせずに知らせます。</p></li><li><b>結果が見える</b><p>何をしたかを、1通のメールで残します。</p></li></ul></section><section class="pg wrap bad"><h2><span class="phrase">うまく</span><span class="phrase">いかなかったこと</span></h2><div class="ff"><article><time>2026年12月17日</time><h3><span class="phrase">宿のホームページが</span><span class="phrase">約20分消えた</span></h3><p>AIに2つの作業を同時に頼んだら、作りかけのほうが混ざって外に出ました。同じような事故は3回目でした。</p><p class="fx"><span><b>どう変えたか</b>「気をつけて」と頼むのをやめて、外に出す前に自動で止まるようにしました。</span></p></article><article><time>2026年11月1日</time><h3><span class="phrase">失敗したのに</span><span class="phrase">「成功」と出た</span></h3><p>はじめて自動で動かした日です。書類は1つも集まっていませんでした。</p><p class="fx"><span><b>どう変えたか</b>任せる量を増やすより先に、おかしいと気づける形にしました。</span></p></article></div></section><section class="try-b"><div class="wrap"><h2><span class="phrase">そのまま</span><span class="phrase">まねできる文</span></h2><p class="pg-p">ChatGPTやClaude、GeminiなどのAIに貼って使えます。</p><div class="st"><div><h3><span class="phrase">仕事を</span><span class="phrase">分けてもらう</span></h3><p class="q">次の仕事を「集める・まとめる・案を作る・決める・動かす」の5つに分けて表にしてください。AIに頼める所と、人が決めたほうがよい所を分けてください。間違えたときに困ることも書いてください。
 
+（ここに仕事の流れを書く）</p><button type="button" class="copy">この文をコピー</button></div></div><p class="st-n">お名前や電話番号、パスワードは消してから貼ってください。AIは間違えることもあるので、使う前に読み直してください。</p></div></section>
+<section class="pg-ask"><div class="wrap"><div><h2><span class="phrase">うちの場合は？と</span><span class="phrase">聞いてみる。</span></h2><p>頼めるかどうかと、仕事に合わせた頼み方をお返事します。無料です。</p></div><a href="../#komari">聞いてみる</a></div></section>
+<section class="rd wrap"><h2><span class="phrase">ほかの仕事も</span><span class="phrase">読む</span></h2><div class="rd-g"><a class="t-dawn" href="../news/"><small>朝6時</small><b><span class="phrase">町のニュースを</span><span class="phrase">毎朝書く</span></b><p><span class="phrase">49か所を見て、</span><span class="phrase">記事と絵と翻訳まで</span></p></a><a class="t-morning" href="../one-night/"><small>朝9時</small><b><span class="phrase">だれも泊まれない</span><span class="phrase">1日を見つける</span></b><p><span class="phrase">予約と予約の</span><span class="phrase">あいだの空きを拾う</span></p></a><a class="t-noon" href="../website/"><small>昼間</small><b><span class="phrase">ホームページを</span><span class="phrase">自分たちで作る</span></b><p><span class="phrase">4つのサイトと、</span><span class="phrase">3回の失敗</span></p></a><a class="t-dusk" href="../ideas/"><small>いつでも</small><b><span class="phrase">アイデアを</span><span class="phrase">一緒に練る</span></b><p><span class="phrase">案を出すより、</span><span class="phrase">消すほうが大事</span></p></a></div><p class="pg-meta">2026年12月24日に確かめた内容です。実際の記録をもとにAIが下書きし、Mashuが確かめています。仕事の中身や時刻は変わることがあります。</p></section>
+</main>
 <!-- ======================= フッター（深い色・上端に稜線。フォームは置かない） ======================= -->
 <section class="dark">
   <svg class="ridge" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L0 70 C 200 20, 420 20, 620 60 S 980 100, 1180 62 S 1360 42, 1440 48 L1440 0 Z"/></svg>
@@ -162,18 +82,17 @@
         <ul class="links-row">
           <li class="sns"><!-- メール・SNS はアイコンで（2026-10-17）。メールはアドレスを書かず、押したときに main.js がメールを開く（迷惑メール防止）。note は UBAKU の公式 note へ（3つの note は Journal で案内） --><a class="sns-icon js-mail-btn" data-user="info" data-domain="ubaku.jp" href="../../#contact" aria-label="メールで問い合わせる"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.8 6.6 12 12.6l8.2-6"/></svg></a><a class="sns-icon" href="https://www.instagram.com/ubaku_jp/" target="_blank" rel="noopener" aria-label="Instagram（@ubaku_jp）"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle class="dot" cx="17.3" cy="6.7" r="1"/></svg></a><a class="sns-icon sns-icon--note" href="https://note.com/ubaku_jp" target="_blank" rel="noopener" aria-label="UBAKU の note"><svg viewBox="64 56 486 112" aria-hidden="true"><path class="fill" d="M129.6 69.1C111.6 68.6 86.4 69.6 68.1 69.6V163.2H94.3V92.4C94.3 92.4 117.6 91.6 126 92.6C133.9 93.5 136.8 98.4 137.1 108.6C137.3 120.2 137.1 126.3 137.1 163.2H163.3C163.3 163.2 163.6 121 163.3 106.3C162.9 80.2 153.8 69.7 129.6 69.1Z"/><path class="fill" d="M250.8 68.8C224.9 68.8 203.8 90 203.8 116.1C203.8 142.2 224.9 163.4 250.8 163.4C276.7 163.4 297.8 142.2 297.8 116.1C297.8 90 276.7 68.8 250.8 68.8ZM250.8 140.8C237.2 140.8 226.2 129.7 226.2 116C226.2 102.3 237.2 91.2 250.8 91.2C264.4 91.2 275.4 102.3 275.4 116C275.4 129.8 264.4 140.8 250.8 140.8Z"/><path class="fill" d="M545.4 116.1C545.4 90 524.3 68.8 498.4 68.8C472.5 68.8 451.4 90 451.4 116.1C451.4 131.4 458.4 144.5 469.3 153.2C476.9 159.2 487.5 163.4 501.7 163.4C508.6 163.4 526.5 161.5 539.4 147.2L528.8 133C524.3 137 513 142.6 504 142.6C492.6 142.6 485.7 140.4 480.7 135.7C477.6 132.9 475.4 128.6 474.4 123.3H544.7C545.1 120.9 545.4 118.6 545.4 116.1ZM474.6 107.5C477.2 96.4 485 88.2 498.3 88.2C512.2 88.2 519.5 97 521.9 107.5H474.6Z"/><path class="fill" d="M386.8 60.1H362.3V86.4H337.1V109.4H362.3V136.7H386.8V109.4H412V86.4H386.8V60.1Z"/></svg></a></li>
         </ul>
-        <ul class="footer-family" aria-label="UBAKU のサイト"><li><a href="../../">UBAKU</a></li><li><a href="https://ubakuvilla.com" target="_blank" rel="noopener">UBAKU Villa</a></li><li><a href="https://okanohata.jp/" target="_blank" rel="noopener">おかのはた</a></li><li><a href="../../design/">UBAKU Design</a></li><li><a href="../../consulting/">UBAKU Consulting</a></li></ul>
+        <ul class="footer-family" aria-label="UBAKU のサイト"><li><a href="../../">UBAKU</a></li><li><a href="https://ubakuvilla.com" target="_blank" rel="noopener">UBAKU Villa</a></li><li><a href="https://fumotogoto.jp/" target="_blank" rel="noopener">ふもとごと</a></li><li><a href="https://okanohata.jp/" target="_blank" rel="noopener">おかのはた</a></li><li><a href="../../design/">UBAKU Design</a></li><li><a href="../../consulting/">UBAKU Consulting</a></li></ul>
         <span><a class="footer-privacy" href="../../privacy/">プライバシーポリシー</a>　<span class="en">© 2026 UBAKU</span></span>
       </div>
     </footer>
   </div>
 </section>
 
-<script src="../../assets/js/main.js?v=202612230006"></script>
+<script src="../../assets/js/main.js?v=202612241317"></script>
 
 <!-- ページの一番上へ戻るボタン（矢印だけ。スクロールすると右下の UBAKU Letter の札の上に出る。2026-10-25） -->
 <a class="to-top" href="#" aria-label="ページの一番上へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a>
-<script src="../../ai/live.js?v=202612212158"></script>
-<script src="../../ai/map.js?v=202612212158"></script>
+<script src="../page.js?v=202612241317"></script>
 </body>
 </html>

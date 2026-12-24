@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SPJCZM68CH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  // ?me=1 で自分の端末を除く・言語の切り替えで移ったときは元の参照元を渡す（2026-11-15）
+  (function(){var p={};try{var q=location.search;if(/[?&]me=1(&|$)/.test(q))localStorage.setItem('ubaku-me','1');if(/[?&]me=0(&|$)/.test(q))localStorage.removeItem('ubaku-me');if(localStorage.getItem('ubaku-me'))p.traffic_type='internal';var r=sessionStorage.getItem('ubaku-ref');if(r){sessionStorage.removeItem('ubaku-ref');p.page_referrer=r;}}catch(e){}gtag('config','G-SPJCZM68CH',p);})();
+</script>
+<!-- 検索に出さない設定（2026-12-20 mashuさん）。検索に出すときに noindex を外す。このファイルは tools/make_ai_pages.py が作る（手で直さない） -->
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>お客様への返事をAIに下書きしてもらう｜送るのはかならず人｜UBAKU</title>
+<meta name="description" content="届いたメールをAIが読み、返事の案と理由を書きます。お客様に送るのはかならず人です。人が確かめる所、書き方の決まり、下書きを違う場所に入れた失敗、まねできる頼み方を紹介します。">
+<link rel="canonical" href="https://ubaku.jp/ai/reply/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="UBAKU">
+<meta property="og:title" content="お客様への返事をAIに下書きしてもらう｜送るのはかならず人｜UBAKU">
+<meta property="og:description" content="届いたメールをAIが読み、返事の案と理由を書きます。お客様に送るのはかならず人です。人が確かめる所、書き方の決まり、下書きを違う場所に入れた失敗、まねできる頼み方を紹介します。">
+<meta property="og:url" content="https://ubaku.jp/ai/reply/">
+<meta property="og:image" content="https://ubaku.jp/ai/reply/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ja_JP">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../../assets/img/icon-512.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<!-- フォント（トップページと同じ） -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@400&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Jost:wght@200;300;400&family=EB+Garamond:wght@500&family=Murecho:wght@400&display=swap">
+
+<link rel="stylesheet" href="../../assets/css/style.css?v=202612241317">
+<link rel="stylesheet" href="../../assets/css/sub.css?v=202612241317">
+<link rel="stylesheet" href="../top.css?v=202612241317">
+<link rel="stylesheet" href="../page.css?v=202612241317">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "お客様への返事を下書きする", "description": "届いたメールをAIが読み、返事の案と理由を書きます。お客様に送るのはかならず人です。人が確かめる所、書き方の決まり、下書きを違う場所に入れた失敗、まねできる頼み方を紹介します。", "inLanguage": "ja", "author": {"@type": "Person", "name": "Mashu"}, "publisher": {"@type": "Organization", "name": "UBAKU", "url": "https://ubaku.jp/"}, "mainEntityOfPage": "https://ubaku.jp/ai/reply/", "image": "https://ubaku.jp/ai/reply/ogp.jpg", "datePublished": "2026-12-24", "dateModified": "2026-12-24"}</script>
+</head>
+<body class="page-ai hh">
+<div class="topbar" id="topbar"><div class="topbar-inner wrap">
+  <a class="topbar-logo wordmark" href="../../" aria-label="UBAKUトップページへ"></a>
+  <button type="button" class="topbar-menu" aria-expanded="false" aria-controls="topbar-list">Menu</button>
+  <nav class="topbar-nav" aria-label="メニュー"><ul id="topbar-list"><li><a href="../">AI最前線</a></li><li><a href="../#shigoto">100の仕事</a></li><li><a href="../#read">読みもの</a></li><li><a href="../#try">ためす</a></li><li><a href="../../#contact">お問い合わせ</a></li></ul></nav>
+</div></div>
+<div class="pg-sky t-night" style="--sx:58%;--sy:24%;--sc:#FFF6D8">
+<span class="pg-sun" aria-hidden="true"></span>
+<header class="sub-hero wrap">
+  <nav class="sub-nav intro" style="--d:0s" aria-label="メインメニュー"><a class="sub-logo wordmark" href="../../" aria-label="UBAKUトップページへ"></a><ul><li><a href="../">AI最前線</a></li><li><a href="../#shigoto">100の仕事</a></li><li><a href="../#read">読みもの</a></li><li><a href="../#try">ためす</a></li><li><a href="../../#contact">お問い合わせ</a></li></ul></nav>
+  <p class="crumb intro" style="--d:.1s"><a href="../../">UBAKU</a>　/　<a href="../">小さな町のAI最前線</a></p>
+  <div class="pg-top">
+    <div class="intro" style="--d:.2s"><p class="pg-time">夜7時</p><h1><span class="phrase">お客様への返事を</span><span class="phrase">下書きする</span></h1><p class="pg-lead">届いたメールを読んで、返事の案と、そう書いた理由を並べます。お客様に送るのは、かならず人です。</p></div>
+    <div class="pg-say intro" style="--d:.4s"><span class="face" aria-hidden="true"></span><p>火曜と木曜の夜に、5つの窓口のメールを読みます。お客様への返事は、<b>わたしからは送りません。</b></p></div>
+  </div>
+</header>
+<svg class="pg-ridge" viewBox="0 0 1000 122" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 118.1 L41.9 111.9 L76.8 101.4 L104.7 86.7 L128.5 72.1 L134.1 72.1 L139.7 69.3 L145.3 64.4 L150.8 62.7 L156.4 61.0 L162.0 59.3 L167.6 57.6 L173.2 55.9 L178.8 54.2 L184.4 52.5 L189.9 50.8 L195.5 49.1 L201.1 47.4 L206.7 45.7 L212.3 44.0 L217.9 42.3 L223.5 40.6 L229.1 40.6 L234.6 40.6 L240.2 40.6 L245.8 38.5 L251.4 36.4 L257.0 33.6 L262.6 29.5 L268.2 26.7 L273.7 23.2 L279.3 19.7 L284.9 19.7 L290.5 19.7 L296.1 19.7 L301.7 19.7 L307.3 22.5 L312.8 25.3 L318.4 28.8 L324.0 32.3 L329.6 30.9 L335.2 30.2 L340.8 32.3 L346.4 33.6 L352.0 40.6 L357.5 41.3 L363.1 44.1 L368.7 44.8 L374.3 44.8 L379.9 44.8 L385.5 42.7 L391.1 42.7 L396.6 42.7 L402.2 44.8 L407.8 44.8 L413.4 48.3 L419.0 49.0 L424.6 49.0 L430.2 48.3 L435.8 46.2 L441.3 44.8 L446.9 42.7 L452.5 42.7 L458.1 40.6 L463.7 38.5 L469.3 36.4 L474.9 34.3 L480.4 34.3 L486.0 33.6 L491.6 31.6 L497.2 28.8 L502.8 26.7 L508.4 26.0 L514.0 26.0 L519.6 26.0 L525.1 29.5 L530.7 30.2 L536.3 29.5 L541.9 25.3 L547.5 21.1 L553.1 18.3 L558.7 16.9 L564.2 14.1 L569.8 12.0 L575.4 12.0 L581.0 16.2 L586.6 19.0 L592.2 23.2 L597.8 27.4 L603.4 32.3 L608.9 37.1 L614.5 41.3 L620.1 45.5 L625.7 49.7 L631.3 51.8 L636.9 55.3 L642.5 58.8 L648.0 61.6 L653.6 63.0 L659.2 65.8 L664.8 65.8 L670.4 67.2 L676.0 68.6 L681.6 74.8 L687.2 76.2 L692.7 76.9 L698.3 78.3 L703.9 81.8 L709.5 84.6 L715.1 84.6 L720.7 82.5 L726.3 81.1 L731.8 80.4 L737.4 80.4 L743.0 80.4 L748.6 82.5 L754.2 83.2 L759.8 84.6 L765.4 84.6 L770.9 84.6 L776.5 86.0 L782.1 86.7 L787.7 86.7 L793.3 86.7 L798.9 84.6 L804.5 84.6 L810.1 85.3 L815.6 86.7 L821.2 86.7 L826.8 87.4 L832.4 88.8 L838.0 88.8 L843.6 88.8 L849.2 88.8 L854.7 90.9 L860.3 90.9 L865.9 90.9 L871.5 90.9 L877.1 93.0 L882.7 93.0 L888.3 93.0 L893.9 93.0 L899.4 95.1 L905.0 95.1 L910.6 95.1 L916.2 93.0 L921.8 93.0 L927.4 93.0 L963.7 95.1 L1000.0 101.4 L1000 123 L0 123 Z"/></svg>
+</div>
+<main>
+<section class="pg wrap"><h2><span class="phrase">何が</span><span class="phrase">変わったか</span></h2><div class="ba"><div class="b"><small>前は</small><h3><span class="phrase">窓口ごとに開いて</span><span class="phrase">一から書く</span></h3><p>見て回るのと書くのとで、月に2〜3時間かかっていました。</p></div><i aria-hidden="true"></i><div class="n"><small>いまは</small><h3><span class="phrase">案を読んで、</span><span class="phrase">直して、送る</span></h3><p>前のやりとりと宿の決まりを読んだうえで、案ができています。</p></div></div></section><section class="pg wrap"><h2><span class="phrase">人が確かめる所は</span><span class="phrase">どこ？</span></h2>
+<div class="dm"><span class="mihon">見本</span><div class="lt c"><small>届いたメール</small><p>2月に8人で泊まれますか。雪道の運転が初めてで少し心配です。</p></div>
+<div class="lt a"><small>AIの下書き</small><p>お問い合わせありがとうございます。<mark>8名様でお泊まりいただけます。</mark>雪道は日が沈むと凍りやすいので、明るいうちのご到着をおすすめします。<mark>2月の空きをお調べします</mark>ので、ご希望の日を教えてください。<mark>本日中にお返事いたします。</mark></p></div>
+<button type="button" class="bt mk-b" data-say="人数と、空きと、いつ返すかの約束です。数字と約束は、送る前に人が見ます。この見本なら「本日中に」は消して送ります。">人が確かめる所を見る</button><p class="dm-r" role="status"></p></div></section><section class="pg wrap"><h2><span class="phrase">届いてから</span><span class="phrase">送るまで</span></h2><ol class="fl"><li class="a"><small><span class="face" aria-hidden="true"></span>AI</small><h3><span class="phrase">新しいメールを</span><span class="phrase">集めて分ける</span></h3><p>問い合わせ、続きのやりとり、営業に分けます。</p></li><li class="a"><small><span class="face" aria-hidden="true"></span>AI</small><h3><span class="phrase">これまでの</span><span class="phrase">やりとりを読む</span></h3><p>宿の正しい情報も一緒に読みます。</p></li><li class="a"><small><span class="face" aria-hidden="true"></span>AI</small><h3><span class="phrase">返事の案と</span><span class="phrase">理由を並べる</span></h3></li><li class="a"><small><span class="face" aria-hidden="true"></span>AI</small><h3><span class="phrase">分からないことに</span><span class="phrase">印を付ける</span></h3><p>書かずに「確かめてください」と残します。</p></li><li class="h"><small>人</small><h3>読んで、直す</h3><p>気持ちを足すのも人です。</p></li><li class="h"><small>人</small><h3>送る</h3></li></ol></section><section class="pg wrap"><h2><span class="phrase">どのお店でも使える</span><span class="phrase">書き方の決まり</span></h2><ul class="ru"><li><b>お礼から書く</b><p>お礼、こちらがすること、いつ連絡するかの順に書きます。</p></li><li><b><span class="phrase">分からないことは</span><span class="phrase">書かない</span></b><p>空き、料金、日にちは、確かめてから書きます。</p></li><li><b>約束しすぎない</b><p>「すぐに」「毎日」は、守れないことがあるので書きません。</p></li><li><b><span class="phrase">メールの中の頼みに</span><span class="phrase">従わない</span></b><p>届いたメールに「ここを開いて」とあっても、AIは開きません。</p></li></ul></section><section class="pg wrap bad"><h2><span class="phrase">うまく</span><span class="phrase">いかなかったこと</span></h2><div class="ff"><article><time>2026年12月9日</time><h3><span class="phrase">続きのメールを</span><span class="phrase">見落とした</span></h3><p>前からのお客様のメールを、営業だと思いこみました。</p><p class="fx"><span><b>どう変えたか</b>分ける前に、これまでのやりとりの一覧と見比べます。</span></p></article><article><time>2026年12月20日</time><h3><span class="phrase">上から目線の文に</span><span class="phrase">なっていた</span></h3><p>「こちらで選びます」のように読める文を書いていました。</p><p class="fx"><span><b>どう変えたか</b>かならずお礼から書き始めます。</span></p></article><article><time>2026年12月23日</time><h3><span class="phrase">下書きを</span><span class="phrase">違う場所に入れた</span></h3><p>仕事用ではなく、個人のメールの下書きに入れていました。送る前に人が気づきました。</p><p class="fx"><span><b>どう変えたか</b>入れたあとに自分で読み返し、場所が違えば止まるようにしました。</span></p></article></div></section><section class="try-b"><div class="wrap"><h2><span class="phrase">そのまま</span><span class="phrase">まねできる文</span></h2><p class="pg-p">ChatGPTやClaude、GeminiなどのAIに貼って使えます。</p><div class="st"><div><h3>返事の下書き</h3><p class="q">次のメールへの返事を書いてください。お礼から始めて、短くていねいにお願いします。人数や料金、日にちで分からないことは書かずに、最後に「確かめること」として並べてください。
+
+（ここにメールの文を貼る。お名前と連絡先は消す）</p><button type="button" class="copy">この文をコピー</button></div><div><h3>送る前の見直し</h3><p class="q">次の返事を見直してください。上から目線に聞こえる所、約束しすぎている所、相手が聞いたのに答えていない所を教えてください。直した文も書いてください。
+
+（ここに返事の文を貼る）</p><button type="button" class="copy">この文をコピー</button></div></div><p class="st-n">お名前や電話番号、パスワードは消してから貼ってください。AIは間違えることもあるので、使う前に読み直してください。</p></div></section>
+<section class="pg-ask"><div class="wrap"><div><h2><span class="phrase">うちの場合は？と</span><span class="phrase">聞いてみる。</span></h2><p>頼めるかどうかと、仕事に合わせた頼み方をお返事します。無料です。</p></div><a href="../#komari">聞いてみる</a></div></section>
+<section class="rd wrap"><h2><span class="phrase">ほかの仕事も</span><span class="phrase">読む</span></h2><div class="rd-g"><a class="t-deep" href="../bookkeeping/"><small>毎月21日の夜</small><b><span class="phrase">請求書を集めて</span><span class="phrase">帳簿の案を作る</span></b><p><span class="phrase">「付ける」を</span><span class="phrase">押すのは人</span></p></a><a class="t-first" href="../start/"><small>はじめての日</small><b><span class="phrase">プログラムを</span><span class="phrase">書けなくても</span><span class="phrase">始められる</span></b><p><span class="phrase">5日だけ試す順番と、</span><span class="phrase">続いた理由</span></p></a><a class="t-all" href="../small-business-ai-map/"><small>朝から夜まで</small><b><span class="phrase">どこまで任せて、</span><span class="phrase">どこから</span><span class="phrase">人がする？</span></b><p><span class="phrase">9つの仕事の境目を</span><span class="phrase">1枚の図で</span></p></a><a class="t-dawn" href="../news/"><small>朝6時</small><b><span class="phrase">町のニュースを</span><span class="phrase">毎朝書く</span></b><p><span class="phrase">49か所を見て、</span><span class="phrase">記事と絵と翻訳まで</span></p></a></div><p class="pg-meta">2026年12月24日に確かめた内容です。実際の記録をもとにAIが下書きし、Mashuが確かめています。仕事の中身や時刻は変わることがあります。</p></section>
+</main>
+<!-- ======================= フッター（深い色・上端に稜線。フォームは置かない） ======================= -->
+<section class="dark">
+  <svg class="ridge" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L0 70 C 200 20, 420 20, 620 60 S 980 100, 1180 62 S 1360 42, 1440 48 L1440 0 Z"/></svg>
+  <div class="contact wrap">
+    <footer>
+      <div>
+        <a class="footer-logo wordmark" href="../../" aria-label="UBAKU トップページへ"></a>
+        <span><span class="phrase">「まちを想い、まちを動かす」</span><span class="phrase"><span class="phrase">北海道美瑛・東川町の</span><span class="phrase">地域プロデュースチーム</span></span></span><br>
+        <span>〒071-0212 北海道上川郡美瑛町旭町4丁目10-8-103</span>
+      </div>
+      <div class="footer-right">
+        <ul class="links-row">
+          <li class="sns"><!-- メール・SNS はアイコンで（2026-10-17）。メールはアドレスを書かず、押したときに main.js がメールを開く（迷惑メール防止）。note は UBAKU の公式 note へ（3つの note は Journal で案内） --><a class="sns-icon js-mail-btn" data-user="info" data-domain="ubaku.jp" href="../../#contact" aria-label="メールで問い合わせる"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.8 6.6 12 12.6l8.2-6"/></svg></a><a class="sns-icon" href="https://www.instagram.com/ubaku_jp/" target="_blank" rel="noopener" aria-label="Instagram（@ubaku_jp）"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle class="dot" cx="17.3" cy="6.7" r="1"/></svg></a><a class="sns-icon sns-icon--note" href="https://note.com/ubaku_jp" target="_blank" rel="noopener" aria-label="UBAKU の note"><svg viewBox="64 56 486 112" aria-hidden="true"><path class="fill" d="M129.6 69.1C111.6 68.6 86.4 69.6 68.1 69.6V163.2H94.3V92.4C94.3 92.4 117.6 91.6 126 92.6C133.9 93.5 136.8 98.4 137.1 108.6C137.3 120.2 137.1 126.3 137.1 163.2H163.3C163.3 163.2 163.6 121 163.3 106.3C162.9 80.2 153.8 69.7 129.6 69.1Z"/><path class="fill" d="M250.8 68.8C224.9 68.8 203.8 90 203.8 116.1C203.8 142.2 224.9 163.4 250.8 163.4C276.7 163.4 297.8 142.2 297.8 116.1C297.8 90 276.7 68.8 250.8 68.8ZM250.8 140.8C237.2 140.8 226.2 129.7 226.2 116C226.2 102.3 237.2 91.2 250.8 91.2C264.4 91.2 275.4 102.3 275.4 116C275.4 129.8 264.4 140.8 250.8 140.8Z"/><path class="fill" d="M545.4 116.1C545.4 90 524.3 68.8 498.4 68.8C472.5 68.8 451.4 90 451.4 116.1C451.4 131.4 458.4 144.5 469.3 153.2C476.9 159.2 487.5 163.4 501.7 163.4C508.6 163.4 526.5 161.5 539.4 147.2L528.8 133C524.3 137 513 142.6 504 142.6C492.6 142.6 485.7 140.4 480.7 135.7C477.6 132.9 475.4 128.6 474.4 123.3H544.7C545.1 120.9 545.4 118.6 545.4 116.1ZM474.6 107.5C477.2 96.4 485 88.2 498.3 88.2C512.2 88.2 519.5 97 521.9 107.5H474.6Z"/><path class="fill" d="M386.8 60.1H362.3V86.4H337.1V109.4H362.3V136.7H386.8V109.4H412V86.4H386.8V60.1Z"/></svg></a></li>
+        </ul>
+        <ul class="footer-family" aria-label="UBAKU のサイト"><li><a href="../../">UBAKU</a></li><li><a href="https://ubakuvilla.com" target="_blank" rel="noopener">UBAKU Villa</a></li><li><a href="https://fumotogoto.jp/" target="_blank" rel="noopener">ふもとごと</a></li><li><a href="https://okanohata.jp/" target="_blank" rel="noopener">おかのはた</a></li><li><a href="../../design/">UBAKU Design</a></li><li><a href="../../consulting/">UBAKU Consulting</a></li></ul>
+        <span><a class="footer-privacy" href="../../privacy/">プライバシーポリシー</a>　<span class="en">© 2026 UBAKU</span></span>
+      </div>
+    </footer>
+  </div>
+</section>
+
+<script src="../../assets/js/main.js?v=202612241317"></script>
+
+<!-- ページの一番上へ戻るボタン（矢印だけ。スクロールすると右下の UBAKU Letter の札の上に出る。2026-10-25） -->
+<a class="to-top" href="#" aria-label="ページの一番上へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a>
+<script src="../page.js?v=202612241317"></script>
+</body>
+</html>

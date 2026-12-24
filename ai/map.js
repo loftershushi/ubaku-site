@@ -45,26 +45,4 @@
       all(ul, 'li').forEach(function (li) { io.observe(li); });
     });
   }
-
-  /* ---- 今日ためす1つ：押した仕事を指示文に入れる ---- */
-  all(document, '.try').forEach(function (box) {
-    var out = box.querySelector('.ask-t'), first = out.textContent, bs = all(box, '.try-c button');
-    bs.forEach(function (b) {
-      b.addEventListener('click', function () {
-        b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
-        var on = bs.filter(function (x) { return x.getAttribute('aria-pressed') === 'true'; }).map(function (x) { return '・' + x.textContent; });
-        out.textContent = on.length ? on.join('\n') : first;
-        out.classList.toggle('has', on.length > 0);
-      });
-    });
-  });
-
-  /* ---- 指示文のコピー ---- */
-  all(document, '.ask-copy').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var t = document.querySelector('.ask').innerText, say = function (s) { b.textContent = s; setTimeout(function () { b.textContent = '指示文をコピー'; }, 2500); };
-      if (!navigator.clipboard) { say('長押しで選んでください'); return; }
-      navigator.clipboard.writeText(t).then(function () { say('コピーしました'); }, function () { say('長押しで選んでください'); });
-    });
-  });
 })();

@@ -6,6 +6,7 @@
   var CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;   // 動きを減らす設定の人には、終わりの形をすぐ見せる
   var ALL = [0, 1, 2, 3, 4, 5, 6], WD = '日月火水木金土';
   var JOBS = [
+    { name: '町のニュース', days: ALL, at: 6 },
     { name: '問い合わせの返信', days: [2, 4], at: 19 },
     { name: 'まわりの宿の料金と空き', days: [0], at: 20 },
     { name: '1泊だけ空いた日', days: ALL, at: 9 },
