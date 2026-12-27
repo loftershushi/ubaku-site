@@ -1,6 +1,34 @@
 /* noteの記事一覧（tools/make_notes.py で自動作成。手で直さない） */
 window.UBAKU_NOTES = [
   {
+    "title": "美瑛・東川町・富良野の年末年始｜お店の営業と役場・ごみの休みまとめ【2026-2027】",
+    "url": "https://note.com/ubaku_jp/n/ncac7b9c41384",
+    "date": "2026.12.27",
+    "source": "UBAKU",
+    "image": "https://assets.st-note.com/production/uploads/images/356000926/rectangle_large_type_2_872fa4c6b33fa14cc7000905a7e3a170.jpeg?width=600"
+  },
+  {
+    "title": "東川町の日本語学校に留学した僕が9年後に町のニュースサイトを作った｜「ふもとごと」を始めた理由",
+    "url": "https://note.com/loftershushi/n/ne64b3ff3a5ac",
+    "date": "2026.12.26",
+    "source": "mashu",
+    "image": "https://assets.st-note.com/production/uploads/images/355230056/rectangle_large_type_2_b7d0d195302f99b2b7e41f2d93cd472d.jpeg?width=600"
+  },
+  {
+    "title": "美瑛・東川町・富良野の冬のイベント早見表｜2027年1月〜2月の日程と出かける前に知っておきたいこと",
+    "url": "https://note.com/ubaku_jp/n/n856addc2cc10",
+    "date": "2026.12.26",
+    "source": "UBAKU",
+    "image": "https://assets.st-note.com/production/uploads/images/355251099/rectangle_large_type_2_fbd83aa8f0b0a40f5d9970a17e9cec44.jpeg?width=600"
+  },
+  {
+    "title": "卒業旅行の夜は食卓が主役｜3月の美瑛を友人と貸切で過ごす2泊3日",
+    "url": "https://note.com/ubakuvilla/n/na4a73cdd8a2a",
+    "date": "2026.12.24",
+    "source": "UBAKU Villa 宇莫別荘",
+    "image": "https://assets.st-note.com/production/uploads/images/354770779/rectangle_large_type_2_f298386d19ac06589789ed28d84803a2.jpeg?width=600"
+  },
+  {
     "title": "二拠点生活の制度まとめ｜住民票・税金・町の支援（美瑛町・東川町 2026年）",
     "url": "https://note.com/ubaku_jp/n/n62a1aa78e3d1",
     "date": "2026.12.19",
